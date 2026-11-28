@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Phase 2 (Local Inference): Market Data & AI Sentiment Script
+Fetches 6 market indicators (with automatic fallbacks) and US/JP RSS news,
+runs sentiment analysis locally via Hugging Face transformers (CPU, 100% free),
+and writes docs/data/market.json.
+"""
+
+import json
+import math
+import os
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+import feedparser
+import requests
+import yfinance as yf
+
+# =========================================================
+# CONFIG
+# =========================================================
+JST = timezone(timedelta(hours=9))
+ROOT_DIR = Path(__file__).resolve().parent.parent
+OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "market.json"
+
+HTTP_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/128.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+}
+
+# Hugging Face 公開モデル設定（トークン不要・初回のみ自動ダウンロード）
+HF_MODEL_US = os.getenv("HF_MODEL_US", "ProsusAI/finbert")
+HF_MODEL_JP = os.getenv(
+    "HF_MODEL_JP",
+    "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+)
+
+# ニュースRSS設定
+US_RSS_URLS = [
+    "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US",
+    "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+]
+JP_RSS_URLS = [
+    "https://news.yahoo.co.jp/rss/topics/business.xml",
+    "https://www.nhk.or.jp/rss/news/cat5.xml",
+]
+MAX_NEWS_PER_REGION = 5
+
+
+# =========================================================
+# UTILITIES
+# =========================================================
+def load_previous_data(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def get_prev_card(prev_data: dict, card_id: str) -> dict | None:
+    for card in prev_data.get("cards", []):
+        if card.get("id") == card_id:
+            cloned = dict(card)
+            cloned["status"] = "stale"
+            return cloned
+    return None
+
+
+def fetch_yf_closes(symbol: str, period: str = "1mo") -> list[float]:
+    ticker = yf.Ticker(symbol)
+    hist = ticker.history(period=period, auto_adjust=False)
+    if hist is None or hist.empty or "Close" not in hist.columns:
+        raise ValueError(f"Empty history for {symbol}")
+    closes = [float(v) for v in hist["Close"].dropna().tolist() if not math.isnan(float(v))]
+    if len(closes) < 2:
+        raise ValueError(f"Insufficient data points for {symbol}")
+    return closes
+
+
+def calc_rsi(closes: list[float], period: int = 14) -> float:
+    if len(closes) < period + 1:
+        raise ValueError("Not enough data for RSI")
+    deltas = [closes[i] - closes[i - 1] for i in range(1, len(closes))]
+    recent = deltas[-period:]
+    gains = [d for d in recent if d > 0]
+    losses = [-d for d in recent if d < 0]
+    avg_gain = sum(gains) / period
+    avg_loss = sum(losses) / period
+    if avg_loss == 0:
+        return 100.0
+    rs = avg_gain / avg_loss
+    return round(100.0 - (100.0 / (1.0 + rs)), 2)
+
+
+def clamp(val: float, lo: float = 0.0, hi: float = 100.0) -> float:
+    return max(lo, min(hi, val))
+
+
+def fg_label_from_score(score: int) -> str:
+    if score <= 25:
+        return "EXTREME FEAR"
+    if score <= 45:
+        return "FEAR"
+    if score <= 55:
+        return "NEUTRAL"
+    if score <= 75:
+        return "GREED"
+    return "EXTREME GREED"
+
+
+# =========================================================
+# 1. STABLE 4 INDICATORS (yfinance)
+# =========================================================
+def build_yf_card(
+    card_id: str,
+    label: str,
+    symbol: str,
+    unit: str,
+    change_unit: str,
+    note: str,
+    prev_data: dict,
+    alert_fn=None,
+    round_digits: int = 2,
+    tnx_guard: bool = False,
+) -> dict:
+    try:
+        closes = fetch_yf_closes(symbol, period="1mo")
+        if tnx_guard and closes[-1] > 20:
+            closes = [c / 10.0 for c in closes]
+        history = [round(c, round_digits) for c in closes[-14:]]
+        latest = history[-1]
+        prev = history[-2]
+        change = round(latest - prev, round_digits)
+        alert = alert_fn(latest) if alert_fn else "normal"
+        print(f"  [OK]   {card_id:20s} ({symbol}): {latest}{unit} ({change:+.2f})")
+        return {
+            "id": card_id,
+            "label": label,
+            "value": latest,
+            "unit": unit,
+            "change": change,
+            "change_unit": change_unit,
+            "alert": alert,
+            "status": "ok",
+            "note": note,
+            "history": history,
+        }
+    except Exception as e:
+        print(f"  [FAIL] {card_id:20s} ({symbol}): {e}")
+        fallback = get_prev_card(prev_data, card_id)
+        if fallback:
+            print("         -> 前回値を保持 (status=stale)")
+            return fallback
+        return {
+            "id": card_id,
+            "label": label,
+            "value": 0,
+            "unit": unit,
+            "change": 0,
+            "change_unit": change_unit,
+            "alert": "normal",
+            "status": "stale",
+            "note": f"取得失敗: {note}",
+            "history": [],
+        }
+
+
+# =========================================================
+# 2. FEAR & GREED (CNN -> Synthetic yfinance Fallback)
+# =========================================================
+def fetch_fear_greed_card(prev_data: dict) -> dict:
+    cnn_url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
+    try:
+        resp = requests.get(cnn_url, headers=HTTP_HEADERS, timeout=12)
+        resp.raise_for_status()
+        payload = resp.json()
+        fg = payload.get("fear_and_greed", {})
+        score = round(float(fg["score"]))
+        prev_close = round(float(fg.get("previous_close", score)))
+        change = score - prev_close
+
+        hist_raw = payload.get("fear_and_greed_historical", {}).get("data", [])
+        history = [round(float(item["y"])) for item in hist_raw[-14:] if "y" in item]
+        if not history:
+            history = [prev_close, score]
+
+        alert = "danger" if score <= 25 else ("warn" if score <= 40 or score >= 80 else "normal")
+        print(f"  [OK]   {'fear_greed':20s} (CNN): {score}/100 ({change:+d})")
+        return {
+            "id": "fear_greed",
+            "label": "FEAR & GREED (CNN)",
+            "value": score,
+            "unit": "/100",
+            "change": change,
+            "change_unit": "",
+            "alert": alert,
+            "status": "ok",
+            "note": "25以下:極度恐怖 / 75以上:強欲",
+            "history": history,
+        }
+    except Exception as e:
+        print(f"  [WARN] {'fear_greed':20s} CNN取得失敗 -> 自前合成スコアへ切替 ({e})")
+
+    try:
+        sp = fetch_yf_closes("^GSPC", period="9mo")
+        vix = fetch_yf_closes("^VIX", period="1mo")
+        hyg = fetch_yf_closes("HYG", period="3mo")
+        ief = fetch_yf_closes("IEF", period="3mo")
+
+        ma125 = sum(sp[-125:]) / min(len(sp), 125)
+        ma_dev_pct = ((sp[-1] - ma125) / ma125) * 100.0
+        s_momentum = clamp(50.0 + ma_dev_pct * 5.0)
+        s_rsi = clamp(calc_rsi(sp, 14))
+        s_vix = clamp(100.0 - ((vix[-1] - 12.0) / 23.0) * 100.0)
+
+        ratio_now = hyg[-1] / ief[-1]
+        ratio_prev = hyg[-20] / ief[-20] if len(hyg) >= 20 and len(ief) >= 20 else hyg[0] / ief[0]
+        s_credit = clamp(50.0 + ((ratio_now - ratio_prev) / ratio_prev) * 500.0)
+
+        score = round((s_momentum + s_rsi + s_vix + s_credit) / 4.0)
+        prev_card = get_prev_card(prev_data, "fear_greed")
+        prev_val = prev_card["value"] if prev_card and isinstance(prev_card.get("value"), (int, float)) else score
+        change = round(score - prev_val)
+        history = (prev_card.get("history", [])[-13:] if prev_card else []) + [score]
+        alert = "danger" if score <= 25 else ("warn" if score <= 40 or score >= 80 else "normal")
+        print(f"  [OK]   {'fear_greed':20s} (自前合成): {score}/100")
+        return {
+            "id": "fear_greed",
+            "label": "FEAR & GREED (自前)",
+            "value": score,
+            "unit": "/100",
+            "change": change,
+            "change_unit": "",
+            "alert": alert,
+            "status": "ok",
+            "note": "S&P500乖離/RSI/VIX/社債比率から合成",
+            "history": history,
+        }
+    except Exception as e:
+        print(f"  [FAIL] {'fear_greed':20s} 自前合成も失敗: {e}")
+        return get_prev_card(prev_data, "fear_greed") or {
+            "id": "fear_greed",
+            "label": "FEAR & GREED",
+            "value": 50,
+            "unit": "/100",
+            "change": 0,
+            "change_unit": "",
+            "alert": "normal",
+            "status": "stale",
+            "note": "データ取得エラー",
+            "history": [],
+        }
+
+
+# =========================================================
+# 3. PUT/CALL RATIO -> VIX/VIX3M -> S&P500 RSI(14) FALLBACK
+# =========================================================
+def fetch_extra_sentiment_card(prev_data: dict) -> dict:
+    cboe_url = "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/totalpc.csv"
+    try:
+        resp = requests.get(cboe_url, headers=HTTP_HEADERS, timeout=10)
+        resp.raise_for_status()
+        lines = [ln.strip() for ln in resp.text.splitlines() if ln.strip()]
+        ratios = []
+        for ln in lines:
+            parts = ln.split(",")
+            if len(parts) >= 5:
+                try:
+                    ratios.append(round(float(parts[-1]), 2))
+                except ValueError:
+                    continue
+        if len(ratios) >= 2:
+            history = ratios[-14:]
+            latest = history[-1]
+            change = round(latest - history[-2], 2)
+            alert = "danger" if latest >= 1.15 else ("warn" if latest >= 1.0 else "normal")
+            print(f"  [OK]   {'slot_sentiment_extra':20s} (CBOE Put/Call): {latest} ({change:+.2f})")
+            return {
+                "id": "slot_sentiment_extra",
+                "label": "PUT/CALL RATIO",
+                "value": latest,
+                "unit": "",
+                "change": change,
+                "change_unit": "",
+                "alert": alert,
+                "status": "ok",
+                "note": "1.0超えで弱気ヘッジ増",
+                "history": history,
+            }
+        raise ValueError("Parsed CSV contained no valid ratios")
+    except Exception as e:
+        print(f"  [WARN] {'slot_sentiment_extra':20s} Put/Call取得失敗 -> VIX/VIX3M比率へ切替 ({e})")
+
+    try:
+        vix = fetch_yf_closes("^VIX", period="1mo")
+        vix3m = fetch_yf_closes("^VIX3M", period="1mo")
+        n = min(len(vix), len(vix3m), 14)
+        history = [round(vix[-n + i] / vix3m[-n + i], 2) for i in range(n)]
+        latest = history[-1]
+        change = round(latest - history[-2], 2)
+        alert = "danger" if latest >= 1.05 else ("warn" if latest >= 0.95 else "normal")
+        print(f"  [OK]   {'slot_sentiment_extra':20s} (代替: VIX/VIX3M): {latest}x ({change:+.2f})")
+        return {
+            "id": "slot_sentiment_extra",
+            "label": "VIX / VIX3M 比率",
+            "value": latest,
+            "unit": "x",
+            "change": change,
+            "change_unit": "",
+            "alert": alert,
+            "status": "ok",
+            "note": "1.0超で目先パニック(逆ザヤ)警戒",
+            "history": history,
+        }
+    except Exception as e:
+        print(f"  [WARN] {'slot_sentiment_extra':20s} VIX/VIX3M失敗 -> S&P500 RSI(14)へ切替 ({e})")
+
+    try:
+        sp = fetch_yf_closes("^GSPC", period="3mo")
+        rsi_hist = [calc_rsi(sp[: idx + 1], 14) for idx in range(len(sp) - 14, len(sp))]
+        latest = rsi_hist[-1]
+        change = round(latest - rsi_hist[-2], 2)
+        alert = "danger" if latest <= 30 else ("warn" if latest <= 38 or latest >= 72 else "normal")
+        print(f"  [OK]   {'slot_sentiment_extra':20s} (代替: S&P500 RSI14): {latest} ({change:+.2f})")
+        return {
+            "id": "slot_sentiment_extra",
+            "label": "S&P500 RSI (14)",
+            "value": latest,
+            "unit": "",
+            "change": change,
+            "change_unit": "",
+            "alert": alert,
+            "status": "ok",
+            "note": "30未満:売られすぎ / 70超:過熱",
+            "history": rsi_hist,
+        }
+    except Exception as e:
+        print(f"  [FAIL] {'slot_sentiment_extra':20s} 全代替ルート失敗: {e}")
+        return get_prev_card(prev_data, "slot_sentiment_extra") or {
+            "id": "slot_sentiment_extra",
+            "label": "SENTIMENT EXTRA",
+            "value": 0,
+            "unit": "",
+            "change": 0,
+            "change_unit": "",
+            "alert": "normal",
+            "status": "stale",
+            "note": "取得エラー",
+            "history": [],
+        }
+
+
+# =========================================================
+# 4. RSS NEWS + LOCAL HUGGING FACE TRANSFORMERS INFERENCE
+# =========================================================
+def fetch_rss_items(urls: list[str], region: str, limit: int) -> list[dict]:
+    for url in urls:
+        try:
+            resp = requests.get(url, headers=HTTP_HEADERS, timeout=12)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
+            items = []
+            for entry in feed.entries[:limit]:
+                title = (entry.get("title") or "").strip()
+                link = (entry.get("link") or "").strip()
+                if not title or not link:
+                    continue
+                pub_str = ""
+                if entry.get("published_parsed"):
+                    dt = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc).astimezone(JST)
+                    pub_str = dt.strftime("%m/%d %H:%M")
+                items.append(
+                    {
+                        "region": region,
+                        "title": title,
+                        "url": link,
+                        "sentiment": "neutral",
+                        "score": 0.0,
+                        "published": pub_str,
+                    }
+                )
+            if items:
+                print(f"  [OK]   RSS ({region}): {len(items)}件取得 ({url})")
+                return items
+        except Exception as e:
+            print(f"  [WARN] RSS ({region}) 取得失敗 ({url}): {e}")
+    print(f"  [FAIL] RSS ({region}): すべての候補URLが失敗しました")
+    return []
+
+
+def map_hf_label(raw_label: str) -> str:
+    low = raw_label.lower()
+    if any(k in low for k in ("pos", "bull", "label_2")):
+        return "bullish"
+    if any(k in low for k in ("neg", "bear", "label_0")):
+        return "bearish"
+    return "neutral"
+
+
+def run_local_sentiment(items: list[dict], model_id: str, region_tag: str) -> None:
+    if not items:
+        return
+    try:
+        from transformers import pipeline
+    except ImportError as e:
+        print(f"  [SKIP] transformers 未導入のため {region_tag} のAI判定をスキップ: {e}")
+        return
+
+    print(f"  [LOAD] {region_tag}モデル読込中 ({model_id}) ※初回はダウンロードに数分かかります...")
+    try:
+        clf = pipeline("text-classification", model=model_id, device="cpu")
+        titles = [item["title"][:300] for item in items]
+        outputs = clf(titles, truncation=True, max_length=512)
+
+        for item, out in zip(items, outputs):
+            if isinstance(out, list) and out:
+                out = max(out, key=lambda x: float(x.get("score", 0.0)))
+            sent = map_hf_label(str(out.get("label", "")))
+            score = round(float(out.get("score", 0.0)), 2)
+            item["sentiment"] = sent
+            item["score"] = score
+            print(f"  [AI]   [{region_tag}] {sent:7s} ({score:.2f}) | {item['title'][:45]}")
+    except Exception as e:
+        print(f"  [WARN] {region_tag} ローカル推論エラー ({model_id}): {e}")
+
+
+def build_market_condition(cards: list[dict]) -> dict:
+    card_map = {c["id"]: c for c in cards}
+    fg_score = int(round(card_map.get("fear_greed", {}).get("value", 50)))
+    vix_val = float(card_map.get("vix", {}).get("value", 15.0))
+
+    if fg_score <= 25 or vix_val >= 30:
+        level = "danger"
+        rpg_msg = f"きけん！ VIXは {vix_val}、きょうふ指数は {fg_score} だ！ パニック売りに まきこまれるな！"
+        mat_msg = f"[CRITICAL_ALERT] VIX={vix_val} / F&G={fg_score}. EXTREME VOLATILITY DETECTED."
+    elif fg_score <= 42 or vix_val >= 20:
+        level = "warn"
+        rpg_msg = f"VIXが {vix_val} まで あがっている。市場に 警戒感が ひろがっているぞ！"
+        mat_msg = f"[SYS_WARN] VIX={vix_val} / F&G={fg_score}. DEFENSIVE POSITIONING ADVISED."
+    else:
+        level = "normal"
+        rpg_msg = f"VIXは {vix_val} で 安定している！ 落ち着いて 相場を 観察しよう。"
+        mat_msg = f"[SYS_OK] VIX={vix_val} / F&G={fg_score}. MARKET CONDITIONS NOMINAL."
+
+    return {
+        "score": fg_score,
+        "label": fg_label_from_score(fg_score),
+        "level": level,
+        "rpg_message": rpg_msg,
+        "matrix_message": mat_msg,
+    }
+
+
+# =========================================================
+# MAIN
+# =========================================================
+def main() -> None:
+    now_str = datetime.now(JST).strftime("%Y-%m-%d %H:%M JST")
+    print(f"=== MARKET COCKPIT DATA FETCH ({now_str}) ===")
+    prev_data = load_previous_data(OUTPUT_PATH)
+
+    print("\n[1/3] マーケット指標を取得中...")
+    cards = [
+        build_yf_card(
+            "vix", "VIX (恐怖指数)", "^VIX", "", "", "20超で警戒 / 30超で危険",
+            prev_data,
+            alert_fn=lambda v: "danger" if v >= 30 else ("warn" if v >= 20 else "normal"),
+        ),
+        build_yf_card(
+            "us10y", "US 10Y 利回り", "^TNX", "%", "%", "米長期金利の指標",
+            prev_data,
+            alert_fn=lambda v: "warn" if v >= 4.5 else "normal",
+            tnx_guard=True,
+        ),
+        build_yf_card(
+            "usdjpy", "USD / JPY", "USDJPY=X", "円", "", "円安=輸出株追い風",
+            prev_data,
+        ),
+        build_yf_card(
+            "nikkei", "日経平均 (N225)", "^N225", "", "", "東京市場ベンチマーク",
+            prev_data,
+            round_digits=0,
+        ),
+        fetch_fear_greed_card(prev_data),
+        fetch_extra_sentiment_card(prev_data),
+    ]
+
+    print("\n[2/3] 日米RSSニュースを取得中...")
+    us_news = fetch_rss_items(US_RSS_URLS, "US", MAX_NEWS_PER_REGION)
+    jp_news = fetch_rss_items(JP_RSS_URLS, "JP", MAX_NEWS_PER_REGION)
+
+    print("\n[3/3] Hugging Face ローカルモデルで感情分析を実行中...")
+    run_local_sentiment(us_news, HF_MODEL_US, "US")
+    run_local_sentiment(jp_news, HF_MODEL_JP, "JP")
+    all_news = us_news + jp_news
+
+    summary = {
+        "us": {"bullish": 0, "neutral": 0, "bearish": 0},
+        "jp": {"bullish": 0, "neutral": 0, "bearish": 0},
+    }
+    for item in all_news:
+        key = "us" if item["region"] == "US" else "jp"
+        summary[key][item["sentiment"]] += 1
+
+    result = {
+        "updated_at": now_str,
+        "market_condition": build_market_condition(cards),
+        "cards": cards,
+        "news_summary": summary,
+        "news": all_news,
+    }
+
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with OUTPUT_PATH.open("w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+
+    print(f"\n=== 完了: {OUTPUT_PATH} を更新しました ===")
+
+
+if __name__ == "__main__":
+    main()

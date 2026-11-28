@@ -1,0 +1,268 @@
+{
+  "updated_at": "2026-11-28 11:29 JST",
+  "market_condition": {
+    "score": 25,
+    "label": "EXTREME FEAR",
+    "level": "danger",
+    "rpg_message": "きけん！ VIXは 23.81、きょうふ指数は 25 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=23.81 / F&G=25. EXTREME VOLATILITY DETECTED."
+  },
+  "cards": [
+    {
+      "id": "vix",
+      "label": "VIX (恐怖指数)",
+      "value": 23.81,
+      "unit": "",
+      "change": -2.99,
+      "change_unit": "",
+      "alert": "warn",
+      "status": "ok",
+      "note": "20超で警戒 / 30超で危険",
+      "history": [
+        19.46,
+        17.49,
+        18.7,
+        19.3,
+        22.91,
+        25.46,
+        24.56,
+        28.44,
+        35.89,
+        26.62,
+        26.36,
+        28.29,
+        26.8,
+        23.81
+      ]
+    },
+    {
+      "id": "us10y",
+      "label": "US 10Y 利回り",
+      "value": 4.94,
+      "unit": "%",
+      "change": 0.09,
+      "change_unit": "%",
+      "alert": "warn",
+      "status": "ok",
+      "note": "米長期金利の指標",
+      "history": [
+        4.86,
+        4.98,
+        5.0,
+        5.1,
+        5.15,
+        5.12,
+        5.1,
+        5.07,
+        5.05,
+        4.91,
+        4.92,
+        4.9,
+        4.85,
+        4.94
+      ]
+    },
+    {
+      "id": "usdjpy",
+      "label": "USD / JPY",
+      "value": 159.28,
+      "unit": "円",
+      "change": 0.07,
+      "change_unit": "",
+      "alert": "normal",
+      "status": "ok",
+      "note": "円安=輸出株追い風",
+      "history": [
+        157.98,
+        158.71,
+        159.73,
+        159.88,
+        159.78,
+        159.52,
+        159.5,
+        159.38,
+        159.71,
+        158.93,
+        159.01,
+        159.26,
+        159.21,
+        159.28
+      ]
+    },
+    {
+      "id": "nikkei",
+      "label": "日経平均 (N225)",
+      "value": 57499.0,
+      "unit": "",
+      "change": 487.0,
+      "change_unit": "",
+      "alert": "normal",
+      "status": "ok",
+      "note": "東京市場ベンチマーク",
+      "history": [
+        57435.0,
+        58776.0,
+        60460.0,
+        61249.0,
+        60819.0,
+        61142.0,
+        59662.0,
+        58860.0,
+        59024.0,
+        59444.0,
+        56437.0,
+        58645.0,
+        57012.0,
+        57499.0
+      ]
+    },
+    {
+      "id": "fear_greed",
+      "label": "FEAR & GREED (CNN)",
+      "value": 25,
+      "unit": "/100",
+      "change": 9,
+      "change_unit": "",
+      "alert": "danger",
+      "status": "ok",
+      "note": "25以下:極度恐怖 / 75以上:強欲",
+      "history": [
+        36,
+        40,
+        37,
+        31,
+        26,
+        30,
+        16,
+        19,
+        15,
+        11,
+        21,
+        21,
+        25,
+        25
+      ]
+    },
+    {
+      "id": "slot_sentiment_extra",
+      "label": "PUT/CALL RATIO",
+      "value": 1.05,
+      "unit": "",
+      "change": -0.32,
+      "change_unit": "",
+      "alert": "warn",
+      "status": "ok",
+      "note": "1.0超えで弱気ヘッジ増",
+      "history": [
+        0.83,
+        1.03,
+        1.12,
+        1.05,
+        1.03,
+        1.15,
+        1.05,
+        1.04,
+        1.06,
+        1.17,
+        1.09,
+        1.27,
+        1.37,
+        1.05
+      ]
+    }
+  ],
+  "news_summary": {
+    "us": {
+      "bullish": 4,
+      "neutral": 1,
+      "bearish": 0
+    },
+    "jp": {
+      "bullish": 4,
+      "neutral": 0,
+      "bearish": 1
+    }
+  },
+  "news": [
+    {
+      "region": "US",
+      "title": "S&P 500, Nasdaq End Best Week In Over A Year As AI Optimism Makes Comeback — VZ, ANT, ADBE, TSLA In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-end-best-week-in-over-a-year-as-ai-optimism-makes-comeback/cNb6EtcR9VK?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.66,
+      "published": "11/28 06:29"
+    },
+    {
+      "region": "US",
+      "title": "Dow Jones Futures: Stock Market Makes Bullish Move, Tesla Leads 7 New Buys; Nvidia's Jensen Huang Heads To Capitol Hill",
+      "url": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures%3A-stock.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.63,
+      "published": "11/28 04:54"
+    },
+    {
+      "region": "US",
+      "title": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
+      "url": "https://www.barchart.com/story/news/9036669/stocks-settle-sharply-higher-as-chipmakers-and-ai-stocks-rebound?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.74,
+      "published": "11/28 04:33"
+    },
+    {
+      "region": "US",
+      "title": "Update: Equities Climb as Dow Posts Biggest Weekly Jump Since October 2022",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/equities-climb-dow-posts-biggest-192733253.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.82,
+      "published": "11/28 04:27"
+    },
+    {
+      "region": "US",
+      "title": "How major US stock indexes fared Friday 11/27/2026",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-184551517.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.59,
+      "published": "11/28 03:45"
+    },
+    {
+      "region": "JP",
+      "title": "米ネトフリ 日本作品への投資拡大",
+      "url": "https://news.yahoo.co.jp/pickup/6604237?source=rss",
+      "sentiment": "bullish",
+      "score": 0.56,
+      "published": "11/27 21:24"
+    },
+    {
+      "region": "JP",
+      "title": "GMO サイバー攻撃防ぐ構想発表",
+      "url": "https://news.yahoo.co.jp/pickup/6604216?source=rss",
+      "sentiment": "bullish",
+      "score": 0.57,
+      "published": "11/27 18:37"
+    },
+    {
+      "region": "JP",
+      "title": "疲弊する管理職 重荷を下ろす制度",
+      "url": "https://news.yahoo.co.jp/pickup/6604276?source=rss",
+      "sentiment": "bearish",
+      "score": 0.75,
+      "published": "11/28 10:34"
+    },
+    {
+      "region": "JP",
+      "title": "南海フェリー 撤退回避の壁高く",
+      "url": "https://news.yahoo.co.jp/pickup/6604277?source=rss",
+      "sentiment": "bullish",
+      "score": 0.41,
+      "published": "11/28 10:39"
+    },
+    {
+      "region": "JP",
+      "title": "熊本ふっこう応援割 第2弾実施へ",
+      "url": "https://news.yahoo.co.jp/pickup/6604192?source=rss",
+      "sentiment": "bullish",
+      "score": 0.69,
+      "published": "11/27 15:53"
+    }
+  ]
+}
