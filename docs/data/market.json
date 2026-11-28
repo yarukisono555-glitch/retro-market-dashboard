@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28 11:29 JST",
+  "updated_at": "2026-11-28 12:14 JST",
   "market_condition": {
     "score": 25,
     "label": "EXTREME FEAR",
@@ -92,15 +92,14 @@
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 57499.0,
+      "value": 58711.0,
       "unit": "",
-      "change": 487.0,
+      "change": 1212.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        57435.0,
         58776.0,
         60460.0,
         61249.0,
@@ -113,7 +112,8 @@
         56437.0,
         58645.0,
         57012.0,
-        57499.0
+        57499.0,
+        58711.0
       ]
     },
     {
@@ -174,16 +174,24 @@
   "news_summary": {
     "us": {
       "bullish": 4,
-      "neutral": 1,
-      "bearish": 0
-    },
-    "jp": {
-      "bullish": 4,
       "neutral": 0,
       "bearish": 1
+    },
+    "jp": {
+      "bullish": 3,
+      "neutral": 0,
+      "bearish": 2
     }
   },
   "news": [
+    {
+      "region": "US",
+      "title": "The Federal Reserve sends a troubling signal to S&P 500 investors",
+      "url": "https://www.thestreet.com/investing/stocks/the-federal-reserve-sends-a-troubling-signal-to-sp-500-investors?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.95,
+      "published": "11/28 11:37"
+    },
     {
       "region": "US",
       "title": "S&P 500, Nasdaq End Best Week In Over A Year As AI Optimism Makes Comeback — VZ, ANT, ADBE, TSLA In Focus",
@@ -217,14 +225,6 @@
       "published": "11/28 04:27"
     },
     {
-      "region": "US",
-      "title": "How major US stock indexes fared Friday 11/27/2026",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-184551517.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.59,
-      "published": "11/28 03:45"
-    },
-    {
       "region": "JP",
       "title": "米ネトフリ 日本作品への投資拡大",
       "url": "https://news.yahoo.co.jp/pickup/6604237?source=rss",
@@ -250,19 +250,19 @@
     },
     {
       "region": "JP",
+      "title": "美容クリーム誤認表示疑い 返金へ",
+      "url": "https://news.yahoo.co.jp/pickup/6604282?source=rss",
+      "sentiment": "bearish",
+      "score": 0.77,
+      "published": "11/28 11:33"
+    },
+    {
+      "region": "JP",
       "title": "南海フェリー 撤退回避の壁高く",
       "url": "https://news.yahoo.co.jp/pickup/6604277?source=rss",
       "sentiment": "bullish",
       "score": 0.41,
       "published": "11/28 10:39"
-    },
-    {
-      "region": "JP",
-      "title": "熊本ふっこう応援割 第2弾実施へ",
-      "url": "https://news.yahoo.co.jp/pickup/6604192?source=rss",
-      "sentiment": "bullish",
-      "score": 0.69,
-      "published": "11/27 15:53"
     }
   ]
 }
