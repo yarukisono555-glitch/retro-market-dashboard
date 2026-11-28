@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Phase 2 (Local Inference): Market Data & AI Sentiment Script
-Fetches 6 market indicators (with automatic fallbacks) and US/JP RSS news,
-runs sentiment analysis locally via Hugging Face transformers (CPU, 100% free),
-and writes docs/data/market.json.
+Market Data & AI Sentiment Script (Local Hugging Face Transformers Inference)
+Fetches 6 market indicators (with automatic fallbacks & intraday latest override for USD/JPY)
+and US/JP RSS news, runs sentiment analysis locally on CPU, and writes docs/data/market.json.
 """
 
 import json
@@ -130,12 +129,27 @@ def build_yf_card(
     alert_fn=None,
     round_digits: int = 2,
     tnx_guard: bool = False,
+    use_intraday_latest: bool = False,
 ) -> dict:
     try:
         closes = fetch_yf_closes(symbol, period="1mo")
         if tnx_guard and closes[-1] > 20:
             closes = [c / 10.0 for c in closes]
         history = [round(c, round_digits) for c in closes[-14:]]
+
+        # 日足締め時刻のズレを抑えるため、指定時のみ直近1時間足の最終終値で最新値を上書き
+        if use_intraday_latest:
+            try:
+                intra = yf.Ticker(symbol).history(period="5d", interval="1h", auto_adjust=False)
+                if intra is not None and not intra.empty and "Close" in intra.columns:
+                    intra_closes = [
+                        float(v) for v in intra["Close"].dropna().tolist() if not math.isnan(float(v))
+                    ]
+                    if intra_closes:
+                        history[-1] = round(intra_closes[-1], round_digits)
+            except Exception as intra_err:
+                print(f"  [WARN] {card_id:20s} 1時間足取得失敗（日足終値を使用）: {intra_err}")
+
         latest = history[-1]
         prev = history[-2]
         change = round(latest - prev, round_digits)
@@ -483,6 +497,7 @@ def main() -> None:
         build_yf_card(
             "usdjpy", "USD / JPY", "USDJPY=X", "円", "", "円安=輸出株追い風",
             prev_data,
+            use_intraday_latest=True,
         ),
         build_yf_card(
             "nikkei", "日経平均 (N225)", "^N225", "", "", "東京市場ベンチマーク",
