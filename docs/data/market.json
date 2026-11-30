@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28 12:14 JST",
+  "updated_at": "2026-11-30 12:00 JST",
   "market_condition": {
     "score": 25,
     "label": "EXTREME FEAR",
@@ -65,15 +65,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 159.28,
+      "value": 159.49,
       "unit": "円",
-      "change": 0.07,
+      "change": 0.21,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        157.98,
         158.71,
         159.73,
         159.88,
@@ -86,21 +85,21 @@
         159.01,
         159.26,
         159.21,
-        159.28
+        159.28,
+        159.49
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 58711.0,
+      "value": 59465.0,
       "unit": "",
-      "change": 1212.0,
+      "change": 754.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        58776.0,
         60460.0,
         61249.0,
         60819.0,
@@ -113,7 +112,8 @@
         58645.0,
         57012.0,
         57499.0,
-        58711.0
+        58711.0,
+        59465.0
       ]
     },
     {
@@ -173,96 +173,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 4,
-      "neutral": 0,
-      "bearish": 1
+      "bullish": 1,
+      "neutral": 2,
+      "bearish": 2
     },
     "jp": {
-      "bullish": 3,
+      "bullish": 5,
       "neutral": 0,
-      "bearish": 2
+      "bearish": 0
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "The Federal Reserve sends a troubling signal to S&P 500 investors",
-      "url": "https://www.thestreet.com/investing/stocks/the-federal-reserve-sends-a-troubling-signal-to-sp-500-investors?.tsrc=rss",
+      "title": "Dow Jones Futures Rise After Big Market Rally. SpaceX-Tesla Merger Seen Close.",
+      "url": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures-rise-after.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.48,
+      "published": "11/30 11:46"
+    },
+    {
+      "region": "US",
+      "title": "‘I Have Not Felt This Gut Punched Since 2008,’ Says ‘Big Short’ Investor Steve Eisman. He Wants Nvidia’s Board to Resign for Rehiring Jensen Huang and Says 60% of the S&P 500 Now Rides on One Trade",
+      "url": "https://247wallst.com/investing/2026/11/29/i-have-not-felt-this-gut-punched-since-2008-says-big-short-investor-steve-eisman-he-wants-nvidias-board-to-resign-for-rehiring-jensen-huang-and-says-60-of-the-sp-500-now-rides-on-one-trad/?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.95,
-      "published": "11/28 11:37"
+      "score": 0.9,
+      "published": "11/30 10:17"
     },
     {
       "region": "US",
-      "title": "S&P 500, Nasdaq End Best Week In Over A Year As AI Optimism Makes Comeback — VZ, ANT, ADBE, TSLA In Focus",
-      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-end-best-week-in-over-a-year-as-ai-optimism-makes-comeback/cNb6EtcR9VK?.tsrc=rss",
+      "title": "U.S. stock index futures rise as markets look to bigger rebound in tech",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-index-futures-rise-011240454.html?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.66,
-      "published": "11/28 06:29"
+      "score": 0.79,
+      "published": "11/30 10:12"
     },
     {
       "region": "US",
-      "title": "Dow Jones Futures: Stock Market Makes Bullish Move, Tesla Leads 7 New Buys; Nvidia's Jensen Huang Heads To Capitol Hill",
-      "url": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures%3A-stock.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.63,
-      "published": "11/28 04:54"
+      "title": "After a big rebound, tech stocks face ‘another moment of truth’ as Jensen Huang heads to Capitol Hill while SpaceX and Tesla reportedly near merger",
+      "url": "https://finance.yahoo.com/technology/articles/big-rebound-tech-stocks-face-001044830.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.44,
+      "published": "11/30 09:10"
     },
     {
       "region": "US",
-      "title": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
-      "url": "https://www.barchart.com/story/news/9036669/stocks-settle-sharply-higher-as-chipmakers-and-ai-stocks-rebound?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.74,
-      "published": "11/28 04:33"
-    },
-    {
-      "region": "US",
-      "title": "Update: Equities Climb as Dow Posts Biggest Weekly Jump Since October 2022",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/equities-climb-dow-posts-biggest-192733253.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.82,
-      "published": "11/28 04:27"
-    },
-    {
-      "region": "JP",
-      "title": "米ネトフリ 日本作品への投資拡大",
-      "url": "https://news.yahoo.co.jp/pickup/6604237?source=rss",
-      "sentiment": "bullish",
-      "score": 0.56,
-      "published": "11/27 21:24"
-    },
-    {
-      "region": "JP",
-      "title": "GMO サイバー攻撃防ぐ構想発表",
-      "url": "https://news.yahoo.co.jp/pickup/6604216?source=rss",
-      "sentiment": "bullish",
-      "score": 0.57,
-      "published": "11/27 18:37"
-    },
-    {
-      "region": "JP",
-      "title": "疲弊する管理職 重荷を下ろす制度",
-      "url": "https://news.yahoo.co.jp/pickup/6604276?source=rss",
+      "title": "5 Big-Time Stocks Down About 70% From Their Highs. Here Is the Most Interesting One.",
+      "url": "https://www.fool.com/investing/2026/11/29/5-big-time-stocks-down-about-70-from-their-highs-here-is-the-most-interesting-one/?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.75,
-      "published": "11/28 10:34"
+      "score": 0.94,
+      "published": "11/30 08:55"
     },
     {
       "region": "JP",
-      "title": "美容クリーム誤認表示疑い 返金へ",
-      "url": "https://news.yahoo.co.jp/pickup/6604282?source=rss",
-      "sentiment": "bearish",
-      "score": 0.77,
-      "published": "11/28 11:33"
-    },
-    {
-      "region": "JP",
-      "title": "南海フェリー 撤退回避の壁高く",
-      "url": "https://news.yahoo.co.jp/pickup/6604277?source=rss",
+      "title": "飲食料品 春にかけ値上げラッシュ",
+      "url": "https://news.yahoo.co.jp/pickup/6604515?source=rss",
       "sentiment": "bullish",
-      "score": 0.41,
-      "published": "11/28 10:39"
+      "score": 0.51,
+      "published": "11/30 10:19"
+    },
+    {
+      "region": "JP",
+      "title": "首相会見の分析記事 朝日公開停止",
+      "url": "https://news.yahoo.co.jp/pickup/6604462?source=rss",
+      "sentiment": "bullish",
+      "score": 0.34,
+      "published": "11/29 21:19"
+    },
+    {
+      "region": "JP",
+      "title": "TOTO 半導体ビジネスで急成長",
+      "url": "https://news.yahoo.co.jp/pickup/6604401?source=rss",
+      "sentiment": "bullish",
+      "score": 0.51,
+      "published": "11/29 13:59"
+    },
+    {
+      "region": "JP",
+      "title": "昭和HD 会社更生手続き開始決定",
+      "url": "https://news.yahoo.co.jp/pickup/6604503?source=rss",
+      "sentiment": "bullish",
+      "score": 0.55,
+      "published": "11/30 09:03"
+    },
+    {
+      "region": "JP",
+      "title": "iDeCoの掛け金上限 12月から拡大",
+      "url": "https://news.yahoo.co.jp/pickup/6604521?source=rss",
+      "sentiment": "bullish",
+      "score": 0.49,
+      "published": "11/30 11:23"
     }
   ]
 }
