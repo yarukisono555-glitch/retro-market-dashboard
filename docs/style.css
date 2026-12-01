@@ -23,9 +23,8 @@
   --chart-stroke: #5ce1e6;
   --chart-fill: rgba(92, 225, 230, 0.14);
   --font-main: 'DotGothic16', monospace;
-  --font-num: 'Press Start 2P', 'DotGothic16', monospace;
+  --font-num: 'DotGothic16', monospace;
   --radius: 0px;
-  --shadow: none;
 }
 
 /* =========================================================
@@ -57,7 +56,6 @@ body.theme-8bit .indicator-card {
   box-shadow: inset 0 0 0 2px #000000, inset 0 0 0 4px rgba(255, 255, 255, 0.35);
 }
 
-/* 8-BIT 危険状態（RPGの瀕死・赤点滅演出） */
 body.theme-8bit.state-danger.fx-on .panel,
 body.theme-8bit.state-danger.fx-on .indicator-card {
   border-color: var(--danger);
@@ -112,7 +110,227 @@ body.theme-matrix.state-danger.fx-on .condition-panel {
 }
 
 /* =========================================================
-   GLOBAL LAYOUT & CANVAS / CRT OVERLAY
+   THEME 3: 和風 / WA MODE (漆黒・金箔・朱印の和モダン)
+   ========================================================= */
+body.theme-wafu {
+  --bg: #12100e;
+  --panel-bg: rgba(24, 20, 17, 0.92);
+  --text: #f2eadf;
+  --text-muted: #b5a692;
+  --border: #c9a45c;
+  --accent: #e0b96b;
+  --ok: #7aa874;
+  --warn: #e09f3e;
+  --danger: #d93829;
+  --bull: #7aa874;
+  --neut: #8c8275;
+  --bear: #d93829;
+  --chart-stroke: #d8b268;
+  --chart-fill: rgba(216, 178, 104, 0.14);
+  --font-main: 'Shippori Mincho', 'Yu Mincho', serif;
+  --font-num: 'Shippori Mincho', serif;
+  --radius: 2px;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(217, 56, 41, 0.09), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(201, 164, 92, 0.08), transparent 45%);
+}
+
+body.theme-wafu .panel,
+body.theme-wafu .indicator-card {
+  border: 1px solid rgba(201, 164, 92, 0.6);
+  box-shadow:
+    inset 0 0 0 3px #12100e,
+    inset 0 0 0 4px rgba(201, 164, 92, 0.25),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-wafu .live-dot {
+  color: #d93829; /* 朱印カラー */
+}
+
+body.theme-wafu .brand-title {
+  letter-spacing: 0.12em;
+}
+
+body.theme-wafu .message-box {
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  border-left: 4px solid #d93829;
+  background: rgba(12, 10, 8, 0.65);
+}
+
+body.theme-wafu .gauge-track {
+  border: 1px solid var(--border);
+  background: rgba(201, 164, 92, 0.08);
+}
+
+body.theme-wafu.state-danger.fx-on .condition-panel {
+  border-color: #d93829;
+  box-shadow: inset 0 0 0 3px #12100e, 0 0 22px rgba(217, 56, 41, 0.35);
+}
+
+/* =========================================================
+   THEME 4: STEAMPUNK MODE (真鍮・銅・蒸気計器盤)
+   ========================================================= */
+body.theme-steampunk {
+  --bg: #17110c;
+  --panel-bg: linear-gradient(160deg, rgba(40, 29, 20, 0.94), rgba(25, 18, 12, 0.96));
+  --text: #f3e0c2;
+  --text-muted: #b79468;
+  --border: #c6923f;
+  --accent: #f0b85a;
+  --ok: #78b86a;
+  --warn: #e89b32;
+  --danger: #d4422a;
+  --bull: #78b86a;
+  --neut: #8e7960;
+  --bear: #d4422a;
+  --chart-stroke: #f0b85a;
+  --chart-fill: rgba(240, 184, 90, 0.16);
+  --font-main: 'Share Tech Mono', 'Shippori Mincho', serif;
+  --font-num: 'Cinzel', 'Share Tech Mono', serif;
+  --radius: 4px;
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(198, 146, 63, 0.16), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(184, 115, 51, 0.12), transparent 50%);
+}
+
+body.theme-steampunk .panel,
+body.theme-steampunk .indicator-card {
+  border: 2px solid #9d6d2b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 160, 0.35),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.65),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* 真鍮リベット風の四隅アクセント */
+body.theme-steampunk .panel::before,
+body.theme-steampunk .indicator-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(240, 184, 90, 0.18);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+body.theme-steampunk .panel {
+  position: relative;
+}
+
+body.theme-steampunk .gauge-track {
+  height: 16px;
+  border: 2px solid #b58335;
+  border-radius: 8px;
+  background: #0d0906;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+body.theme-steampunk .gauge-fill {
+  border-radius: 6px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.12) 0px,
+    rgba(255, 255, 255, 0.12) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+body.theme-steampunk .message-box {
+  border: 1px solid #9d6d2b;
+  background: rgba(13, 9, 6, 0.72);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+body.theme-steampunk.state-danger.fx-on .condition-panel {
+  border-color: #d4422a;
+  box-shadow: 0 0 20px rgba(212, 66, 42, 0.4), inset 0 0 16px rgba(212, 66, 42, 0.15);
+}
+
+/* =========================================================
+   THEME 5: CHILLOUT MODE (Lo-Fiナイト・グラスモーフィズム)
+   ========================================================= */
+body.theme-chillout {
+  --bg: #111528;
+  --panel-bg: rgba(25, 30, 56, 0.62);
+  --text: #eef2ff;
+  --text-muted: #9aa7cf;
+  --border: rgba(165, 180, 252, 0.28);
+  --accent: #7dd3fc;
+  --ok: #6ee7b7;
+  --warn: #fcd34d;
+  --danger: #fda4af;
+  --bull: #6ee7b7;
+  --neut: #94a3b8;
+  --bear: #fda4af;
+  --chart-stroke: #7dd3fc;
+  --chart-fill: rgba(125, 211, 252, 0.22);
+  --font-main: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  --font-num: 'M PLUS Rounded 1c', sans-serif;
+  --radius: 16px;
+  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 50%, #172554 100%);
+  background-attachment: fixed;
+}
+
+body.theme-chillout .panel,
+body.theme-chillout .indicator-card {
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(8, 12, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.theme-chillout .ctrl-btn,
+body.theme-chillout .ctrl-select,
+body.theme-chillout .filter-btn,
+body.theme-chillout .sim-btn {
+  border-radius: 999px;
+  border-width: 1px;
+}
+
+body.theme-chillout .gauge-track {
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+body.theme-chillout .gauge-fill {
+  border-radius: 999px;
+}
+
+body.theme-chillout .message-box {
+  border-radius: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  background: rgba(15, 23, 42, 0.42);
+}
+
+body.theme-chillout .stacked-bar {
+  border-radius: 999px;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+body.theme-chillout .news-item {
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.36);
+}
+
+body.theme-chillout .tag-sent,
+body.theme-chillout .tag-region,
+body.theme-chillout .region-pill,
+body.theme-chillout .level-badge,
+body.theme-chillout .mini-badge {
+  border-radius: 999px;
+}
+
+body.theme-chillout.state-danger.fx-on .condition-panel {
+  border-color: rgba(253, 164, 175, 0.7);
+  box-shadow: 0 0 28px rgba(253, 164, 175, 0.22);
+}
+
+/* =========================================================
+   GLOBAL LAYOUT & CANVAS / TEXTURE OVERLAY
    ========================================================= */
 html, body {
   min-height: 100%;
@@ -121,9 +339,10 @@ html, body {
   font-family: var(--font-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.25s ease;
 }
 
-#matrix-canvas {
+#bg-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -131,14 +350,15 @@ html, body {
   z-index: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s ease;
 }
 
-body.theme-matrix.fx-on #matrix-canvas {
-  opacity: 0.35;
-}
+body.fx-on.theme-matrix #bg-canvas    { opacity: 0.35; }
+body.fx-on.theme-wafu #bg-canvas      { opacity: 0.55; }
+body.fx-on.theme-steampunk #bg-canvas { opacity: 0.42; }
+body.fx-on.theme-chillout #bg-canvas  { opacity: 0.65; }
 
-/* CRT走査線 / ピクセルグリッドオーバーレイ */
+/* 質感・走査線オーバーレイ (TEX: ON) */
 body.crt-on::after {
   content: "";
   position: fixed;
@@ -162,6 +382,27 @@ body.theme-8bit.crt-on::after {
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 4px 4px;
+}
+
+body.theme-wafu.crt-on::after {
+  /* 控えめな和紙・格子テクスチャ */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201, 164, 92, 0.03) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-45deg, rgba(201, 164, 92, 0.03) 0 1px, transparent 1px 18px);
+}
+
+body.theme-steampunk.crt-on::after {
+  /* 機械設計図風の極薄グリッド＋周辺ビネット */
+  background:
+    radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.48) 100%),
+    linear-gradient(rgba(240, 184, 90, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 184, 90, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+body.theme-chillout.crt-on::after {
+  /* 柔らかなシネマティック・ビネット */
+  background: radial-gradient(circle at center, transparent 60%, rgba(10, 14, 34, 0.42) 100%);
 }
 
 .app-shell {
@@ -244,11 +485,13 @@ body.theme-8bit.crt-on::after {
 .header-controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-.ctrl-btn {
-  background: transparent;
+.ctrl-btn,
+.ctrl-select {
+  background: rgba(0, 0, 0, 0.25);
   color: var(--text);
   border: 2px solid var(--border);
   font-family: var(--font-main);
@@ -256,24 +499,31 @@ body.theme-8bit.crt-on::after {
   padding: 6px 10px;
   cursor: pointer;
   letter-spacing: 0.04em;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.ctrl-btn.primary {
+.ctrl-select {
   border-color: var(--accent);
   color: var(--accent);
+  padding-right: 12px;
+}
+
+.ctrl-select option {
+  background-color: #141418;
+  color: #f4f4f4;
 }
 
 .ctrl-btn:hover,
-.ctrl-btn:focus-visible {
+.ctrl-btn:focus-visible,
+.ctrl-select:focus-visible {
   background: var(--text);
   color: #000000;
   outline: none;
 }
 
-.ctrl-btn.primary:hover {
-  background: var(--accent);
-  color: #000000;
+.ctrl-select:focus-visible {
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--accent);
 }
 
 /* =========================================================
@@ -353,7 +603,6 @@ body.theme-8bit.crt-on::after {
   transition: width 0.5s ease, background-color 0.3s ease;
 }
 
-/* 8-BITの区切り目盛り */
 body.theme-8bit .gauge-segments {
   position: absolute;
   inset: 0;
@@ -408,6 +657,7 @@ body.theme-matrix .ascii-bar {
 .msg-prefix {
   color: var(--accent);
   flex-shrink: 0;
+  font-weight: 700;
 }
 
 .msg-text {
@@ -419,6 +669,11 @@ body.theme-matrix .ascii-bar {
   color: var(--accent);
   align-self: flex-end;
   animation: blink-fast 0.8s steps(2, end) infinite;
+}
+
+body.theme-wafu .msg-cursor,
+body.theme-chillout .msg-cursor {
+  animation: blink-slow 2.2s ease-in-out infinite;
 }
 
 @keyframes blink-fast {
@@ -495,7 +750,7 @@ body.theme-matrix .ascii-bar {
 
 .mini-badge {
   font-size: 0.68rem;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border: 1px solid currentColor;
   line-height: 1.2;
 }
@@ -579,7 +834,7 @@ body.theme-matrix .ascii-bar {
 }
 
 .region-pill {
-  padding: 1px 6px;
+  padding: 1px 7px;
   border: 1px solid var(--border);
   font-size: 0.74rem;
 }
@@ -627,7 +882,7 @@ body.theme-matrix .ascii-bar {
 }
 
 .filter-btn.active {
-  color: #000000;
+  color: #0b0b0f;
   background: var(--accent);
   border-color: var(--accent);
   font-weight: 700;
@@ -643,7 +898,7 @@ body.theme-matrix .ascii-bar {
 
 .news-item {
   border-left: 3px solid var(--neut);
-  padding: 6px 10px;
+  padding: 7px 10px;
   background: rgba(255, 255, 255, 0.03);
   display: flex;
   flex-direction: column;
@@ -662,19 +917,23 @@ body.theme-matrix .ascii-bar {
 }
 
 .tag-region {
-  padding: 0 5px;
+  padding: 0 6px;
   border: 1px solid var(--text-muted);
   color: var(--text);
 }
 
 .tag-sent {
-  padding: 0 6px;
+  padding: 0 7px;
   font-weight: 700;
 }
 
-.tag-sent.bullish { color: #000; background: var(--bull); }
-.tag-sent.neutral { color: #000; background: var(--neut); }
-.tag-sent.bearish { color: #fff; background: var(--bear); }
+.tag-sent.bullish { color: #0a0a0e; background: var(--bull); }
+.tag-sent.neutral { color: #0a0a0e; background: var(--neut); }
+.tag-sent.bearish { color: #ffffff; background: var(--bear); }
+
+body.theme-chillout .tag-sent.bearish {
+  color: #1f1224;
+}
 
 .news-time {
   color: var(--text-muted);
@@ -727,7 +986,7 @@ body.theme-matrix .ascii-bar {
   border: 1px solid var(--text-muted);
   font-family: var(--font-main);
   font-size: 0.72rem;
-  padding: 3px 8px;
+  padding: 3px 9px;
   cursor: pointer;
 }
 
@@ -762,9 +1021,14 @@ body.theme-matrix .ascii-bar {
   .header-controls {
     width: 100%;
   }
+  .ctrl-select {
+    flex: 1.8;
+    font-size: 0.76rem;
+    padding: 6px 6px;
+  }
   .ctrl-btn {
     flex: 1;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     padding: 6px 4px;
     text-align: center;
   }
