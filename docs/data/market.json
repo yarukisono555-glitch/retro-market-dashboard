@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-01 12:19 JST",
+  "updated_at": "2026-12-01 19:17 JST",
   "market_condition": {
     "score": 29,
     "label": "FEAR",
     "level": "warn",
-    "rpg_message": "VIXが 21.96 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=21.96 / F&G=29. DEFENSIVE POSITIONING ADVISED."
+    "rpg_message": "VIXが 21.25 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=21.25 / F&G=29. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 21.96,
+      "value": 21.25,
       "unit": "",
-      "change": -1.85,
+      "change": -0.71,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        17.49,
         18.7,
         19.3,
         22.91,
@@ -32,7 +31,8 @@
         28.29,
         26.8,
         23.81,
-        21.96
+        21.96,
+        21.25
       ]
     },
     {
@@ -65,9 +65,9 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 159.69,
+      "value": 159.73,
       "unit": "円",
-      "change": 0.13,
+      "change": 0.17,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,15 +86,15 @@
         159.21,
         159.28,
         159.56,
-        159.69
+        159.73
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60454.0,
+      "value": 60356.0,
       "unit": "",
-      "change": 383.0,
+      "change": 285.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -113,7 +113,7 @@
         57499.0,
         58711.0,
         60071.0,
-        60454.0
+        60356.0
       ]
     },
     {
@@ -121,13 +121,12 @@
       "label": "FEAR & GREED (CNN)",
       "value": 29,
       "unit": "/100",
-      "change": 4,
+      "change": 0,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        40,
         37,
         31,
         26,
@@ -138,6 +137,7 @@
         11,
         21,
         21,
+        29,
         29,
         29,
         29
@@ -173,56 +173,72 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
+      "bullish": 0,
       "neutral": 3,
-      "bearish": 1
+      "bearish": 2
     },
     "jp": {
-      "bullish": 4,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 1
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Long-term bonds: A safer bet than the S&P 500 if inflation eases?",
-      "url": "https://www.thestreet.com/investing/long-term-bonds-a-safer-bet-than-the-sp-500-if-inflation-eases?.tsrc=rss",
+      "title": "The S&P 500 Correction Is No Surprise to Me. Here's Why I'm Not Worried About What Happens Next.",
+      "url": "https://www.fool.com/investing/2026/12/01/the-s-and-p-500-correction-is-no-surprise-to-me-here-s-why-i-m-not-worried-about-what-happens-next/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.73,
-      "published": "12/01 11:52"
+      "score": 0.79,
+      "published": "12/01 17:20"
     },
     {
       "region": "US",
-      "title": "The Market Just Gave Up All of Its Gains From This Year. Is a Market Crash Around the Corner?",
-      "url": "https://www.fool.com/investing/2026/11/30/the-market-just-gave-up-all-of-its-gains-from-this-year-is-a-market-crash-around-the-corner/?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.71,
-      "published": "12/01 11:16"
-    },
-    {
-      "region": "US",
-      "title": "If I Only Had $1,000 to Invest Right Now, Here's What I'd Do With It in Today's Market",
-      "url": "https://www.fool.com/investing/2026/11/30/if-only-had-1000-to-invest-right-now-what-id-do-with-it-todays-market/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.94,
-      "published": "12/01 10:31"
-    },
-    {
-      "region": "US",
-      "title": "ETFs Pull In $24.8B as Investors Buy the Dip",
-      "url": "http://www.etf.com/sections/weekly-etf-flows/etfs-pull-248b-investors-buy-dip?utm_source=yahoo-finance&utm_medium=rss&utm_campaign=yahoo-finance-rss&.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.69,
-      "published": "12/01 08:25"
-    },
-    {
-      "region": "US",
-      "title": "In November, she nailed the market bottom; Now the former Goldman Sachs analyst has another gutsy call on stocks",
-      "url": "https://www.thestreet.com/investing/former-goldman-sachs-analyst-helene-meisler-has-another-gutsy-call-on-stocks?.tsrc=rss",
+      "title": "This Wall Street Bank Just Declared an End to the Stock Market Correction, and It Expects a New Record Before the End of the Year. Time To Buy?",
+      "url": "https://www.fool.com/investing/2026/12/01/this-wall-street-bank-just-declared-an-end-to-the-stock-market-correction-and-it-expects-a-new-record-before-the-end-of-the-year/?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.74,
-      "published": "12/01 08:07"
+      "published": "12/01 16:50"
+    },
+    {
+      "region": "US",
+      "title": "AI Stocks Flash 3 Red Flags, Deutsche Bank Warns — ‘Dean Of Valuation’ Sees ‘Relief’ In S&P 500’s November Slide",
+      "url": "https://stocktwits.com/news-articles/markets/equity/ai-stocks-3-red-flags-deutsche-bank-dean-of-valuation-elief-sp500-november-slide/cNP624zR9oP?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.83,
+      "published": "12/01 16:31"
+    },
+    {
+      "region": "US",
+      "title": "Prediction: These 2 Consumer Stocks Will Beat the S&P 500 in 2027. Here's Why I'd Buy Them Now.",
+      "url": "https://www.fool.com/investing/2026/12/01/prediction-these-2-consumer-stocks-will-beat-the-s-and-p-500-in-2027-here-s-why-i-d-buy-them-now/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.84,
+      "published": "12/01 15:20"
+    },
+    {
+      "region": "US",
+      "title": "Asian stocks rise as chip demand lifts Korea, Taiwan; China shares lag",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-rise-chip-demand-035044793.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.58,
+      "published": "12/01 12:50"
+    },
+    {
+      "region": "JP",
+      "title": "食品スーパー苦境 25年度3割赤字",
+      "url": "https://news.yahoo.co.jp/pickup/6604687?source=rss",
+      "sentiment": "bearish",
+      "score": 0.44,
+      "published": "12/01 16:34"
+    },
+    {
+      "region": "JP",
+      "title": "日産元代表取締役 一部有罪確定へ",
+      "url": "https://news.yahoo.co.jp/pickup/6604698?source=rss",
+      "sentiment": "bearish",
+      "score": 0.44,
+      "published": "12/01 18:02"
     },
     {
       "region": "JP",
@@ -234,14 +250,6 @@
     },
     {
       "region": "JP",
-      "title": "ハウス食品 710億円で壱番屋譲渡",
-      "url": "https://news.yahoo.co.jp/pickup/6604608?source=rss",
-      "sentiment": "bullish",
-      "score": 0.63,
-      "published": "11/30 21:59"
-    },
-    {
-      "region": "JP",
       "title": "住宅ローン変動金利 2行引き上げ",
       "url": "https://news.yahoo.co.jp/pickup/6604604?source=rss",
       "sentiment": "bullish",
@@ -250,19 +258,11 @@
     },
     {
       "region": "JP",
-      "title": "ルイ・ヴィトンCEO交代 販売不振",
-      "url": "https://news.yahoo.co.jp/pickup/6604629?source=rss",
-      "sentiment": "bearish",
-      "score": 0.5,
-      "published": "12/01 07:39"
-    },
-    {
-      "region": "JP",
-      "title": "地方の20代が東京へ転職理由 分析",
-      "url": "https://news.yahoo.co.jp/pickup/6604645?source=rss",
+      "title": "コメ値下がり でもモチ値上げなぜ",
+      "url": "https://news.yahoo.co.jp/pickup/6604693?source=rss",
       "sentiment": "bullish",
-      "score": 0.44,
-      "published": "12/01 09:30"
+      "score": 0.45,
+      "published": "12/01 17:55"
     }
   ]
 }
