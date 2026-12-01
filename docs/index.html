@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MARKET COCKPIT // Retro Sentiment Dashboard</title>
+  <title>MARKET COCKPIT // Multi-Theme Sentiment Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
-<body class="theme-8bit crt-on">
-  <!-- MATRIX用 背景デジタルレインCanvas -->
-  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+<body class="theme-8bit fx-on crt-on">
+  <!-- 全テーマ共通 背景アニメーションCanvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <div id="app-shell" class="app-shell">
     <!-- HEADER -->
@@ -19,7 +19,7 @@
       <div class="header-left">
         <div class="brand-row">
           <span id="live-dot" class="live-dot" aria-hidden="true">●</span>
-          <h1 class="brand-title">MARKET COCKPIT <span class="version">v1.0</span></h1>
+          <h1 class="brand-title">MARKET COCKPIT <span class="version">v2.0</span></h1>
         </div>
         <div class="meta-row">
           <span id="updated-at">UPDATED: --</span>
@@ -28,14 +28,18 @@
       </div>
 
       <div class="header-controls">
-        <button id="btn-theme" class="ctrl-btn primary" type="button" title="8-BIT / MATRIX テーマ切替">
-          MODE: 8-BIT
-        </button>
-        <button id="btn-fx" class="ctrl-btn" type="button" title="背景・点滅演出のON/OFF">
+        <select id="select-theme" class="ctrl-select" aria-label="デザインテーマ切替" title="デザインテーマ切替">
+          <option value="8bit">THEME: 8-BIT</option>
+          <option value="matrix">THEME: MATRIX</option>
+          <option value="wafu">THEME: 和風 (WA)</option>
+          <option value="steampunk">THEME: STEAMPUNK</option>
+          <option value="chillout">THEME: CHILLOUT</option>
+        </select>
+        <button id="btn-fx" class="ctrl-btn" type="button" title="背景・アニメーション演出のON/OFF">
           FX: ON
         </button>
-        <button id="btn-crt" class="ctrl-btn" type="button" title="走査線・グリッド演出のON/OFF">
-          CRT: ON
+        <button id="btn-crt" class="ctrl-btn" type="button" title="走査線・質感オーバーレイのON/OFF">
+          TEX: ON
         </button>
       </div>
     </header>
@@ -54,7 +58,7 @@
         </div>
       </div>
 
-      <!-- ゲージ（8-BIT: HPバー風 / MATRIX: ASCIIブロック風） -->
+      <!-- ゲージ -->
       <div class="gauge-container">
         <div class="gauge-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gauge-track">
           <div id="gauge-fill" class="gauge-fill"></div>
@@ -68,7 +72,7 @@
         </div>
       </div>
 
-      <!-- コマンドメッセージウィンドウ -->
+      <!-- メッセージウィンドウ -->
       <div class="message-box">
         <span id="msg-prefix" class="msg-prefix">▶</span>
         <p id="condition-message" class="msg-text">データを よみこんでいます...</p>
@@ -141,15 +145,15 @@
       </ul>
     </section>
 
-    <!-- FOOTER & フェーズ1演出確認用シミュレータ -->
+    <!-- FOOTER & 演出確認シミュレータ -->
     <footer class="cockpit-footer">
       <div class="sim-controls">
         <span class="sim-label">UI TEST (演出確認):</span>
         <button class="sim-btn" data-sim="normal" type="button">NORMAL</button>
         <button class="sim-btn" data-sim="warn" type="button">WARN</button>
-        <button class="sim-btn" data-sim="danger" type="button">DANGER (瀕死演出)</button>
+        <button class="sim-btn" data-sim="danger" type="button">DANGER</button>
       </div>
-      <div class="footer-note">STATIC SERVERLESS COCKPIT // NO SUBSCRIPTION</div>
+      <div class="footer-note">STATIC SERVERLESS COCKPIT // 5 THEMES</div>
     </footer>
   </div>
 
