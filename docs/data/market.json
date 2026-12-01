@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-11-30 12:00 JST",
+  "updated_at": "2026-12-01 12:19 JST",
   "market_condition": {
-    "score": 25,
-    "label": "EXTREME FEAR",
-    "level": "danger",
-    "rpg_message": "きけん！ VIXは 23.81、きょうふ指数は 25 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=23.81 / F&G=25. EXTREME VOLATILITY DETECTED."
+    "score": 29,
+    "label": "FEAR",
+    "level": "warn",
+    "rpg_message": "VIXが 21.96 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=21.96 / F&G=29. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 23.81,
+      "value": 21.96,
       "unit": "",
-      "change": -2.99,
+      "change": -1.85,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        19.46,
         17.49,
         18.7,
         19.3,
@@ -32,21 +31,21 @@
         26.36,
         28.29,
         26.8,
-        23.81
+        23.81,
+        21.96
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 4.94,
+      "value": 4.92,
       "unit": "%",
-      "change": 0.09,
+      "change": -0.02,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        4.86,
         4.98,
         5.0,
         5.1,
@@ -59,21 +58,21 @@
         4.92,
         4.9,
         4.85,
-        4.94
+        4.94,
+        4.92
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 159.49,
+      "value": 159.69,
       "unit": "円",
-      "change": 0.21,
+      "change": 0.13,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        158.71,
         159.73,
         159.88,
         159.78,
@@ -86,21 +85,21 @@
         159.26,
         159.21,
         159.28,
-        159.49
+        159.56,
+        159.69
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 59465.0,
+      "value": 60454.0,
       "unit": "",
-      "change": 754.0,
+      "change": 383.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        60460.0,
         61249.0,
         60819.0,
         61142.0,
@@ -113,21 +112,21 @@
         57012.0,
         57499.0,
         58711.0,
-        59465.0
+        60071.0,
+        60454.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 25,
+      "value": 29,
       "unit": "/100",
-      "change": 9,
+      "change": 4,
       "change_unit": "",
-      "alert": "danger",
+      "alert": "warn",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        36,
         40,
         37,
         31,
@@ -139,8 +138,9 @@
         11,
         21,
         21,
-        25,
-        25
+        29,
+        29,
+        29
       ]
     },
     {
@@ -174,95 +174,95 @@
   "news_summary": {
     "us": {
       "bullish": 1,
-      "neutral": 2,
-      "bearish": 2
+      "neutral": 3,
+      "bearish": 1
     },
     "jp": {
-      "bullish": 5,
+      "bullish": 4,
       "neutral": 0,
-      "bearish": 0
+      "bearish": 1
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Dow Jones Futures Rise After Big Market Rally. SpaceX-Tesla Merger Seen Close.",
-      "url": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures-rise-after.html?.tsrc=rss",
+      "title": "Long-term bonds: A safer bet than the S&P 500 if inflation eases?",
+      "url": "https://www.thestreet.com/investing/long-term-bonds-a-safer-bet-than-the-sp-500-if-inflation-eases?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.48,
-      "published": "11/30 11:46"
+      "score": 0.73,
+      "published": "12/01 11:52"
     },
     {
       "region": "US",
-      "title": "‘I Have Not Felt This Gut Punched Since 2008,’ Says ‘Big Short’ Investor Steve Eisman. He Wants Nvidia’s Board to Resign for Rehiring Jensen Huang and Says 60% of the S&P 500 Now Rides on One Trade",
-      "url": "https://247wallst.com/investing/2026/11/29/i-have-not-felt-this-gut-punched-since-2008-says-big-short-investor-steve-eisman-he-wants-nvidias-board-to-resign-for-rehiring-jensen-huang-and-says-60-of-the-sp-500-now-rides-on-one-trad/?.tsrc=rss",
+      "title": "The Market Just Gave Up All of Its Gains From This Year. Is a Market Crash Around the Corner?",
+      "url": "https://www.fool.com/investing/2026/11/30/the-market-just-gave-up-all-of-its-gains-from-this-year-is-a-market-crash-around-the-corner/?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.9,
-      "published": "11/30 10:17"
+      "score": 0.71,
+      "published": "12/01 11:16"
     },
     {
       "region": "US",
-      "title": "U.S. stock index futures rise as markets look to bigger rebound in tech",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-index-futures-rise-011240454.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.79,
-      "published": "11/30 10:12"
-    },
-    {
-      "region": "US",
-      "title": "After a big rebound, tech stocks face ‘another moment of truth’ as Jensen Huang heads to Capitol Hill while SpaceX and Tesla reportedly near merger",
-      "url": "https://finance.yahoo.com/technology/articles/big-rebound-tech-stocks-face-001044830.html?.tsrc=rss",
+      "title": "If I Only Had $1,000 to Invest Right Now, Here's What I'd Do With It in Today's Market",
+      "url": "https://www.fool.com/investing/2026/11/30/if-only-had-1000-to-invest-right-now-what-id-do-with-it-todays-market/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.44,
-      "published": "11/30 09:10"
-    },
-    {
-      "region": "US",
-      "title": "5 Big-Time Stocks Down About 70% From Their Highs. Here Is the Most Interesting One.",
-      "url": "https://www.fool.com/investing/2026/11/29/5-big-time-stocks-down-about-70-from-their-highs-here-is-the-most-interesting-one/?.tsrc=rss",
-      "sentiment": "bearish",
       "score": 0.94,
-      "published": "11/30 08:55"
+      "published": "12/01 10:31"
+    },
+    {
+      "region": "US",
+      "title": "ETFs Pull In $24.8B as Investors Buy the Dip",
+      "url": "http://www.etf.com/sections/weekly-etf-flows/etfs-pull-248b-investors-buy-dip?utm_source=yahoo-finance&utm_medium=rss&utm_campaign=yahoo-finance-rss&.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.69,
+      "published": "12/01 08:25"
+    },
+    {
+      "region": "US",
+      "title": "In November, she nailed the market bottom; Now the former Goldman Sachs analyst has another gutsy call on stocks",
+      "url": "https://www.thestreet.com/investing/former-goldman-sachs-analyst-helene-meisler-has-another-gutsy-call-on-stocks?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.74,
+      "published": "12/01 08:07"
     },
     {
       "region": "JP",
-      "title": "飲食料品 春にかけ値上げラッシュ",
-      "url": "https://news.yahoo.co.jp/pickup/6604515?source=rss",
+      "title": "NVIDIA AI半導体の輸出管理を強化",
+      "url": "https://news.yahoo.co.jp/pickup/6604634?source=rss",
       "sentiment": "bullish",
-      "score": 0.51,
-      "published": "11/30 10:19"
+      "score": 0.74,
+      "published": "12/01 08:27"
     },
     {
       "region": "JP",
-      "title": "首相会見の分析記事 朝日公開停止",
-      "url": "https://news.yahoo.co.jp/pickup/6604462?source=rss",
+      "title": "ハウス食品 710億円で壱番屋譲渡",
+      "url": "https://news.yahoo.co.jp/pickup/6604608?source=rss",
       "sentiment": "bullish",
-      "score": 0.34,
-      "published": "11/29 21:19"
+      "score": 0.63,
+      "published": "11/30 21:59"
     },
     {
       "region": "JP",
-      "title": "TOTO 半導体ビジネスで急成長",
-      "url": "https://news.yahoo.co.jp/pickup/6604401?source=rss",
+      "title": "住宅ローン変動金利 2行引き上げ",
+      "url": "https://news.yahoo.co.jp/pickup/6604604?source=rss",
       "sentiment": "bullish",
-      "score": 0.51,
-      "published": "11/29 13:59"
+      "score": 0.6,
+      "published": "11/30 21:50"
     },
     {
       "region": "JP",
-      "title": "昭和HD 会社更生手続き開始決定",
-      "url": "https://news.yahoo.co.jp/pickup/6604503?source=rss",
-      "sentiment": "bullish",
-      "score": 0.55,
-      "published": "11/30 09:03"
+      "title": "ルイ・ヴィトンCEO交代 販売不振",
+      "url": "https://news.yahoo.co.jp/pickup/6604629?source=rss",
+      "sentiment": "bearish",
+      "score": 0.5,
+      "published": "12/01 07:39"
     },
     {
       "region": "JP",
-      "title": "iDeCoの掛け金上限 12月から拡大",
-      "url": "https://news.yahoo.co.jp/pickup/6604521?source=rss",
+      "title": "地方の20代が東京へ転職理由 分析",
+      "url": "https://news.yahoo.co.jp/pickup/6604645?source=rss",
       "sentiment": "bullish",
-      "score": 0.49,
-      "published": "11/30 11:23"
+      "score": 0.44,
+      "published": "12/01 09:30"
     }
   ]
 }
