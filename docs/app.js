@@ -1,11 +1,13 @@
 (() => {
   "use strict";
 
+  const VALID_THEMES = ["8bit", "matrix", "wafu", "steampunk", "chillout"];
+
   // =========================================================
-  // 1. FALLBACK DATA (file://直開きでfetch不可時のデモデータ)
+  // 1. FALLBACK DATA (オフライン/file://直開き時のデモデータ)
   // =========================================================
   const FALLBACK_DATA = {
-    updated_at: "2026-11-28 07:05 JST",
+    updated_at: "2026-12-01 07:05 JST",
     market_condition: {
       score: 38,
       label: "FEAR",
@@ -16,45 +18,40 @@
     cards: [
       { id: "vix", label: "VIX (恐怖指数)", value: 21.45, unit: "", change: 1.82, change_unit: "", alert: "warn", status: "ok", note: "20超で警戒 / 30超で危険", history: [15.8, 16.2, 16.0, 16.9, 17.4, 17.1, 18.0, 18.6, 18.2, 19.1, 19.5, 19.8, 19.63, 21.45] },
       { id: "us10y", label: "US 10Y 利回り", value: 4.32, unit: "%", change: 0.04, change_unit: "%", alert: "normal", status: "ok", note: "米長期金利の指標", history: [4.12, 4.15, 4.18, 4.16, 4.20, 4.22, 4.21, 4.25, 4.24, 4.27, 4.29, 4.26, 4.28, 4.32] },
-      { id: "usdjpy", label: "USD / JPY", value: 152.40, unit: "円", change: -0.35, change_unit: "", alert: "normal", status: "ok", note: "円安=輸出株追い風", history: [154.1, 153.8, 154.0, 153.5, 153.9, 153.2, 153.0, 152.9, 153.4, 153.1, 152.8, 152.9, 152.75, 152.40] },
-      { id: "nikkei", label: "日経平均 (N225)", value: 38420, unit: "", change: -210, change_unit: "", alert: "normal", status: "ok", note: "東京市場ベンチマーク", history: [39100, 39250, 39080, 38900, 39120, 38850, 38790, 38920, 38800, 38710, 38680, 38590, 38630, 38420] },
+      { id: "usdjpy", label: "USD / JPY", value: 159.54, unit: "円", change: 0.12, change_unit: "", alert: "normal", status: "ok", note: "円安=輸出株追い風", history: [157.8, 158.1, 158.0, 158.5, 158.9, 158.6, 158.4, 158.9, 159.1, 159.0, 159.2, 159.3, 159.42, 159.54] },
+      { id: "nikkei", label: "日経平均 (N225)", value: 57499, unit: "", change: 487, change_unit: "", alert: "normal", status: "ok", note: "東京市場ベンチマーク", history: [56100, 56250, 56080, 56300, 56520, 56450, 56690, 56820, 56700, 56910, 57080, 56990, 57012, 57499] },
       { id: "fear_greed", label: "FEAR & GREED", value: 38, unit: "/100", change: -6, change_unit: "", alert: "warn", status: "ok", note: "25以下:極度恐怖 / 75以上:強欲", history: [58, 56, 55, 52, 50, 51, 48, 46, 47, 45, 43, 44, 44, 38] },
-      { id: "slot_sentiment_extra", label: "PUT/CALL RATIO", value: 1.05, unit: "", change: 0.08, change_unit: "", alert: "warn", status: "stale", note: "1.0超えで弱気ヘッジ増", history: [0.82, 0.84, 0.81, 0.86, 0.88, 0.85, 0.90, 0.92, 0.91, 0.94, 0.96, 0.95, 0.97, 1.05] }
+      { id: "slot_sentiment_extra", label: "PUT/CALL RATIO", value: 1.05, unit: "", change: -0.12, change_unit: "", alert: "warn", status: "ok", note: "1.0超えで弱気ヘッジ増", history: [0.82, 0.84, 0.81, 0.86, 0.88, 0.85, 0.90, 0.92, 0.91, 0.94, 0.96, 1.18, 1.17, 1.05] }
     ],
     news_summary: {
       us: { bullish: 3, neutral: 2, bearish: 4 },
       jp: { bullish: 2, neutral: 2, bearish: 3 }
     },
     news: [
-      { region: "US", title: "Fed officials signal caution on rate cuts as inflation remains sticky", url: "https://finance.yahoo.com/", sentiment: "bearish", score: 0.91, published: "11/28 06:15" },
-      { region: "JP", title: "日経平均は反落、米長期金利の上昇を嫌気し半導体関連に売り", url: "https://finance.yahoo.co.jp/", sentiment: "bearish", score: 0.87, published: "11/28 06:00" },
-      { region: "US", title: "AI infrastructure demand drives strong cloud revenue outlook for major tech firms", url: "https://finance.yahoo.com/", sentiment: "bullish", score: 0.89, published: "11/28 05:40" },
-      { region: "JP", title: "国内大手商社、自社株買いと増配を発表 株主還元強化を好感", url: "https://finance.yahoo.co.jp/", sentiment: "bullish", score: 0.85, published: "11/28 05:10" },
-      { region: "US", title: "Treasury yields edge higher ahead of key labor market data release", url: "https://finance.yahoo.com/", sentiment: "neutral", score: 0.72, published: "11/28 04:30" },
-      { region: "JP", title: "円相場は152円台半ばで小動き、日米金融政策の行方を見極め", url: "https://finance.yahoo.co.jp/", sentiment: "neutral", score: 0.78, published: "11/28 03:50" },
-      { region: "US", title: "Semiconductor index slips on export restriction concerns", url: "https://finance.yahoo.com/", sentiment: "bearish", score: 0.84, published: "11/28 02:20" }
+      { region: "US", title: "Fed officials signal caution on rate cuts as inflation remains sticky", url: "https://finance.yahoo.com/", sentiment: "bearish", score: 0.91, published: "12/01 06:15" },
+      { region: "JP", title: "日経平均は反発、輸出関連や半導体主力株に買い戻しの動き", url: "https://finance.yahoo.co.jp/", sentiment: "bullish", score: 0.87, published: "12/01 06:00" }
     ]
   };
 
   // =========================================================
   // 2. APP STATE
   // =========================================================
+  const savedTheme = localStorage.getItem("mc_theme");
   const state = {
-    theme: localStorage.getItem("mc_theme") || "8bit",       // "8bit" | "matrix"
-    fx: localStorage.getItem("mc_fx") !== "off",             // true | false
-    crt: localStorage.getItem("mc_crt") !== "off",           // true | false
-    regionFilter: "ALL",                                     // "ALL" | "US" | "JP"
-    sentFilter: "ALL",                                       // "ALL" | "bullish" | "bearish"
+    theme: VALID_THEMES.includes(savedTheme) ? savedTheme : "8bit",
+    fx: localStorage.getItem("mc_fx") !== "off",
+    crt: localStorage.getItem("mc_crt") !== "off",
+    regionFilter: "ALL",
+    sentFilter: "ALL",
     data: null,
     typingTimer: null
   };
 
-  // DOM要素キャッシュ
   const els = {
     body: document.body,
     updatedAt: document.getElementById("updated-at"),
     sourceBadge: document.getElementById("data-source-badge"),
-    btnTheme: document.getElementById("btn-theme"),
+    selectTheme: document.getElementById("select-theme"),
     btnFx: document.getElementById("btn-fx"),
     btnCrt: document.getElementById("btn-crt"),
     condBadge: document.getElementById("condition-badge"),
@@ -72,63 +69,215 @@
     usStackedBar: document.getElementById("us-stacked-bar"),
     jpStackedBar: document.getElementById("jp-stacked-bar"),
     newsList: document.getElementById("news-list"),
-    canvas: document.getElementById("matrix-canvas")
+    canvas: document.getElementById("bg-canvas")
   };
 
   // =========================================================
-  // 3. MATRIX DIGITAL RAIN ENGINE (省電力制御つき)
+  // 3. MULTI-THEME BACKGROUND CANVAS ENGINE (省電力制御つき)
   // =========================================================
-  const matrixRain = (() => {
+  const bgEngine = (() => {
     const ctx = els.canvas.getContext("2d");
-    const chars = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789$¥%▲▼";
-    let fontSize = 14;
-    let columns = 0;
-    let drops = [];
+    const matrixChars = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789$¥%▲▼";
+    let w = 0;
+    let h = 0;
     let rafId = null;
     let lastTime = 0;
+    let activeMode = null;
 
-    function resize() {
-      els.canvas.width = window.innerWidth;
-      els.canvas.height = window.innerHeight;
-      columns = Math.floor(els.canvas.width / fontSize);
-      drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -30));
+    // テーマ別パーティクル状態
+    let drops = [];
+    let petals = [];
+    let steams = [];
+    let gears = [];
+    let orbs = [];
+
+    function initParticles(mode) {
+      w = els.canvas.width = window.innerWidth;
+      h = els.canvas.height = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      if (mode === "matrix") {
+        const cols = Math.floor(w / 14);
+        drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -30));
+      } else if (mode === "wafu") {
+        // 金箔と淡紅の花びら
+        petals = Array.from({ length: 34 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: -0.35 - Math.random() * 0.45,
+          vy: 0.45 + Math.random() * 0.65,
+          size: 3 + Math.random() * 5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.04,
+          isGold: Math.random() > 0.45
+        }));
+      } else if (mode === "steampunk") {
+        // 立ち昇る蒸気＋背景でゆっくり回る真鍮ギア
+        steams = Array.from({ length: 24 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 22 + Math.random() * 48,
+          vy: -0.35 - Math.random() * 0.45,
+          vx: (Math.random() - 0.5) * 0.3,
+          alpha: 0.04 + Math.random() * 0.07
+        }));
+        gears = [
+          { x: w * 0.12, y: h * 0.22, r: 78, teeth: 14, angle: 0, speed: 0.004 },
+          { x: w * 0.88, y: h * 0.78, r: 96, teeth: 18, angle: 0.4, speed: -0.003 },
+          { x: w * 0.78, y: h * 0.16, r: 54, teeth: 10, angle: 1.1, speed: 0.006 }
+        ];
+      } else if (mode === "chillout") {
+        // Lo-Fi ナイトの浮遊ボケ光オーブ
+        const colors = [
+          "rgba(125, 211, 252, 0.22)",
+          "rgba(196, 181, 253, 0.20)",
+          "rgba(249, 168, 212, 0.16)",
+          "rgba(110, 231, 183, 0.16)"
+        ];
+        orbs = Array.from({ length: 14 }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 55 + Math.random() * 110,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          color: colors[i % colors.length]
+        }));
+      }
     }
 
-    function draw(timestamp) {
-      rafId = requestAnimationFrame(draw);
-      if (timestamp - lastTime < 55) return; // 約18fpsでCPU負荷抑制
+    function drawGear(g) {
+      ctx.save();
+      ctx.translate(g.x, g.y);
+      ctx.rotate(g.angle);
+      ctx.strokeStyle = "rgba(198, 146, 63, 0.22)";
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      for (let i = 0; i < g.teeth; i++) {
+        const a1 = (i / g.teeth) * Math.PI * 2;
+        const a2 = ((i + 0.35) / g.teeth) * Math.PI * 2;
+        const a3 = ((i + 0.5) / g.teeth) * Math.PI * 2;
+        const a4 = ((i + 0.85) / g.teeth) * Math.PI * 2;
+        const rIn = g.r - 8;
+        const rOut = g.r + 6;
+        if (i === 0) ctx.moveTo(Math.cos(a1) * rIn, Math.sin(a1) * rIn);
+        else ctx.lineTo(Math.cos(a1) * rIn, Math.sin(a1) * rIn);
+        ctx.lineTo(Math.cos(a2) * rOut, Math.sin(a2) * rOut);
+        ctx.lineTo(Math.cos(a3) * rOut, Math.sin(a3) * rOut);
+        ctx.lineTo(Math.cos(a4) * rIn, Math.sin(a4) * rIn);
+      }
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, g.r * 0.45, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function tick(timestamp) {
+      rafId = requestAnimationFrame(tick);
+      if (timestamp - lastTime < 45) return;
       lastTime = timestamp;
 
-      ctx.fillStyle = "rgba(2, 8, 4, 0.09)";
-      ctx.fillRect(0, 0, els.canvas.width, els.canvas.height);
-
-      ctx.fillStyle = "#00ff41";
-      ctx.font = `${fontSize}px monospace`;
-
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > els.canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
+      if (activeMode === "matrix") {
+        ctx.fillStyle = "rgba(2, 8, 4, 0.09)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#00ff41";
+        ctx.font = "14px monospace";
+        for (let i = 0; i < drops.length; i++) {
+          const ch = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+          ctx.fillText(ch, i * 14, drops[i] * 14);
+          if (drops[i] * 14 > h && Math.random() > 0.975) drops[i] = 0;
+          drops[i]++;
         }
-        drops[i]++;
+      } else if (activeMode === "wafu") {
+        ctx.clearRect(0, 0, w, h);
+        petals.forEach((p) => {
+          p.x += p.vx + Math.sin(p.angle) * 0.25;
+          p.y += p.vy;
+          p.angle += p.spin;
+          if (p.y > h + 15) { p.y = -12; p.x = Math.random() * w; }
+          if (p.x < -15) p.x = w + 12;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          if (p.isGold) {
+            ctx.fillStyle = "rgba(224, 185, 107, 0.55)";
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.75);
+          } else {
+            ctx.fillStyle = "rgba(225, 120, 125, 0.45)";
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+      } else if (activeMode === "steampunk") {
+        ctx.clearRect(0, 0, w, h);
+        gears.forEach((g) => {
+          g.angle += g.speed;
+          drawGear(g);
+        });
+        steams.forEach((s) => {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.y < -s.r * 2) {
+            s.y = h + s.r;
+            s.x = Math.random() * w;
+          }
+          const grad = ctx.createRadialGradient(s.x, s.y, 2, s.x, s.y, s.r);
+          grad.addColorStop(0, `rgba(240, 210, 165, ${s.alpha})`);
+          grad.addColorStop(1, "rgba(240, 210, 165, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (activeMode === "chillout") {
+        ctx.clearRect(0, 0, w, h);
+        orbs.forEach((o) => {
+          o.x += o.vx;
+          o.y += o.vy;
+          if (o.x < -o.r) o.x = w + o.r;
+          if (o.x > w + o.r) o.x = -o.r;
+          if (o.y < -o.r) o.y = h + o.r;
+          if (o.y > h + o.r) o.y = -o.r;
+
+          const grad = ctx.createRadialGradient(o.x, o.y, 4, o.x, o.y, o.r);
+          grad.addColorStop(0, o.color);
+          grad.addColorStop(1, "rgba(15, 23, 42, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
       }
     }
 
     function sync() {
-      const shouldRun = state.theme === "matrix" && state.fx && document.visibilityState === "visible";
-      if (shouldRun && !rafId) {
-        resize();
-        rafId = requestAnimationFrame(draw);
-      } else if (!shouldRun && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+      const animatedThemes = ["matrix", "wafu", "steampunk", "chillout"];
+      const shouldRun = animatedThemes.includes(state.theme) && state.fx && document.visibilityState === "visible";
+
+      if (shouldRun) {
+        if (activeMode !== state.theme || !rafId) {
+          activeMode = state.theme;
+          initParticles(activeMode);
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+      } else {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        activeMode = null;
         ctx.clearRect(0, 0, els.canvas.width, els.canvas.height);
       }
     }
 
     window.addEventListener("resize", () => {
-      if (rafId) resize();
+      if (rafId && activeMode) initParticles(activeMode);
     });
     document.addEventListener("visibilitychange", sync);
 
@@ -136,7 +285,7 @@
   })();
 
   // =========================================================
-  // 4. UTILITIES
+  // 4. UTILITIES & THEME MESSAGE / CHART GENERATORS
   // =========================================================
   function safeUrl(url) {
     if (typeof url !== "string") return "#";
@@ -157,7 +306,56 @@
     return { text: `0.00${unit} ─`, cls: "change-flat" };
   }
 
-  // SVGミニチャート描画 (8-BIT: 階段ステップ / MATRIX: レーザー折れ線)
+  function getVixValue() {
+    const vixCard = (state.data?.cards || []).find((c) => c.id === "vix");
+    return vixCard && typeof vixCard.value === "number" ? vixCard.value : "--";
+  }
+
+  function buildThemeMessage(cond, score, level) {
+    const vix = getVixValue();
+
+    if (state.theme === "8bit") {
+      return {
+        prefix: "▶",
+        cursor: "▼",
+        text: cond.rpg_message || "市場は おだやかだ。",
+        typing: false
+      };
+    }
+    if (state.theme === "matrix") {
+      return {
+        prefix: ">_",
+        cursor: "█",
+        text: cond.matrix_message || "[SYS_OK] MARKET NOMINAL.",
+        typing: true
+      };
+    }
+    if (state.theme === "wafu") {
+      const map = {
+        danger: `荒波の兆しあり。恐怖指数は${score}、VIXは${vix}に及ぶ。慌てず守りを固め、機を待つべし。`,
+        warn: `相場の風に乱れあり（恐怖指数 ${score} / VIX ${vix}）。足元を確かめ、慎重に見極める時なり。`,
+        normal: `相場は凪の様相（恐怖指数 ${score} / VIX ${vix}）。焦らず大局の流れを静かに観るべし。`
+      };
+      return { prefix: "【見立て】", cursor: "印", text: map[level] || map.normal, typing: false };
+    }
+    if (state.theme === "steampunk") {
+      const map = {
+        danger: `PRESSURE CRITICAL // VIX=${vix}, F&G=${score}. 蒸気圧が危険域へ到達。安全弁を確認しリスクを絞れ。`,
+        warn: `PRESSURE ELEVATED // VIX=${vix}, F&G=${score}. ボイラー負荷上昇中。計器の振れを注視せよ。`,
+        normal: `PRESSURE NOMINAL // VIX=${vix}, F&G=${score}. 各計器は安定稼働中。巡航速度を維持。`
+      };
+      return { prefix: "⚙ LOG:", cursor: "◈", text: map[level] || map.normal, typing: true };
+    }
+    // chillout
+    const map = {
+      danger: `少し相場が荒れ気味（F&G ${score} / VIX ${vix}）。深呼吸して、自分のペースでリスク管理を。`,
+      warn: `やや警戒ムード（F&G ${score} / VIX ${vix}）。無理に追いかけず、落ち着いて流れを眺めよう。`,
+      normal: `穏やかなマーケット（F&G ${score} / VIX ${vix}）。コーヒー片手に、ゆったり次のシナリオを描こう。`
+    };
+    return { prefix: "✦", cursor: "◦", text: map[level] || map.normal, typing: false };
+  }
+
+  // テーマ別 SVGミニチャート描画
   function buildSparklineSVG(history, cardId) {
     if (!Array.isArray(history) || history.length < 2) {
       return `<svg viewBox="0 0 160 44"><line x1="0" y1="22" x2="160" y2="22" stroke="currentColor" stroke-dasharray="4 4" opacity="0.4"/></svg>`;
@@ -179,9 +377,9 @@
 
     const last = points[points.length - 1];
     const peak = points.reduce((a, b) => (b.v > a.v ? b : a), points[0]);
+    const gradId = `grad-${state.theme}-${cardId}`;
 
     if (state.theme === "8bit") {
-      // 階段状ステップパス
       let d = `M ${points[0].x} ${points[0].y}`;
       for (let i = 1; i < points.length; i++) {
         d += ` H ${points[i].x} V ${points[i].y}`;
@@ -200,47 +398,94 @@
           <path d="${d}" fill="none" stroke="var(--chart-stroke)" stroke-width="2" shape-rendering="crispEdges"/>
           ${dots}
         </svg>`;
-    } else {
-      // MATRIX レーザーライン＋グラデーション塗りつぶし＋ピークマーカー
-      const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
-      const areaPath = `${linePath} L ${last.x} ${h} L ${points[0].x} ${h} Z`;
-      const gradId = `grad-${cardId}`;
+    }
 
+    const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+    const areaPath = `${linePath} L ${last.x} ${h} L ${points[0].x} ${h} Z`;
+
+    if (state.theme === "wafu") {
       return `
         <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#00ff41" stop-opacity="0.35"/>
-              <stop offset="100%" stop-color="#00ff41" stop-opacity="0.0"/>
+              <stop offset="0%" stop-color="#e0b96b" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#e0b96b" stop-opacity="0.0"/>
             </linearGradient>
           </defs>
           <path d="${areaPath}" fill="url(#${gradId})"/>
-          <path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="1.8"/>
-          <circle cx="${peak.x}" cy="${peak.y}" r="2.2" fill="#ffb000"/>
-          <circle cx="${last.x}" cy="${last.y}" r="3" fill="#a6ffcb"/>
+          <path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="1.9" stroke-linejoin="round"/>
+          <circle cx="${last.x}" cy="${last.y}" r="3.4" fill="#d93829" stroke="#f2eadf" stroke-width="0.9"/>
         </svg>`;
     }
+
+    if (state.theme === "steampunk") {
+      return `
+        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f0b85a" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#f0b85a" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="11" x2="${w}" y2="11" stroke="rgba(240,184,90,0.16)" stroke-dasharray="2 3"/>
+          <line x1="0" y1="22" x2="${w}" y2="22" stroke="rgba(240,184,90,0.22)" stroke-dasharray="2 3"/>
+          <line x1="0" y1="33" x2="${w}" y2="33" stroke="rgba(240,184,90,0.16)" stroke-dasharray="2 3"/>
+          <path d="${areaPath}" fill="url(#${gradId})"/>
+          <path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="2"/>
+          <circle cx="${last.x}" cy="${last.y}" r="3.2" fill="#f3e0c2" stroke="#9d6d2b" stroke-width="1.2"/>
+        </svg>`;
+    }
+
+    if (state.theme === "chillout") {
+      return `
+        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <path d="${areaPath}" fill="url(#${gradId})"/>
+          <path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="${last.x}" cy="${last.y}" r="3.4" fill="#f9a8d4"/>
+        </svg>`;
+    }
+
+    // MATRIX
+    return `
+      <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00ff41" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#00ff41" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#${gradId})"/>
+        <path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="1.8"/>
+        <circle cx="${peak.x}" cy="${peak.y}" r="2.2" fill="#ffb000"/>
+        <circle cx="${last.x}" cy="${last.y}" r="3" fill="#a6ffcb"/>
+      </svg>`;
   }
 
   // =========================================================
   // 5. RENDERING
   // =========================================================
   function applyUiToggles() {
-    els.body.classList.toggle("theme-8bit", state.theme === "8bit");
-    els.body.classList.toggle("theme-matrix", state.theme === "matrix");
+    VALID_THEMES.forEach((t) => els.body.classList.remove(`theme-${t}`));
+    els.body.classList.add(`theme-${state.theme}`);
     els.body.classList.toggle("fx-on", state.fx);
     els.body.classList.toggle("crt-on", state.crt);
 
-    els.btnTheme.textContent = state.theme === "8bit" ? "MODE: 8-BIT" : "MODE: MATRIX";
+    els.selectTheme.value = state.theme;
     els.btnFx.textContent = state.fx ? "FX: ON" : "FX: OFF";
-    els.btnCrt.textContent = state.crt ? "CRT: ON" : "CRT: OFF";
+    els.btnCrt.textContent = state.crt ? "TEX: ON" : "TEX: OFF";
 
-    matrixRain.sync();
+    bgEngine.sync();
   }
 
   function renderCondition(cond) {
     const score = Math.max(0, Math.min(100, Number(cond.score) || 0));
-    const level = cond.level || "normal"; // normal | warn | danger
+    const level = cond.level || "normal";
 
     els.body.classList.remove("state-normal", "state-warn", "state-danger");
     els.body.classList.add(`state-${level}`);
@@ -256,7 +501,6 @@
     els.condScore.textContent = String(score);
     els.condLabel.textContent = `(${cond.label || "--"})`;
 
-    // ゲージ色と幅
     els.gaugeTrack.setAttribute("aria-valuenow", String(score));
     els.gaugeFill.style.width = `${score}%`;
     if (score <= 25) {
@@ -267,40 +511,33 @@
       els.gaugeFill.style.backgroundColor = "var(--ok)";
     }
 
-    // MATRIX用 ASCIIプログレスバー
     const totalBlocks = 24;
     const filledBlocks = Math.round((score / 100) * totalBlocks);
     const barStr = "|".repeat(filledBlocks) + ".".repeat(totalBlocks - filledBlocks);
     els.asciiBar.textContent = `F&G_METER [${barStr}] ${score}/100`;
 
-    // メッセージ表示（8-BITはRPG風、MATRIXはタイピング風）
     if (state.typingTimer) {
       clearInterval(state.typingTimer);
       state.typingTimer = null;
     }
 
-    if (state.theme === "8bit") {
-      els.msgPrefix.textContent = "▶";
-      els.msgCursor.textContent = "▼";
-      els.condMessage.textContent = cond.rpg_message || "市場は おだやかだ。";
+    const msgObj = buildThemeMessage(cond, score, level);
+    els.msgPrefix.textContent = msgObj.prefix;
+    els.msgCursor.textContent = msgObj.cursor;
+
+    if (msgObj.typing && state.fx) {
+      els.condMessage.textContent = "";
+      let idx = 0;
+      state.typingTimer = setInterval(() => {
+        idx++;
+        els.condMessage.textContent = msgObj.text.slice(0, idx);
+        if (idx >= msgObj.text.length) {
+          clearInterval(state.typingTimer);
+          state.typingTimer = null;
+        }
+      }, 16);
     } else {
-      els.msgPrefix.textContent = ">_";
-      els.msgCursor.textContent = "█";
-      const fullText = cond.matrix_message || "[SYS_OK] MARKET NOMINAL.";
-      if (!state.fx) {
-        els.condMessage.textContent = fullText;
-      } else {
-        els.condMessage.textContent = "";
-        let idx = 0;
-        state.typingTimer = setInterval(() => {
-          idx++;
-          els.condMessage.textContent = fullText.slice(0, idx);
-          if (idx >= fullText.length) {
-            clearInterval(state.typingTimer);
-            state.typingTimer = null;
-          }
-        }, 18);
-      }
+      els.condMessage.textContent = msgObj.text;
     }
   }
 
@@ -313,7 +550,6 @@
 
       const chg = formatChange(card.change, card.change_unit || "");
 
-      // バッジ生成
       const badges = [];
       if (card.alert === "warn") badges.push(`<span class="mini-badge warn">警戒</span>`);
       if (card.alert === "danger") badges.push(`<span class="mini-badge danger">危険</span>`);
@@ -428,11 +664,13 @@
   // 6. EVENTS & DATA FETCH
   // =========================================================
   function bindEvents() {
-    els.btnTheme.addEventListener("click", () => {
-      state.theme = state.theme === "8bit" ? "matrix" : "8bit";
+    els.selectTheme.addEventListener("change", (e) => {
+      const next = e.target.value;
+      if (!VALID_THEMES.includes(next)) return;
+      state.theme = next;
       localStorage.setItem("mc_theme", state.theme);
       applyUiToggles();
-      renderAll(); // SVGチャートとメッセージ表現をテーマに合わせて再描画
+      renderAll();
     });
 
     els.btnFx.addEventListener("click", () => {
@@ -447,7 +685,6 @@
       applyUiToggles();
     });
 
-    // 地域フィルタ
     document.querySelectorAll("[data-filter-region]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-filter-region]").forEach((b) => b.classList.remove("active"));
@@ -457,7 +694,6 @@
       });
     });
 
-    // 感情フィルタ
     document.querySelectorAll("[data-filter-sent]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-filter-sent]").forEach((b) => b.classList.remove("active"));
@@ -467,7 +703,6 @@
       });
     });
 
-    // フェーズ1 演出テスト用ボタン
     document.querySelectorAll("[data-sim]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!state.data) return;
@@ -511,7 +746,6 @@
       state.data = await res.json();
       els.sourceBadge.classList.add("hidden");
     } catch (err) {
-      // file:// 直開き等でfetchが弾かれた場合は内蔵デモデータで動作継続
       console.warn("market.json fetch failed, using fallback data:", err);
       state.data = structuredClone(FALLBACK_DATA);
       els.sourceBadge.textContent = "LOCAL FALLBACK DEMO";
