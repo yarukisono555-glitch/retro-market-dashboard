@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-02 20:25 JST",
+  "updated_at": "2026-12-03 02:06 JST",
   "market_condition": {
-    "score": 31,
+    "score": 32,
     "label": "FEAR",
     "level": "warn",
-    "rpg_message": "VIXが 19.67 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=19.67 / F&G=31. DEFENSIVE POSITIONING ADVISED."
+    "rpg_message": "VIXが 18.71 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=18.71 / F&G=32. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 19.67,
+      "value": 18.71,
       "unit": "",
-      "change": 0.41,
+      "change": -0.55,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -32,21 +32,20 @@
         23.81,
         21.96,
         19.26,
-        19.67
+        18.71
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 5.05,
+      "value": 5.07,
       "unit": "%",
-      "change": 0.13,
+      "change": 0.02,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        5.0,
         5.1,
         5.15,
         5.12,
@@ -59,15 +58,16 @@
         4.85,
         4.94,
         4.92,
-        5.05
+        5.05,
+        5.07
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.36,
+      "value": 160.97,
       "unit": "円",
-      "change": 1.75,
+      "change": 1.36,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,20 +86,21 @@
         159.28,
         159.56,
         159.61,
-        161.36
+        160.97
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60633.0,
+      "value": 60356.0,
       "unit": "",
-      "change": 277.0,
+      "change": 285.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
+        61249.0,
         60819.0,
         61142.0,
         59662.0,
@@ -112,16 +113,15 @@
         57499.0,
         58711.0,
         60071.0,
-        60356.0,
-        60633.0
+        60356.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 31,
+      "value": 32,
       "unit": "/100",
-      "change": -4,
+      "change": -3,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
@@ -138,9 +138,9 @@
         21,
         29,
         30,
-        31,
-        31,
-        31
+        32,
+        32,
+        32
       ]
     },
     {
@@ -173,9 +173,9 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
-      "neutral": 3,
-      "bearish": 2
+      "bullish": 1,
+      "neutral": 4,
+      "bearish": 0
     },
     "jp": {
       "bullish": 3,
@@ -186,43 +186,43 @@
   "news": [
     {
       "region": "US",
-      "title": "Wall Street just got a December start that's 11 for 11: Chart of the Day",
-      "url": "https://finance.yahoo.com/markets/article/wall-street-just-got-a-december-start-thats-11-for-11-chart-of-the-day-110000228.html?.tsrc=rss",
+      "title": "Rocket Companies stock jumps on mortgage giant's looming addition to the S&P 500",
+      "url": "https://finance.yahoo.com/markets/stocks/article/rocket-companies-stock-jumps-on-mortgage-giants-looming-addition-to-the-sp-500-155258911.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.9,
-      "published": "12/02 20:00"
+      "score": 0.37,
+      "published": "12/03 00:52"
     },
     {
       "region": "US",
-      "title": "If a Stock Market Crash Is Coming, Warren Buffett Recommends Investors Take These Steps to Generate Terrific Long-Term Returns",
-      "url": "https://www.fool.com/investing/2026/12/02/if-stock-market-crash-coming-warren-buffett-investors-take-steps-generate-long-term-returns/?.tsrc=rss",
+      "title": "Why Did Coherent Stock Move?",
+      "url": "https://www.trefis.com/stock/cohr/articles/630651/why-did-coherent-stock-move/2026-12-02?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.68,
-      "published": "12/02 19:05"
+      "score": 0.82,
+      "published": "12/03 01:41"
     },
     {
       "region": "US",
-      "title": "Stock Futures Turn Mixed As AI Stocks Retreat — MU, MRVL, NVDA, AMD In Focus",
-      "url": "https://stocktwits.com/news-articles/markets/equity/stock-futures-turn-mixed-as-ai-stocks-retreat-mu-mrvl-nvda-amd-in-focus/cN5TWXmR9p3?.tsrc=rss",
-      "sentiment": "bearish",
+      "title": "RKT Stock Eyes Third Straight Week Of Gains On Upcoming S&P 500 Inclusion",
+      "url": "https://stocktwits.com/news-articles/markets/equity/rkt-stock-eyes-third-straight-week-of-gains-on-upcoming-s-and-p-500-inclusion/cN5TFFvR9pA?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.91,
+      "published": "12/03 01:27"
+    },
+    {
+      "region": "US",
+      "title": "If AI Stocks Repeat 2000, What Protects $5 Million?",
+      "url": "https://www.trefis.com/stock/spy/articles/629551/if-ai-stocks-repeat-2000-what-protects-5-million/2026-12-02?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.94,
+      "published": "12/03 01:13"
+    },
+    {
+      "region": "US",
+      "title": "Warren Buffett Trusted His Wife’s Financial Future to Just 2 Investments. Retirees Should Pay Attention.",
+      "url": "https://247wallst.com/investing/2026/12/02/warren-buffett-trusted-his-wifes-financial-future-to-just-2-investments-retirees-should-pay-attention/?.tsrc=rss",
+      "sentiment": "neutral",
       "score": 0.93,
-      "published": "12/02 19:01"
-    },
-    {
-      "region": "US",
-      "title": "Warren Buffett’s Berkshire Beat The S&P 500 Over 6 Decades — After A 15-Year Lag, Big Deals Are Harder To Find, Analyst Says",
-      "url": "https://stocktwits.com/news-articles/markets/equity/warren-buffett-berkshire-beat-sp500-6-decades-15-year-lag-big-deals-harder-analyst-says/cN5TBvUR9YM?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.6,
-      "published": "12/02 16:13"
-    },
-    {
-      "region": "US",
-      "title": "Stock Market: Will S&P 500 Open Up or Down Today?",
-      "url": "https://www.benzinga.com/markets/prediction-markets/26/12/63779227/stock-market-will-sp-500-open-up-or-down-today-86?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.49,
-      "published": "12/02 15:06"
+      "published": "12/03 01:05"
     },
     {
       "region": "JP",
@@ -250,19 +250,19 @@
     },
     {
       "region": "JP",
-      "title": "フォード 独での乗用車生産終了へ",
-      "url": "https://news.yahoo.co.jp/pickup/6604800?source=rss",
-      "sentiment": "bullish",
-      "score": 0.44,
-      "published": "12/02 17:08"
-    },
-    {
-      "region": "JP",
       "title": "北朝鮮で物価が60%上昇 韓国銀行",
       "url": "https://news.yahoo.co.jp/pickup/6604792?source=rss",
       "sentiment": "bullish",
       "score": 0.7,
       "published": "12/02 15:42"
+    },
+    {
+      "region": "JP",
+      "title": "ベンツ 7人乗り新型EVを日本投入",
+      "url": "https://news.yahoo.co.jp/pickup/6604836?source=rss",
+      "sentiment": "bullish",
+      "score": 0.63,
+      "published": "12/02 21:07"
     }
   ]
 }
