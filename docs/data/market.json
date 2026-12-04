@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-04 06:15 JST",
+  "updated_at": "2026-12-04 19:51 JST",
   "market_condition": {
     "score": 47,
     "label": "NEUTRAL",
-    "level": "normal",
-    "rpg_message": "VIXは 18.37 で 安定している！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=18.37 / F&G=47. MARKET CONDITIONS NOMINAL."
+    "level": "warn",
+    "rpg_message": "VIXが 20.48 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=20.48 / F&G=47. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 18.37,
+      "value": 20.48,
       "unit": "",
-      "change": -0.01,
+      "change": 2.02,
       "change_unit": "",
-      "alert": "normal",
+      "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        22.91,
         25.46,
         24.56,
         28.44,
@@ -32,7 +31,8 @@
         21.96,
         19.26,
         18.38,
-        18.37
+        18.46,
+        20.48
       ]
     },
     {
@@ -65,15 +65,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 160.86,
+      "value": 161.07,
       "unit": "円",
-      "change": 0.15,
+      "change": 0.49,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        159.78,
         159.52,
         159.5,
         159.38,
@@ -86,22 +85,21 @@
         159.56,
         159.61,
         160.71,
-        160.86
+        160.58,
+        161.07
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60633.0,
+      "value": 59945.0,
       "unit": "",
-      "change": 277.0,
+      "change": -1665.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        60819.0,
-        61142.0,
         59662.0,
         58860.0,
         59024.0,
@@ -113,7 +111,9 @@
         58711.0,
         60071.0,
         60356.0,
-        60633.0
+        60633.0,
+        61610.0,
+        59945.0
       ]
     },
     {
@@ -121,13 +121,12 @@
       "label": "FEAR & GREED (CNN)",
       "value": 47,
       "unit": "/100",
-      "change": 15,
+      "change": 0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        26,
         30,
         16,
         19,
@@ -139,6 +138,7 @@
         30,
         32,
         43,
+        47,
         47,
         47
       ]
@@ -173,72 +173,72 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 2,
-      "neutral": 0,
+      "bullish": 1,
+      "neutral": 1,
       "bearish": 3
     },
     "jp": {
-      "bullish": 4,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 1
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Stock Market Sell-Off: 1 Unstoppable S&P 500 Stock Down 60% to Buy Before the End of 2026",
-      "url": "https://www.fool.com/investing/2026/12/03/stock-market-sell-off-1-unstoppable-s-and-p-500-stock-down-60-to-buy-before-the-end-of-2026/?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.97,
-      "published": "12/04 05:15"
-    },
-    {
-      "region": "US",
-      "title": "A Few Tech Stocks Are Winning in the Encryption Warning Aftermath",
-      "url": "https://finance.yahoo.com/m/b0fe184e-ce39-3578-80fb-5f33532c96af/a-few-tech-stocks-are-winning.html?.tsrc=rss",
-      "sentiment": "bullish",
+      "title": "Warren Buffett Made His First Investment in 1942 While 'Bad News Arrived Daily.' He Says $114.75 in an S&P 500 Index Fund Would Have Grown to $606,811.",
+      "url": "https://www.fool.com/investing/2026/12/04/warren-buffett-made-his-first-investment-in-1942-while-bad-news-arrived-daily-he-says-11475-in-an-sp-500-index-fund-would-have-grown-to-606811/?.tsrc=rss",
+      "sentiment": "neutral",
       "score": 0.8,
-      "published": "12/04 03:12"
+      "published": "12/04 18:50"
     },
     {
       "region": "US",
-      "title": "Nvidia's Huang Faced a Grilling in Congress. Stocks Were Mixed.",
-      "url": "https://www.ibtimes.com/stocks-mixed-nvidia-testimony-tesla-spacex-merger-3810499?.tsrc=rss",
+      "title": "Asian stocks slide as OpenAI revenue shortfall rekindles AI spending fears",
+      "url": "https://finance.yahoo.com/technology/ai/articles/asian-stocks-slide-openai-revenue-044647159.html?.tsrc=rss",
       "sentiment": "bearish",
+      "score": 0.96,
+      "published": "12/04 13:46"
+    },
+    {
+      "region": "US",
+      "title": "Sterling today: Pound at 19-month low as risk-off lifts dollar, U.S. payrolls loom",
+      "url": "https://finance.yahoo.com/markets/currencies/articles/sterling-today-pound-19-month-100809265.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.96,
+      "published": "12/04 19:08"
+    },
+    {
+      "region": "US",
+      "title": "Stock market today: Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.95,
+      "published": "12/04 18:04"
+    },
+    {
+      "region": "US",
+      "title": "Schwab's Dividend ETF Is Up About 30% in 2026. History Says What Followed Its Other Best Years.",
+      "url": "https://www.fool.com/investing/2026/12/04/schwab-s-dividend-etf-is-up-about-30-in-2026-history-says-what-followed-its-other-best-years/?.tsrc=rss",
+      "sentiment": "bullish",
       "score": 0.94,
-      "published": "12/04 06:04"
+      "published": "12/04 17:58"
     },
     {
-      "region": "US",
-      "title": "Update: US Equity Indexes Mixed Amid Huang's Senate Hearing; Bitcoin Sinks Amid Cryptography Warning",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-mixed-amid-205257406.html?.tsrc=rss",
+      "region": "JP",
+      "title": "楽天証券 情報漏れで被害補償検討",
+      "url": "https://news.yahoo.co.jp/pickup/6605053?source=rss",
       "sentiment": "bearish",
-      "score": 0.97,
-      "published": "12/04 05:52"
-    },
-    {
-      "region": "US",
-      "title": "Why Netskope Stock Is Rocketing Higher Today",
-      "url": "https://www.fool.com/investing/2026/12/03/why-netskope-stock-is-rocketing-higher-today/?.tsrc=rss",
-      "sentiment": "bullish",
       "score": 0.75,
-      "published": "12/04 05:39"
+      "published": "12/04 18:52"
     },
     {
       "region": "JP",
-      "title": "赤字のクールジャパン機構 廃止へ",
-      "url": "https://news.yahoo.co.jp/pickup/6604949?source=rss",
-      "sentiment": "bearish",
-      "score": 0.44,
-      "published": "12/03 18:30"
-    },
-    {
-      "region": "JP",
-      "title": "日銀が追加利上げの公算 1.5%に",
-      "url": "https://news.yahoo.co.jp/pickup/6604860?source=rss",
+      "title": "ルネサスがシャープ亀山第2買収へ",
+      "url": "https://news.yahoo.co.jp/pickup/6605048?source=rss",
       "sentiment": "bullish",
-      "score": 0.68,
-      "published": "12/03 07:41"
+      "score": 0.55,
+      "published": "12/04 18:22"
     },
     {
       "region": "JP",
@@ -250,19 +250,19 @@
     },
     {
       "region": "JP",
-      "title": "今年の車「エルグランド」に決定",
-      "url": "https://news.yahoo.co.jp/pickup/6604953?source=rss",
+      "title": "神戸で全国初「空室税」可決 解説",
+      "url": "https://news.yahoo.co.jp/pickup/6605029?source=rss",
       "sentiment": "bullish",
-      "score": 0.61,
-      "published": "12/03 20:09"
+      "score": 0.5,
+      "published": "12/04 15:53"
     },
     {
       "region": "JP",
-      "title": "変わる郵便局「第4の本来業務」",
-      "url": "https://news.yahoo.co.jp/pickup/6604972?source=rss",
-      "sentiment": "bullish",
-      "score": 0.39,
-      "published": "12/03 23:39"
+      "title": "過熱する「NISAブーム」背景は",
+      "url": "https://news.yahoo.co.jp/pickup/6605052?source=rss",
+      "sentiment": "bearish",
+      "score": 0.72,
+      "published": "12/04 18:27"
     }
   ]
 }
