@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-05 06:16 JST",
+  "updated_at": "2026-12-07 11:56 JST",
   "market_condition": {
     "score": 40,
     "label": "FEAR",
     "level": "warn",
-    "rpg_message": "VIXが 21.88 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=21.88 / F&G=40. DEFENSIVE POSITIONING ADVISED."
+    "rpg_message": "VIXが 21.67 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=21.67 / F&G=40. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 21.88,
+      "value": 21.67,
       "unit": "",
-      "change": 3.42,
+      "change": 3.21,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
@@ -32,7 +32,7 @@
         19.26,
         18.38,
         18.46,
-        21.88
+        21.67
       ]
     },
     {
@@ -65,15 +65,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 160.66,
+      "value": 160.94,
       "unit": "円",
-      "change": 0.08,
+      "change": 0.01,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        159.52,
         159.5,
         159.38,
         159.71,
@@ -86,22 +85,21 @@
         159.61,
         160.71,
         160.58,
-        160.66
+        160.93,
+        160.94
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 61610.0,
+      "value": 59918.0,
       "unit": "",
-      "change": 977.0,
+      "change": -27.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        61142.0,
-        59662.0,
         58860.0,
         59024.0,
         59444.0,
@@ -113,7 +111,9 @@
         60071.0,
         60356.0,
         60633.0,
-        61610.0
+        61610.0,
+        59945.0,
+        59918.0
       ]
     },
     {
@@ -173,9 +173,9 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
-      "neutral": 4,
-      "bearish": 1
+      "bullish": 1,
+      "neutral": 2,
+      "bearish": 2
     },
     "jp": {
       "bullish": 3,
@@ -186,83 +186,83 @@
   "news": [
     {
       "region": "US",
-      "title": "The Santa Claus Rally Is Real, Sort of. Here's What the Pattern Actually Tells You.",
-      "url": "https://www.fool.com/investing/2026/12/04/the-santa-claus-rally-is-real-sort-of-here-s-what-the-pattern-actually-tells-you/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.9,
-      "published": "12/05 05:09"
-    },
-    {
-      "region": "US",
-      "title": "Stock Market Today: Nasdaq Sinks As S&P 500 Breaks A Key Benchmark, Fortinet Vaults Higher (Live Coverage)",
-      "url": "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-nasdaq.html?.tsrc=rss",
+      "title": "Dow Jones Futures Fall As 23-Hour Stock Market Trading Begins; Nvidia In Focus",
+      "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures-fall-as.html?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.85,
-      "published": "12/05 05:05"
+      "score": 0.92,
+      "published": "12/07 11:53"
     },
     {
       "region": "US",
-      "title": "Up 29.5%, Here's What It Would Take for SCHD to Crush the S&P 500 Again in 2027",
-      "url": "https://www.fool.com/investing/2026/12/04/up-29-5-here-s-what-it-would-take-for-schd-to-crush-the-s-and-p-500-again-in-2027/?.tsrc=rss",
+      "title": "Despite Recent Turmoil, the S&P 500 Is Still on Track for an \"Average\" Return in 2026. Here's Why That Matters.",
+      "url": "https://www.fool.com/investing/2026/12/06/despite-recent-turmoil-the-s-and-p-500-is-still-on-track-for-an-average-return-in-2026-here-s-why-that-matters/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.76,
-      "published": "12/05 05:05"
+      "score": 0.83,
+      "published": "12/07 10:18"
     },
     {
       "region": "US",
-      "title": "Autocallable ETFs: 15% Yields, But What's the Catch?",
-      "url": "https://finance.yahoo.com/markets/options/articles/autocallable-etfs-15-yields-whats-195600723.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.89,
-      "published": "12/05 04:56"
-    },
-    {
-      "region": "US",
-      "title": "10 Stocks that Insiders Are Buying Right Now",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/10-stocks-insiders-buying-now-193616996.html?.tsrc=rss",
+      "title": "$1,000 in AMD 10 Years Ago Is Worth $52,889 Today. $1,000 in the S&P 500? Just $3,329",
+      "url": "https://www.tikr.com/blog/1000-in-amd-10-years-ago-is-worth-52889-today-1000-in-the-sp-500-just-3329?ref=yahoofinance&tlnk=yf-261206-c3x2vcvm&.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.93,
-      "published": "12/05 04:36"
+      "published": "12/07 09:50"
     },
     {
-      "region": "JP",
-      "title": "備蓄米の保管 3年に短縮する方針",
-      "url": "https://news.yahoo.co.jp/pickup/6605068?source=rss",
-      "sentiment": "bullish",
-      "score": 0.37,
-      "published": "12/04 22:29"
-    },
-    {
-      "region": "JP",
-      "title": "楽天証券 情報漏れで被害補償検討",
-      "url": "https://news.yahoo.co.jp/pickup/6605053?source=rss",
+      "region": "US",
+      "title": "U.S. stock index futures fall as markets weigh rate hike risks, Nvidia relief",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-index-futures-rise-003006114.html?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.75,
-      "published": "12/04 18:52"
+      "score": 0.96,
+      "published": "12/07 09:30"
     },
     {
-      "region": "JP",
-      "title": "ルネサスがシャープ亀山第2買収へ",
-      "url": "https://news.yahoo.co.jp/pickup/6605048?source=rss",
+      "region": "US",
+      "title": "Think You Can Beat the S&P 500? 'Big Short' Investor Steve Eisman Says 'You're Probably Wrong'",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/think-beat-p-500-big-000007109.html?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.55,
-      "published": "12/04 18:22"
+      "score": 0.71,
+      "published": "12/07 09:00"
     },
     {
       "region": "JP",
-      "title": "神戸で全国初「空室税」可決 解説",
-      "url": "https://news.yahoo.co.jp/pickup/6605029?source=rss",
+      "title": "日銀 1.5%程度に今月利上げへ",
+      "url": "https://news.yahoo.co.jp/pickup/6605253?source=rss",
+      "sentiment": "bullish",
+      "score": 0.61,
+      "published": "12/06 16:08"
+    },
+    {
+      "region": "JP",
+      "title": "私鉄駅員への暴力減 対策効果か",
+      "url": "https://news.yahoo.co.jp/pickup/6605336?source=rss",
+      "sentiment": "bearish",
+      "score": 0.42,
+      "published": "12/07 11:02"
+    },
+    {
+      "region": "JP",
+      "title": "三菱自 ダカール・ラリー復帰検討",
+      "url": "https://news.yahoo.co.jp/pickup/6605309?source=rss",
       "sentiment": "bullish",
       "score": 0.5,
-      "published": "12/04 15:53"
+      "published": "12/07 06:55"
     },
     {
       "region": "JP",
-      "title": "過熱する「NISAブーム」背景は",
-      "url": "https://news.yahoo.co.jp/pickup/6605052?source=rss",
+      "title": "パチンコ店 大手と中小で格差顕著",
+      "url": "https://news.yahoo.co.jp/pickup/6605341?source=rss",
+      "sentiment": "bullish",
+      "score": 0.43,
+      "published": "12/07 11:38"
+    },
+    {
+      "region": "JP",
+      "title": "ローソン なぜ値段変えず毎回増量",
+      "url": "https://news.yahoo.co.jp/pickup/6605324?source=rss",
       "sentiment": "bearish",
-      "score": 0.72,
-      "published": "12/04 18:27"
+      "score": 0.4,
+      "published": "12/07 09:06"
     }
   ]
 }
