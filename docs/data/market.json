@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-08 16:21 JST",
+  "updated_at": "2026-12-09 08:51 JST",
   "market_condition": {
-    "score": 32,
+    "score": 31,
     "label": "FEAR",
     "level": "warn",
-    "rpg_message": "VIXが 23.26 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=23.26 / F&G=32. DEFENSIVE POSITIONING ADVISED."
+    "rpg_message": "VIXが 21.83 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=21.83 / F&G=31. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 23.26,
+      "value": 21.83,
       "unit": "",
-      "change": 1.59,
+      "change": -1.43,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        24.56,
         28.44,
         35.89,
         26.62,
@@ -32,7 +31,8 @@
         18.38,
         18.46,
         21.67,
-        23.26
+        23.26,
+        21.83
       ]
     },
     {
@@ -40,13 +40,12 @@
       "label": "US 10Y 利回り",
       "value": 5.0,
       "unit": "%",
-      "change": -0.02,
+      "change": 0.0,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        5.1,
         5.07,
         5.05,
         4.91,
@@ -59,15 +58,16 @@
         5.08,
         5.08,
         5.02,
+        5.0,
         5.0
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 160.41,
+      "value": 160.72,
       "unit": "円",
-      "change": -0.33,
+      "change": -0.02,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,20 +86,21 @@
         160.58,
         160.93,
         160.74,
-        160.41
+        160.72
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60012.0,
+      "value": 59623.0,
       "unit": "",
-      "change": 389.0,
+      "change": -322.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
+        58860.0,
         59024.0,
         59444.0,
         56437.0,
@@ -112,16 +113,15 @@
         60633.0,
         61610.0,
         59945.0,
-        59623.0,
-        60012.0
+        59623.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 32,
+      "value": 31,
       "unit": "/100",
-      "change": 0,
+      "change": -1,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
@@ -138,9 +138,9 @@
         43,
         42,
         34,
-        32,
-        32,
-        32
+        31,
+        31,
+        31
       ]
     },
     {
@@ -178,51 +178,67 @@
       "bearish": 2
     },
     "jp": {
-      "bullish": 3,
+      "bullish": 2,
       "neutral": 0,
-      "bearish": 2
+      "bearish": 3
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Why one Nvidia bull keeps less tech than the S&P 500",
-      "url": "https://www.thestreet.com/investing/why-one-nvidia-bull-keeps-less-tech-than-the-sp-500?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.87,
-      "published": "12/08 11:57"
-    },
-    {
-      "region": "US",
-      "title": "U.S. stock futures turn higher on AI, chips recovery; Fed in focus",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-edge-lower-010606065.html?.tsrc=rss",
+      "title": "Stock Market Today, Dec. 8: Comcast Jumps on Wolfe Research Upgrade to Outperform",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-comcast-jumps-on-wolfe-research-upgrade-to-outperform/?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.75,
-      "published": "12/08 10:06"
+      "score": 0.95,
+      "published": "12/09 07:58"
     },
     {
       "region": "US",
-      "title": "Jim Cramer Says the Stocks You Never Buy Can Be Among Your Biggest Investing Mistakes",
-      "url": "https://247wallst.com/investing/2026/12/07/jim-cramer-says-the-stocks-you-never-buy-can-be-among-your-biggest-investing-mistakes/?.tsrc=rss",
+      "title": "Steel Dynamics (STLD) Stock Dips While Market Gains: Key Facts",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/steel-dynamics-stld-stock-dips-221503483.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.91,
+      "published": "12/09 07:15"
+    },
+    {
+      "region": "US",
+      "title": "NXP Semiconductors (NXPI) Stock Dips While Market Gains: Key Facts",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nxp-semiconductors-nxpi-stock-dips-221502281.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.95,
+      "published": "12/09 07:15"
+    },
+    {
+      "region": "US",
+      "title": "Annaly Capital Management (NLY) Stock Sinks As Market Gains: What You Should Know",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/annaly-capital-management-nly-stock-221502452.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.93,
-      "published": "12/08 09:07"
+      "score": 0.63,
+      "published": "12/09 07:15"
     },
     {
       "region": "US",
-      "title": "Here's Why Lennar (LEN) Fell More Than Broader Market",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-lennar-len-fell-221502850.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.88,
-      "published": "12/08 07:15"
+      "title": "American Airlines (AAL) Stock Sinks As Market Gains: What You Should Know",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/american-airlines-aal-stock-sinks-221502902.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.67,
+      "published": "12/09 07:15"
     },
     {
-      "region": "US",
-      "title": "Nasdaq Futures Struggle To Rebound After Tech Rout On AI Jitters, Fed Rate Hike Concerns: TSLA, OKLO, COGT, SOXX In Focus",
-      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-futures-struggle-to-rebound-after-tech-rout-on-ai-jitters-fed-rate-hike-concerns-tsla-oklo-cogt-soxx-in-focus/cN50ak1R9uW?.tsrc=rss",
+      "region": "JP",
+      "title": "事業売却益 税8割繰り延べ容認へ",
+      "url": "https://news.yahoo.co.jp/pickup/6605542?source=rss",
+      "sentiment": "bullish",
+      "score": 0.58,
+      "published": "12/09 08:22"
+    },
+    {
+      "region": "JP",
+      "title": "馬喰町駅ドア設置「前倒し」JR東",
+      "url": "https://news.yahoo.co.jp/pickup/6605496?source=rss",
       "sentiment": "bearish",
-      "score": 0.77,
-      "published": "12/08 12:59"
+      "score": 0.38,
+      "published": "12/08 17:59"
     },
     {
       "region": "JP",
@@ -234,22 +250,6 @@
     },
     {
       "region": "JP",
-      "title": "10月の実質賃金 10カ月連続プラス",
-      "url": "https://news.yahoo.co.jp/pickup/6605443?source=rss",
-      "sentiment": "bullish",
-      "score": 0.52,
-      "published": "12/08 09:28"
-    },
-    {
-      "region": "JP",
-      "title": "物価高倒産 初の年間1000件突破",
-      "url": "https://news.yahoo.co.jp/pickup/6605475?source=rss",
-      "sentiment": "bearish",
-      "score": 0.47,
-      "published": "12/08 13:51"
-    },
-    {
-      "region": "JP",
       "title": "パルクローゼット 約960万件流出",
       "url": "https://news.yahoo.co.jp/pickup/6605476?source=rss",
       "sentiment": "bullish",
@@ -258,11 +258,11 @@
     },
     {
       "region": "JP",
-      "title": "個人向け社債発行額 初3兆円超え",
-      "url": "https://news.yahoo.co.jp/pickup/6605447?source=rss",
-      "sentiment": "bullish",
-      "score": 0.6,
-      "published": "12/08 10:11"
+      "title": "共同通信記者が記事盗用やねつ造",
+      "url": "https://news.yahoo.co.jp/pickup/6605511?source=rss",
+      "sentiment": "bearish",
+      "score": 0.71,
+      "published": "12/08 21:16"
     }
   ]
 }
