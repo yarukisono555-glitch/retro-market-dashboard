@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 11:41 JST",
+  "updated_at": "2026-12-08 16:21 JST",
   "market_condition": {
     "score": 32,
     "label": "FEAR",
@@ -65,9 +65,9 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 160.44,
+      "value": 160.41,
       "unit": "円",
-      "change": -0.3,
+      "change": -0.33,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,15 +86,15 @@
         160.58,
         160.93,
         160.74,
-        160.44
+        160.41
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 59197.0,
+      "value": 60012.0,
       "unit": "",
-      "change": -426.0,
+      "change": 389.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -113,7 +113,7 @@
         61610.0,
         59945.0,
         59623.0,
-        59197.0
+        60012.0
       ]
     },
     {
@@ -121,13 +121,12 @@
       "label": "FEAR & GREED (CNN)",
       "value": 32,
       "unit": "/100",
-      "change": -8,
+      "change": 0,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        16,
         19,
         15,
         11,
@@ -139,6 +138,7 @@
         43,
         42,
         34,
+        32,
         32,
         32
       ]
@@ -173,17 +173,33 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
+      "bullish": 1,
       "neutral": 2,
-      "bearish": 3
+      "bearish": 2
     },
     "jp": {
-      "bullish": 5,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 0
+      "bearish": 2
     }
   },
   "news": [
+    {
+      "region": "US",
+      "title": "Why one Nvidia bull keeps less tech than the S&P 500",
+      "url": "https://www.thestreet.com/investing/why-one-nvidia-bull-keeps-less-tech-than-the-sp-500?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.87,
+      "published": "12/08 11:57"
+    },
+    {
+      "region": "US",
+      "title": "U.S. stock futures turn higher on AI, chips recovery; Fed in focus",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-edge-lower-010606065.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.75,
+      "published": "12/08 10:06"
+    },
     {
       "region": "US",
       "title": "Jim Cramer Says the Stocks You Never Buy Can Be Among Your Biggest Investing Mistakes",
@@ -202,27 +218,19 @@
     },
     {
       "region": "US",
-      "title": "The Equal-Weight S&P 500 Index Beat Its Market-Cap-Weighted Sibling This Year. Why to Add It to Your Portfolio.",
-      "url": "https://finance.yahoo.com/m/f54639ec-165f-30b6-a577-ca72df6aaa76/the-equal-weight-s%26p-500.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.76,
-      "published": "12/08 07:10"
+      "title": "Nasdaq Futures Struggle To Rebound After Tech Rout On AI Jitters, Fed Rate Hike Concerns: TSLA, OKLO, COGT, SOXX In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-futures-struggle-to-rebound-after-tech-rout-on-ai-jitters-fed-rate-hike-concerns-tsla-oklo-cogt-soxx-in-focus/cN50ak1R9uW?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.77,
+      "published": "12/08 12:59"
     },
     {
-      "region": "US",
-      "title": "U.S. stock futures edge lower as AI uncertainty, Fed jitters persist",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-edge-lower-010606065.html?.tsrc=rss",
+      "region": "JP",
+      "title": "オルツ粉飾事件 前社長に実刑判決",
+      "url": "https://news.yahoo.co.jp/pickup/6605464?source=rss",
       "sentiment": "bearish",
-      "score": 0.96,
-      "published": "12/08 10:06"
-    },
-    {
-      "region": "US",
-      "title": "Nvidia Stock Has Lost About 45% Since Its October Record. Here's Why I'm Staying on the Sidelines.",
-      "url": "https://www.fool.com/investing/2026/12/07/nvidia-stock-has-lost-about-45-since-its-october-record-here-s-why-i-m-staying-on-the-sidelines/?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.94,
-      "published": "12/08 09:38"
+      "score": 0.46,
+      "published": "12/08 12:10"
     },
     {
       "region": "JP",
@@ -234,35 +242,27 @@
     },
     {
       "region": "JP",
+      "title": "物価高倒産 初の年間1000件突破",
+      "url": "https://news.yahoo.co.jp/pickup/6605475?source=rss",
+      "sentiment": "bearish",
+      "score": 0.47,
+      "published": "12/08 13:51"
+    },
+    {
+      "region": "JP",
+      "title": "パルクローゼット 約960万件流出",
+      "url": "https://news.yahoo.co.jp/pickup/6605476?source=rss",
+      "sentiment": "bullish",
+      "score": 0.61,
+      "published": "12/08 14:14"
+    },
+    {
+      "region": "JP",
       "title": "個人向け社債発行額 初3兆円超え",
       "url": "https://news.yahoo.co.jp/pickup/6605447?source=rss",
       "sentiment": "bullish",
       "score": 0.6,
       "published": "12/08 10:11"
-    },
-    {
-      "region": "JP",
-      "title": "テスラとSpaceX合併協議打ち切り",
-      "url": "https://news.yahoo.co.jp/pickup/6605409?source=rss",
-      "sentiment": "bullish",
-      "score": 0.54,
-      "published": "12/07 21:27"
-    },
-    {
-      "region": "JP",
-      "title": "万博バスを販売のEVMJ社 破産へ",
-      "url": "https://news.yahoo.co.jp/pickup/6605422?source=rss",
-      "sentiment": "bullish",
-      "score": 0.44,
-      "published": "12/07 23:21"
-    },
-    {
-      "region": "JP",
-      "title": "パチンコ店 大手と中小で格差顕著",
-      "url": "https://news.yahoo.co.jp/pickup/6605341?source=rss",
-      "sentiment": "bullish",
-      "score": 0.43,
-      "published": "12/07 11:38"
     }
   ]
 }
