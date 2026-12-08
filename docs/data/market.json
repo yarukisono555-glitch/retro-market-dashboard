@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-07 11:56 JST",
+  "updated_at": "2026-12-08 11:41 JST",
   "market_condition": {
-    "score": 40,
+    "score": 32,
     "label": "FEAR",
     "level": "warn",
-    "rpg_message": "VIXが 21.67 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=21.67 / F&G=40. DEFENSIVE POSITIONING ADVISED."
+    "rpg_message": "VIXが 23.26 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=23.26 / F&G=32. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 21.67,
+      "value": 23.26,
       "unit": "",
-      "change": 3.21,
+      "change": 1.59,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        25.46,
         24.56,
         28.44,
         35.89,
@@ -32,21 +31,21 @@
         19.26,
         18.38,
         18.46,
-        21.67
+        21.67,
+        23.26
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 5.02,
+      "value": 5.0,
       "unit": "%",
-      "change": -0.06,
+      "change": -0.02,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        5.12,
         5.1,
         5.07,
         5.05,
@@ -59,21 +58,21 @@
         5.05,
         5.08,
         5.08,
-        5.02
+        5.02,
+        5.0
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 160.94,
+      "value": 160.44,
       "unit": "円",
-      "change": 0.01,
+      "change": -0.3,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        159.5,
         159.38,
         159.71,
         158.93,
@@ -86,21 +85,21 @@
         160.71,
         160.58,
         160.93,
-        160.94
+        160.74,
+        160.44
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 59918.0,
+      "value": 59197.0,
       "unit": "",
-      "change": -27.0,
+      "change": -426.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        58860.0,
         59024.0,
         59444.0,
         56437.0,
@@ -113,21 +112,21 @@
         60633.0,
         61610.0,
         59945.0,
-        59918.0
+        59623.0,
+        59197.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 40,
+      "value": 32,
       "unit": "/100",
-      "change": -7,
+      "change": -8,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        30,
         16,
         19,
         15,
@@ -139,8 +138,9 @@
         32,
         43,
         42,
-        40,
-        40
+        34,
+        32,
+        32
       ]
     },
     {
@@ -173,80 +173,88 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
+      "bullish": 0,
       "neutral": 2,
-      "bearish": 2
+      "bearish": 3
     },
     "jp": {
-      "bullish": 3,
+      "bullish": 5,
       "neutral": 0,
-      "bearish": 2
+      "bearish": 0
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Dow Jones Futures Fall As 23-Hour Stock Market Trading Begins; Nvidia In Focus",
-      "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures-fall-as.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.92,
-      "published": "12/07 11:53"
-    },
-    {
-      "region": "US",
-      "title": "Despite Recent Turmoil, the S&P 500 Is Still on Track for an \"Average\" Return in 2026. Here's Why That Matters.",
-      "url": "https://www.fool.com/investing/2026/12/06/despite-recent-turmoil-the-s-and-p-500-is-still-on-track-for-an-average-return-in-2026-here-s-why-that-matters/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.83,
-      "published": "12/07 10:18"
-    },
-    {
-      "region": "US",
-      "title": "$1,000 in AMD 10 Years Ago Is Worth $52,889 Today. $1,000 in the S&P 500? Just $3,329",
-      "url": "https://www.tikr.com/blog/1000-in-amd-10-years-ago-is-worth-52889-today-1000-in-the-sp-500-just-3329?ref=yahoofinance&tlnk=yf-261206-c3x2vcvm&.tsrc=rss",
+      "title": "Jim Cramer Says the Stocks You Never Buy Can Be Among Your Biggest Investing Mistakes",
+      "url": "https://247wallst.com/investing/2026/12/07/jim-cramer-says-the-stocks-you-never-buy-can-be-among-your-biggest-investing-mistakes/?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.93,
-      "published": "12/07 09:50"
+      "published": "12/08 09:07"
     },
     {
       "region": "US",
-      "title": "U.S. stock index futures fall as markets weigh rate hike risks, Nvidia relief",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-index-futures-rise-003006114.html?.tsrc=rss",
+      "title": "Here's Why Lennar (LEN) Fell More Than Broader Market",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-lennar-len-fell-221502850.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.88,
+      "published": "12/08 07:15"
+    },
+    {
+      "region": "US",
+      "title": "The Equal-Weight S&P 500 Index Beat Its Market-Cap-Weighted Sibling This Year. Why to Add It to Your Portfolio.",
+      "url": "https://finance.yahoo.com/m/f54639ec-165f-30b6-a577-ca72df6aaa76/the-equal-weight-s%26p-500.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.76,
+      "published": "12/08 07:10"
+    },
+    {
+      "region": "US",
+      "title": "U.S. stock futures edge lower as AI uncertainty, Fed jitters persist",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-edge-lower-010606065.html?.tsrc=rss",
       "sentiment": "bearish",
       "score": 0.96,
-      "published": "12/07 09:30"
+      "published": "12/08 10:06"
     },
     {
       "region": "US",
-      "title": "Think You Can Beat the S&P 500? 'Big Short' Investor Steve Eisman Says 'You're Probably Wrong'",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/think-beat-p-500-big-000007109.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.71,
-      "published": "12/07 09:00"
-    },
-    {
-      "region": "JP",
-      "title": "日銀 1.5%程度に今月利上げへ",
-      "url": "https://news.yahoo.co.jp/pickup/6605253?source=rss",
-      "sentiment": "bullish",
-      "score": 0.61,
-      "published": "12/06 16:08"
-    },
-    {
-      "region": "JP",
-      "title": "私鉄駅員への暴力減 対策効果か",
-      "url": "https://news.yahoo.co.jp/pickup/6605336?source=rss",
+      "title": "Nvidia Stock Has Lost About 45% Since Its October Record. Here's Why I'm Staying on the Sidelines.",
+      "url": "https://www.fool.com/investing/2026/12/07/nvidia-stock-has-lost-about-45-since-its-october-record-here-s-why-i-m-staying-on-the-sidelines/?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.42,
-      "published": "12/07 11:02"
+      "score": 0.94,
+      "published": "12/08 09:38"
     },
     {
       "region": "JP",
-      "title": "三菱自 ダカール・ラリー復帰検討",
-      "url": "https://news.yahoo.co.jp/pickup/6605309?source=rss",
+      "title": "10月の実質賃金 10カ月連続プラス",
+      "url": "https://news.yahoo.co.jp/pickup/6605443?source=rss",
       "sentiment": "bullish",
-      "score": 0.5,
-      "published": "12/07 06:55"
+      "score": 0.52,
+      "published": "12/08 09:28"
+    },
+    {
+      "region": "JP",
+      "title": "個人向け社債発行額 初3兆円超え",
+      "url": "https://news.yahoo.co.jp/pickup/6605447?source=rss",
+      "sentiment": "bullish",
+      "score": 0.6,
+      "published": "12/08 10:11"
+    },
+    {
+      "region": "JP",
+      "title": "テスラとSpaceX合併協議打ち切り",
+      "url": "https://news.yahoo.co.jp/pickup/6605409?source=rss",
+      "sentiment": "bullish",
+      "score": 0.54,
+      "published": "12/07 21:27"
+    },
+    {
+      "region": "JP",
+      "title": "万博バスを販売のEVMJ社 破産へ",
+      "url": "https://news.yahoo.co.jp/pickup/6605422?source=rss",
+      "sentiment": "bullish",
+      "score": 0.44,
+      "published": "12/07 23:21"
     },
     {
       "region": "JP",
@@ -255,14 +263,6 @@
       "sentiment": "bullish",
       "score": 0.43,
       "published": "12/07 11:38"
-    },
-    {
-      "region": "JP",
-      "title": "ローソン なぜ値段変えず毎回増量",
-      "url": "https://news.yahoo.co.jp/pickup/6605324?source=rss",
-      "sentiment": "bearish",
-      "score": 0.4,
-      "published": "12/07 09:06"
     }
   ]
 }
