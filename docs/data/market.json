@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 08:51 JST",
+  "updated_at": "2026-12-09 15:16 JST",
   "market_condition": {
     "score": 31,
     "label": "FEAR",
@@ -65,15 +65,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 160.72,
+      "value": 161.09,
       "unit": "円",
-      "change": -0.02,
+      "change": 0.76,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        159.38,
         159.71,
         158.93,
         159.01,
@@ -86,22 +85,21 @@
         160.58,
         160.93,
         160.74,
-        160.72
+        160.33,
+        161.09
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 59623.0,
+      "value": 59317.0,
       "unit": "",
-      "change": -322.0,
+      "change": -695.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        58860.0,
-        59024.0,
         59444.0,
         56437.0,
         58645.0,
@@ -113,7 +111,9 @@
         60633.0,
         61610.0,
         59945.0,
-        59623.0
+        59623.0,
+        60012.0,
+        59317.0
       ]
     },
     {
@@ -121,13 +121,12 @@
       "label": "FEAR & GREED (CNN)",
       "value": 31,
       "unit": "/100",
-      "change": -1,
+      "change": 0,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        19,
         15,
         11,
         21,
@@ -138,6 +137,7 @@
         43,
         42,
         34,
+        31,
         31,
         31,
         31
@@ -173,96 +173,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
-      "neutral": 2,
-      "bearish": 2
+      "bullish": 0,
+      "neutral": 5,
+      "bearish": 0
     },
     "jp": {
-      "bullish": 2,
+      "bullish": 1,
       "neutral": 0,
-      "bearish": 3
+      "bearish": 4
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Stock Market Today, Dec. 8: Comcast Jumps on Wolfe Research Upgrade to Outperform",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-comcast-jumps-on-wolfe-research-upgrade-to-outperform/?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.95,
-      "published": "12/09 07:58"
-    },
-    {
-      "region": "US",
-      "title": "Steel Dynamics (STLD) Stock Dips While Market Gains: Key Facts",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/steel-dynamics-stld-stock-dips-221503483.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.91,
-      "published": "12/09 07:15"
-    },
-    {
-      "region": "US",
-      "title": "NXP Semiconductors (NXPI) Stock Dips While Market Gains: Key Facts",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/nxp-semiconductors-nxpi-stock-dips-221502281.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.95,
-      "published": "12/09 07:15"
-    },
-    {
-      "region": "US",
-      "title": "Annaly Capital Management (NLY) Stock Sinks As Market Gains: What You Should Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/annaly-capital-management-nly-stock-221502452.html?.tsrc=rss",
+      "title": "The Stock Market Just Flashed a Warning for Only the 6th Time in 156 Years, and History Is Clear About Where the S&P 500 Is Headed Next",
+      "url": "https://www.fool.com/investing/2026/12/08/the-stock-market-just-flashed-a-warning-for-only-the-6th-time-in-156-years-and-history-is-clear-about-where-the-s-and-p-500-is-headed-next/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.63,
-      "published": "12/09 07:15"
+      "score": 0.82,
+      "published": "12/09 13:35"
     },
     {
       "region": "US",
-      "title": "American Airlines (AAL) Stock Sinks As Market Gains: What You Should Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/american-airlines-aal-stock-sinks-221502902.html?.tsrc=rss",
+      "title": "Kevin Warsh’s Longtime Partner Stanley Druckenmiller Said Paul Volcker’s Rate Hikes Gave America ’20 Years of Prosperity.’ The Fed Is Set to Raise Rates Tomorrow. Here’s What Volcker’s Hikes Did to a 66-Year-Old With $500,000 in Stocks",
+      "url": "https://247wallst.com/investing/2026/12/08/kevin-warshs-longtime-partner-stanley-druckenmiller-said-paul-volckers-rate-hikes-gave-america-20-years-of-prosperity-the-fed-is-set-to-raise-rates-tomorrow-heres-what-volckers-hikes-did/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.67,
-      "published": "12/09 07:15"
+      "score": 0.74,
+      "published": "12/09 12:13"
+    },
+    {
+      "region": "US",
+      "title": "59% of Stocks Now Beat the S&P 500. Is Mag7 Dominance Over?",
+      "url": "https://beincrypto.com/sp-500-market-breadth-turns-positive/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.79,
+      "published": "12/09 12:00"
+    },
+    {
+      "region": "US",
+      "title": "S&P 500, Nasdaq, Dow Stage Mild Comeback As Investors Brace For Fed Decision — NVDA, ANT, TSLA, LULU In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-dow-stage-mild-comeback-as-investors-brace-for-fed-decision-nvda-ant-tsla-lulu-in-focus/cN5jWvGR9vT?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.82,
+      "published": "12/09 10:35"
+    },
+    {
+      "region": "US",
+      "title": "Review & Preview: Pre-Fed Bump",
+      "url": "https://finance.yahoo.com/m/f8eeff64-0d03-37c8-8793-2261bad55e49/review-%26-preview%3A-pre-fed-bump.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.95,
+      "published": "12/09 09:55"
     },
     {
       "region": "JP",
-      "title": "事業売却益 税8割繰り延べ容認へ",
-      "url": "https://news.yahoo.co.jp/pickup/6605542?source=rss",
-      "sentiment": "bullish",
-      "score": 0.58,
-      "published": "12/09 08:22"
-    },
-    {
-      "region": "JP",
-      "title": "馬喰町駅ドア設置「前倒し」JR東",
-      "url": "https://news.yahoo.co.jp/pickup/6605496?source=rss",
+      "title": "羽田など複数空港でシステム障害",
+      "url": "https://news.yahoo.co.jp/pickup/6605591?source=rss",
       "sentiment": "bearish",
-      "score": 0.38,
-      "published": "12/08 17:59"
+      "score": 0.45,
+      "published": "12/09 14:36"
     },
     {
       "region": "JP",
-      "title": "オルツ粉飾事件 前社長に実刑判決",
-      "url": "https://news.yahoo.co.jp/pickup/6605464?source=rss",
-      "sentiment": "bearish",
-      "score": 0.46,
-      "published": "12/08 12:10"
-    },
-    {
-      "region": "JP",
-      "title": "パルクローゼット 約960万件流出",
-      "url": "https://news.yahoo.co.jp/pickup/6605476?source=rss",
-      "sentiment": "bullish",
-      "score": 0.61,
-      "published": "12/08 14:14"
-    },
-    {
-      "region": "JP",
-      "title": "共同通信記者が記事盗用やねつ造",
-      "url": "https://news.yahoo.co.jp/pickup/6605511?source=rss",
+      "title": "浜岡原発データ不正「最も深刻」",
+      "url": "https://news.yahoo.co.jp/pickup/6605570?source=rss",
       "sentiment": "bearish",
       "score": 0.71,
-      "published": "12/08 21:16"
+      "published": "12/09 12:06"
+    },
+    {
+      "region": "JP",
+      "title": "三井住友信託銀 5年ルール廃止へ",
+      "url": "https://news.yahoo.co.jp/pickup/6605584?source=rss",
+      "sentiment": "bearish",
+      "score": 0.35,
+      "published": "12/09 13:57"
+    },
+    {
+      "region": "JP",
+      "title": "しゃぶ葉 カニ食べ放題を巡り謝罪",
+      "url": "https://news.yahoo.co.jp/pickup/6605524?source=rss",
+      "sentiment": "bullish",
+      "score": 0.45,
+      "published": "12/08 23:03"
+    },
+    {
+      "region": "JP",
+      "title": "江東区に巨大DC計画 住民ら不安",
+      "url": "https://news.yahoo.co.jp/pickup/6605555?source=rss",
+      "sentiment": "bearish",
+      "score": 0.71,
+      "published": "12/09 10:40"
     }
   ]
 }
