@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-10 12:49 JST",
+  "updated_at": "2026-12-10 19:03 JST",
   "market_condition": {
     "score": 29,
     "label": "FEAR",
     "level": "warn",
-    "rpg_message": "VIXが 20.73 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=20.73 / F&G=29. DEFENSIVE POSITIONING ADVISED."
+    "rpg_message": "VIXが 21.37 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=21.37 / F&G=29. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 20.73,
+      "value": 21.37,
       "unit": "",
-      "change": -1.1,
+      "change": 0.64,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        35.89,
         26.62,
         26.36,
         28.29,
@@ -32,7 +31,8 @@
         21.67,
         23.26,
         21.83,
-        20.73
+        20.73,
+        21.37
       ]
     },
     {
@@ -65,9 +65,9 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.08,
+      "value": 161.06,
       "unit": "円",
-      "change": 0.35,
+      "change": 0.33,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,15 +86,15 @@
         160.74,
         160.33,
         160.73,
-        161.08
+        161.06
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 59908.0,
+      "value": 59814.0,
       "unit": "",
-      "change": 553.0,
+      "change": 459.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -113,7 +113,7 @@
         59623.0,
         60012.0,
         59355.0,
-        59908.0
+        59814.0
       ]
     },
     {
@@ -121,13 +121,12 @@
       "label": "FEAR & GREED (CNN)",
       "value": 29,
       "unit": "/100",
-      "change": -2,
+      "change": 0,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        15,
         11,
         21,
         21,
@@ -138,6 +137,7 @@
         42,
         34,
         31,
+        29,
         29,
         29,
         29
@@ -173,17 +173,41 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
+      "bullish": 0,
       "neutral": 2,
-      "bearish": 2
+      "bearish": 3
     },
     "jp": {
-      "bullish": 5,
+      "bullish": 4,
       "neutral": 0,
-      "bearish": 0
+      "bearish": 1
     }
   },
   "news": [
+    {
+      "region": "US",
+      "title": "Wells Fargo Investment Institute expects tougher investment conditions in 2027",
+      "url": "https://www.privatebankerinternational.com/news/wells-fargo-investment-institute-expects-tougher-investment-conditions-in-2027/?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.58,
+      "published": "12/10 17:52"
+    },
+    {
+      "region": "US",
+      "title": "2 Consumer Staples Stocks to Buy in December",
+      "url": "https://www.fool.com/investing/2026/12/10/2-consumer-staples-stocks-to-buy-in-december/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.9,
+      "published": "12/10 16:31"
+    },
+    {
+      "region": "US",
+      "title": "Nasdaq, Dow, S&P 500 Futures Slip As Fed Delivers Rate Hike, CPI Looms — RIVN, ADBE, NOW, AVGO Stocks In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-dow-s-and-p-500-futures-slip-as-fed-delivers-rate-hike-cpi-looms/cN5ZpjUR9Dj?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.88,
+      "published": "12/10 13:24"
+    },
     {
       "region": "US",
       "title": "The S&P 500 Has Fallen 2 Decembers in a Row. A Third Would Be a First.",
@@ -201,30 +225,6 @@
       "published": "12/10 07:43"
     },
     {
-      "region": "US",
-      "title": "Update: US Equity Indexes Mixed; Treasury Yields Fall as Fed Signals Additional 2027 Rate Increases",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-mixed-treasury-222717979.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.97,
-      "published": "12/10 07:27"
-    },
-    {
-      "region": "US",
-      "title": "Why V.F. (VFC) Outpaced the Stock Market Today",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/why-v-f-vfc-outpaced-221502641.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.44,
-      "published": "12/10 07:15"
-    },
-    {
-      "region": "US",
-      "title": "Whirlpool (WHR) Laps the Stock Market: Here's Why",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/whirlpool-whr-laps-stock-market-221502142.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.92,
-      "published": "12/10 07:15"
-    },
-    {
       "region": "JP",
       "title": "米FRBが0.25%利上げ 今年2回目",
       "url": "https://news.yahoo.co.jp/pickup/6605653?source=rss",
@@ -234,11 +234,11 @@
     },
     {
       "region": "JP",
-      "title": "ホンダ社長に40代 約半世紀ぶり",
-      "url": "https://news.yahoo.co.jp/pickup/6605673?source=rss",
+      "title": "積水ハウス 9年ぶりに社長交代へ",
+      "url": "https://news.yahoo.co.jp/pickup/6605705?source=rss",
       "sentiment": "bullish",
-      "score": 0.48,
-      "published": "12/10 09:56"
+      "score": 0.56,
+      "published": "12/10 13:43"
     },
     {
       "region": "JP",
@@ -250,19 +250,19 @@
     },
     {
       "region": "JP",
-      "title": "NVIDIAフアン氏 基本給年1ドルに",
-      "url": "https://news.yahoo.co.jp/pickup/6605667?source=rss",
-      "sentiment": "bullish",
-      "score": 0.54,
-      "published": "12/10 09:13"
+      "title": "スギ薬局の課長が死亡 労災認定",
+      "url": "https://news.yahoo.co.jp/pickup/6605690?source=rss",
+      "sentiment": "bearish",
+      "score": 0.64,
+      "published": "12/10 11:54"
     },
     {
       "region": "JP",
-      "title": "世界EV販売台数 11月は今年最高",
-      "url": "https://news.yahoo.co.jp/pickup/6605693?source=rss",
+      "title": "くら寿司純利益 前年度から49%減",
+      "url": "https://news.yahoo.co.jp/pickup/6605746?source=rss",
       "sentiment": "bullish",
-      "score": 0.74,
-      "published": "12/10 11:55"
+      "score": 0.62,
+      "published": "12/10 18:40"
     }
   ]
 }
