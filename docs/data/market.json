@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-11 15:16 JST",
+  "updated_at": "2026-12-11 20:14 JST",
   "market_condition": {
     "score": 24,
     "label": "EXTREME FEAR",
     "level": "danger",
-    "rpg_message": "きけん！ VIXは 26.23、きょうふ指数は 24 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=26.23 / F&G=24. EXTREME VOLATILITY DETECTED."
+    "rpg_message": "きけん！ VIXは 25.79、きょうふ指数は 24 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=25.79 / F&G=24. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 26.23,
+      "value": 25.79,
       "unit": "",
-      "change": 5.5,
+      "change": -0.44,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        26.62,
         26.36,
         28.29,
         26.8,
@@ -32,7 +31,8 @@
         23.26,
         21.83,
         20.73,
-        26.23
+        26.23,
+        25.79
       ]
     },
     {
@@ -65,9 +65,9 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.53,
+      "value": 161.26,
       "unit": "円",
-      "change": 0.44,
+      "change": 0.17,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,15 +86,15 @@
         160.33,
         160.73,
         161.09,
-        161.53
+        161.26
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 57763.0,
+      "value": 57565.0,
       "unit": "",
-      "change": -2051.0,
+      "change": -2249.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -113,7 +113,7 @@
         60012.0,
         59355.0,
         59814.0,
-        57763.0
+        57565.0
       ]
     },
     {
@@ -173,17 +173,49 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
-      "neutral": 1,
+      "bullish": 0,
+      "neutral": 2,
       "bearish": 3
     },
     "jp": {
-      "bullish": 2,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 3
+      "bearish": 2
     }
   },
   "news": [
+    {
+      "region": "US",
+      "title": "The Fed just hiked into stocks' worst December start since 1980: Chart of the Day",
+      "url": "https://finance.yahoo.com/markets/article/the-fed-just-hiked-into-stocks-worst-december-start-since-1980-chart-of-the-day-110000180.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.65,
+      "published": "12/11 20:00"
+    },
+    {
+      "region": "US",
+      "title": "Stock Futures Fall As AI Spending Concerns Rattle Markets — PANW, ORCL, GME, RBLX In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/stock-futures-fall-as-ai-spending-concerns-rattle-markets-panw-orcl-gme-rblx-in-focus/cN5845GR9yI?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.95,
+      "published": "12/11 19:56"
+    },
+    {
+      "region": "US",
+      "title": "Prediction: This S&P 500 ETF Will Outperform the S&P 500 Over the Next Decade. Here's Why.",
+      "url": "https://www.fool.com/investing/2026/12/11/prediction-etf-will-outperform-the-sp-500-over-the-next-decade-heres-why/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.48,
+      "published": "12/11 19:04"
+    },
+    {
+      "region": "US",
+      "title": "These 9 crowded ’quality havens’ are exposed to a bond rotation: BofA’s Hartnett",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/9-crowded-quality-havens-exposed-093209041.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.91,
+      "published": "12/11 18:32"
+    },
     {
       "region": "US",
       "title": "Asian chip stocks tumble as fresh AI fears deepen technology selloff",
@@ -193,52 +225,28 @@
       "published": "12/11 14:50"
     },
     {
-      "region": "US",
-      "title": "Take-Two Stock Fell 6% Before GTA 6 Won GOTY: Will It Rebound?",
-      "url": "https://beincrypto.com/take-two-stock-gta-6-goty/?.tsrc=rss",
+      "region": "JP",
+      "title": "楽天証券 漏洩で見舞金2000円相当",
+      "url": "https://news.yahoo.co.jp/pickup/6605864?source=rss",
       "sentiment": "bearish",
-      "score": 0.94,
-      "published": "12/11 13:48"
+      "score": 0.44,
+      "published": "12/11 16:53"
     },
     {
-      "region": "US",
-      "title": "Morgan Stanley’s Mike Wilson Says New ‘Cyclical Bull’ Began in November, Sees S&P 500 Hitting 8,700 as Early as June 2027",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-mike-wilson-says-043005391.html?.tsrc=rss",
+      "region": "JP",
+      "title": "楽天証券の情報流出 集団訴訟へ",
+      "url": "https://news.yahoo.co.jp/pickup/6605883?source=rss",
       "sentiment": "bullish",
-      "score": 0.63,
-      "published": "12/11 13:30"
-    },
-    {
-      "region": "US",
-      "title": "The Stock Market Is Closing In on a Streak Seen Only 5 Times in 98 Years. History Says What the Following Year Brought.",
-      "url": "https://www.fool.com/investing/2026/12/10/the-stock-market-is-closing-in-on-a-streak-seen-only-5-times-in-98-years-history-says-what-the-following-year-brought/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.79,
-      "published": "12/11 11:59"
-    },
-    {
-      "region": "US",
-      "title": "Nasdaq, Dow, S&P 500 Futures Extend Selloff Despite Cooler Inflation, Nvidia-Led Tech Rout Deepens — Trump Slams Fed’s ‘INSANE’ Rate Policy",
-      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-dow-s-and-p-500-futures-extend-selloff-despite-cooler-inflation-nvidia-led-tech-rout-deepens-trump-slams-fed-s-insane-rate-policy/cN5FHPvR9Uj?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.53,
-      "published": "12/11 11:49"
+      "score": 0.43,
+      "published": "12/11 19:59"
     },
     {
       "region": "JP",
-      "title": "サントリー障害 11日出荷業務停止",
-      "url": "https://news.yahoo.co.jp/pickup/6605811?source=rss",
+      "title": "東京インテリア 取適法違反で勧告",
+      "url": "https://news.yahoo.co.jp/pickup/6605874?source=rss",
       "sentiment": "bearish",
-      "score": 0.56,
-      "published": "12/11 10:26"
-    },
-    {
-      "region": "JP",
-      "title": "日経平均株価 一時2000円超下落",
-      "url": "https://news.yahoo.co.jp/pickup/6605802?source=rss",
-      "sentiment": "bearish",
-      "score": 0.51,
-      "published": "12/11 09:21"
+      "score": 0.55,
+      "published": "12/11 18:23"
     },
     {
       "region": "JP",
@@ -250,19 +258,11 @@
     },
     {
       "region": "JP",
-      "title": "中国車輸出 初の1000万台突破",
-      "url": "https://news.yahoo.co.jp/pickup/6605801?source=rss",
+      "title": "大量の懸賞品が未発送 講談社謝罪",
+      "url": "https://news.yahoo.co.jp/pickup/6605852?source=rss",
       "sentiment": "bullish",
-      "score": 0.53,
-      "published": "12/11 09:08"
-    },
-    {
-      "region": "JP",
-      "title": "ジャングリア最低でも1者買収提案",
-      "url": "https://news.yahoo.co.jp/pickup/6605804?source=rss",
-      "sentiment": "bearish",
-      "score": 0.44,
-      "published": "12/11 09:38"
+      "score": 0.54,
+      "published": "12/11 16:00"
     }
   ]
 }
