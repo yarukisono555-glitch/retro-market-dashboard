@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-10 19:03 JST",
+  "updated_at": "2026-12-11 15:16 JST",
   "market_condition": {
-    "score": 29,
-    "label": "FEAR",
-    "level": "warn",
-    "rpg_message": "VIXが 21.37 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=21.37 / F&G=29. DEFENSIVE POSITIONING ADVISED."
+    "score": 24,
+    "label": "EXTREME FEAR",
+    "level": "danger",
+    "rpg_message": "きけん！ VIXは 26.23、きょうふ指数は 24 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=26.23 / F&G=24. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 21.37,
+      "value": 26.23,
       "unit": "",
-      "change": 0.64,
+      "change": 5.5,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
@@ -32,21 +32,20 @@
         23.26,
         21.83,
         20.73,
-        21.37
+        26.23
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 4.94,
+      "value": 4.93,
       "unit": "%",
-      "change": -0.06,
+      "change": -0.01,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        5.05,
         4.91,
         4.92,
         4.9,
@@ -59,21 +58,21 @@
         5.02,
         5.0,
         5.0,
-        4.94
+        4.94,
+        4.93
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.06,
+      "value": 161.53,
       "unit": "円",
-      "change": 0.33,
+      "change": 0.44,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        158.93,
         159.01,
         159.26,
         159.21,
@@ -86,21 +85,21 @@
         160.74,
         160.33,
         160.73,
-        161.06
+        161.09,
+        161.53
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 59814.0,
+      "value": 57763.0,
       "unit": "",
-      "change": 459.0,
+      "change": -2051.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        56437.0,
         58645.0,
         57012.0,
         57499.0,
@@ -113,21 +112,21 @@
         59623.0,
         60012.0,
         59355.0,
-        59814.0
+        59814.0,
+        57763.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 29,
+      "value": 24,
       "unit": "/100",
       "change": 0,
       "change_unit": "",
-      "alert": "warn",
+      "alert": "danger",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        11,
         21,
         21,
         29,
@@ -138,9 +137,10 @@
         34,
         31,
         29,
-        29,
-        29,
-        29
+        28,
+        24,
+        24,
+        24
       ]
     },
     {
@@ -173,96 +173,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
-      "neutral": 2,
+      "bullish": 1,
+      "neutral": 1,
       "bearish": 3
     },
     "jp": {
-      "bullish": 4,
+      "bullish": 2,
       "neutral": 0,
-      "bearish": 1
+      "bearish": 3
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Wells Fargo Investment Institute expects tougher investment conditions in 2027",
-      "url": "https://www.privatebankerinternational.com/news/wells-fargo-investment-institute-expects-tougher-investment-conditions-in-2027/?.tsrc=rss",
+      "title": "Asian chip stocks tumble as fresh AI fears deepen technology selloff",
+      "url": "https://finance.yahoo.com/technology/ai/articles/asian-chip-stocks-tumble-fresh-055042532.html?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.58,
-      "published": "12/10 17:52"
+      "score": 0.96,
+      "published": "12/11 14:50"
     },
     {
       "region": "US",
-      "title": "2 Consumer Staples Stocks to Buy in December",
-      "url": "https://www.fool.com/investing/2026/12/10/2-consumer-staples-stocks-to-buy-in-december/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.9,
-      "published": "12/10 16:31"
-    },
-    {
-      "region": "US",
-      "title": "Nasdaq, Dow, S&P 500 Futures Slip As Fed Delivers Rate Hike, CPI Looms — RIVN, ADBE, NOW, AVGO Stocks In Focus",
-      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-dow-s-and-p-500-futures-slip-as-fed-delivers-rate-hike-cpi-looms/cN5ZpjUR9Dj?.tsrc=rss",
+      "title": "Take-Two Stock Fell 6% Before GTA 6 Won GOTY: Will It Rebound?",
+      "url": "https://beincrypto.com/take-two-stock-gta-6-goty/?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.88,
-      "published": "12/10 13:24"
+      "score": 0.94,
+      "published": "12/11 13:48"
     },
     {
       "region": "US",
-      "title": "The S&P 500 Has Fallen 2 Decembers in a Row. A Third Would Be a First.",
-      "url": "https://www.fool.com/investing/2026/12/09/the-s-and-p-500-has-fallen-2-decembers-in-a-row-a-third-would-be-a-first/?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.97,
-      "published": "12/10 11:41"
-    },
-    {
-      "region": "US",
-      "title": "Warren Buffett Wrote That \"Widespread Fear Is Your Friend as an Investor.\" History Says What the Stock Market Did After Its Other 24 Corrections Since 1950.",
-      "url": "https://www.fool.com/investing/2026/12/09/warren-buffett-wrote-that-widespread-fear-is-your-friend-as-an-investor-history-says-what-the-stock-market-did-after-its-other-24-corrections-since-1950/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.85,
-      "published": "12/10 07:43"
-    },
-    {
-      "region": "JP",
-      "title": "米FRBが0.25%利上げ 今年2回目",
-      "url": "https://news.yahoo.co.jp/pickup/6605653?source=rss",
-      "sentiment": "bullish",
-      "score": 0.67,
-      "published": "12/10 06:11"
-    },
-    {
-      "region": "JP",
-      "title": "積水ハウス 9年ぶりに社長交代へ",
-      "url": "https://news.yahoo.co.jp/pickup/6605705?source=rss",
-      "sentiment": "bullish",
-      "score": 0.56,
-      "published": "12/10 13:43"
-    },
-    {
-      "region": "JP",
-      "title": "国家公務員にボーナス 平均78万円",
-      "url": "https://news.yahoo.co.jp/pickup/6605697?source=rss",
+      "title": "Morgan Stanley’s Mike Wilson Says New ‘Cyclical Bull’ Began in November, Sees S&P 500 Hitting 8,700 as Early as June 2027",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-mike-wilson-says-043005391.html?.tsrc=rss",
       "sentiment": "bullish",
       "score": 0.63,
-      "published": "12/10 12:41"
+      "published": "12/11 13:30"
     },
     {
-      "region": "JP",
-      "title": "スギ薬局の課長が死亡 労災認定",
-      "url": "https://news.yahoo.co.jp/pickup/6605690?source=rss",
+      "region": "US",
+      "title": "The Stock Market Is Closing In on a Streak Seen Only 5 Times in 98 Years. History Says What the Following Year Brought.",
+      "url": "https://www.fool.com/investing/2026/12/10/the-stock-market-is-closing-in-on-a-streak-seen-only-5-times-in-98-years-history-says-what-the-following-year-brought/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.79,
+      "published": "12/11 11:59"
+    },
+    {
+      "region": "US",
+      "title": "Nasdaq, Dow, S&P 500 Futures Extend Selloff Despite Cooler Inflation, Nvidia-Led Tech Rout Deepens — Trump Slams Fed’s ‘INSANE’ Rate Policy",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-dow-s-and-p-500-futures-extend-selloff-despite-cooler-inflation-nvidia-led-tech-rout-deepens-trump-slams-fed-s-insane-rate-policy/cN5FHPvR9Uj?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.64,
-      "published": "12/10 11:54"
+      "score": 0.53,
+      "published": "12/11 11:49"
     },
     {
       "region": "JP",
-      "title": "くら寿司純利益 前年度から49%減",
-      "url": "https://news.yahoo.co.jp/pickup/6605746?source=rss",
+      "title": "サントリー障害 11日出荷業務停止",
+      "url": "https://news.yahoo.co.jp/pickup/6605811?source=rss",
+      "sentiment": "bearish",
+      "score": 0.56,
+      "published": "12/11 10:26"
+    },
+    {
+      "region": "JP",
+      "title": "日経平均株価 一時2000円超下落",
+      "url": "https://news.yahoo.co.jp/pickup/6605802?source=rss",
+      "sentiment": "bearish",
+      "score": 0.51,
+      "published": "12/11 09:21"
+    },
+    {
+      "region": "JP",
+      "title": "就活前倒しへ 選考3月、内定7月に",
+      "url": "https://news.yahoo.co.jp/pickup/6605784?source=rss",
       "sentiment": "bullish",
-      "score": 0.62,
-      "published": "12/10 18:40"
+      "score": 0.39,
+      "published": "12/11 07:18"
+    },
+    {
+      "region": "JP",
+      "title": "中国車輸出 初の1000万台突破",
+      "url": "https://news.yahoo.co.jp/pickup/6605801?source=rss",
+      "sentiment": "bullish",
+      "score": 0.53,
+      "published": "12/11 09:08"
+    },
+    {
+      "region": "JP",
+      "title": "ジャングリア最低でも1者買収提案",
+      "url": "https://news.yahoo.co.jp/pickup/6605804?source=rss",
+      "sentiment": "bearish",
+      "score": 0.44,
+      "published": "12/11 09:38"
     }
   ]
 }
