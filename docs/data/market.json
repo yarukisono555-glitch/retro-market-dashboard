@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-12 15:14 JST",
+  "updated_at": "2026-12-14 18:45 JST",
   "market_condition": {
     "score": 24,
     "label": "EXTREME FEAR",
     "level": "danger",
-    "rpg_message": "きけん！ VIXは 23.25、きょうふ指数は 24 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=23.25 / F&G=24. EXTREME VOLATILITY DETECTED."
+    "rpg_message": "きけん！ VIXは 22.85、きょうふ指数は 24 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=22.85 / F&G=24. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 23.25,
+      "value": 22.85,
       "unit": "",
-      "change": -2.98,
+      "change": -0.4,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        26.36,
         28.29,
         26.8,
         23.81,
@@ -32,7 +31,8 @@
         21.83,
         20.73,
         26.23,
-        23.25
+        23.25,
+        22.85
       ]
     },
     {
@@ -65,15 +65,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.37,
+      "value": 161.87,
       "unit": "円",
-      "change": 0.28,
+      "change": 0.31,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        159.01,
         159.26,
         159.21,
         159.28,
@@ -86,21 +85,21 @@
         160.33,
         160.73,
         161.09,
-        161.37
+        161.56,
+        161.87
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 57565.0,
+      "value": 58684.0,
       "unit": "",
-      "change": -2249.0,
+      "change": 1119.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        58645.0,
         57012.0,
         57499.0,
         58711.0,
@@ -113,7 +112,8 @@
         60012.0,
         59355.0,
         59814.0,
-        57565.0
+        57565.0,
+        58684.0
       ]
     },
     {
@@ -128,7 +128,6 @@
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
         21,
-        21,
         29,
         30,
         32,
@@ -138,6 +137,7 @@
         31,
         29,
         28,
+        24,
         24,
         24,
         24
@@ -178,91 +178,91 @@
       "bearish": 1
     },
     "jp": {
-      "bullish": 5,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 0
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "‘I Hope the Market Goes Down,’ Suze Orman Said 4 Days Before Stocks Fell Almost 3%. Here’s What Selling in the Last Panic Cost a 72-Year-Old With $600,000",
-      "url": "https://247wallst.com/investing/2026/12/11/i-hope-the-market-goes-down-suze-orman-said-4-days-before-stocks-fell-almost-3-heres-what-selling-in-the-last-panic-cost-a-72-year-old-with-600000/?.tsrc=rss",
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures waver with AI trade in focus",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-futures-waver-as-ai-trade-jitters-linger-090000368.html?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.84,
-      "published": "12/12 10:17"
+      "score": 0.85,
+      "published": "12/14 18:00"
     },
     {
       "region": "US",
-      "title": "Review & Preview: Baby Bounce",
-      "url": "https://finance.yahoo.com/m/4ece2b20-e605-3106-be9d-2ddda54a8dc9/review-%26-preview%3A-baby-bounce.html?.tsrc=rss",
+      "title": "What do Q3 earnings calls reveal about U.S. corporate health?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/q3-earnings-calls-reveal-u-093213328.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.91,
-      "published": "12/12 09:55"
+      "score": 0.77,
+      "published": "12/14 18:32"
     },
     {
       "region": "US",
-      "title": "Stock Market Today, Dec. 11: American Airlines Soars Nearly 10% as Oil Hits a Four-Month Low",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-american-airlines-soars-nearly-10-as-oil-hits-a-four-month-low/?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.55,
-      "published": "12/12 07:36"
-    },
-    {
-      "region": "US",
-      "title": "Ralph Lauren (RL) Beats Stock Market Upswing: What Investors Need to Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ralph-lauren-rl-beats-stock-221503920.html?.tsrc=rss",
+      "title": "The S&P 500 Just Did Something for the First Time in 7 Months. History Says This Will Happen Before 2027",
+      "url": "https://www.fool.com/investing/2026/12/14/the-s-and-p-500-just-did-something-for-the-first-time-in-7-months-history-says-this-will-happen-before-2027/?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.9,
-      "published": "12/12 07:15"
+      "published": "12/14 18:22"
     },
     {
       "region": "US",
-      "title": "Griffon (GFF) Outpaces Stock Market Gains: What You Should Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/griffon-gff-outpaces-stock-market-221503270.html?.tsrc=rss",
+      "title": "Nasdaq-100 Is Still Up 455% From 2015 Peak – This Tech Analyst Says AI Bears Risk Missing Another Rally",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq100-2015-peak-tech-analyst-ai-bears-risk-missing-another-rally/cN5v85IR9CY?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.94,
+      "published": "12/14 17:09"
+    },
+    {
+      "region": "US",
+      "title": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Weekly Loss, Markets Await Key Inflation Data — VKTX, PFG, CCMP, ARM, FLUT Stocks In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-climb-overnight-after-weekly-loss-markets-await-key-inflation-data-vktx-pfg-ccmp-arm-flut-stocks-in-focus/cN5v0SAR9C4?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.8,
-      "published": "12/12 07:15"
+      "score": 0.65,
+      "published": "12/14 12:24"
     },
     {
       "region": "JP",
-      "title": "旅行業の倒産 前年の1.4倍に増加",
-      "url": "https://news.yahoo.co.jp/pickup/6605951?source=rss",
-      "sentiment": "bullish",
-      "score": 0.55,
-      "published": "12/12 14:01"
+      "title": "楽天証券漏えい 2月にも集団提訴",
+      "url": "https://news.yahoo.co.jp/pickup/6606208?source=rss",
+      "sentiment": "bearish",
+      "score": 0.61,
+      "published": "12/14 16:22"
     },
     {
       "region": "JP",
-      "title": "減税控え 食品値上げ前倒しの動き",
-      "url": "https://news.yahoo.co.jp/pickup/6605934?source=rss",
+      "title": "帰国のアステラス社員 心から安堵",
+      "url": "https://news.yahoo.co.jp/pickup/6606212?source=rss",
       "sentiment": "bullish",
-      "score": 0.41,
-      "published": "12/12 10:19"
+      "score": 0.53,
+      "published": "12/14 16:21"
     },
     {
       "region": "JP",
-      "title": "楽天証券の情報流出 集団訴訟へ",
-      "url": "https://news.yahoo.co.jp/pickup/6605883?source=rss",
+      "title": "成田空港会社「土地収用」を申請",
+      "url": "https://news.yahoo.co.jp/pickup/6606235?source=rss",
       "sentiment": "bullish",
-      "score": 0.43,
-      "published": "12/11 19:59"
+      "score": 0.54,
+      "published": "12/14 18:03"
     },
     {
       "region": "JP",
-      "title": "楽天証券の見舞金 なぜ2000円?",
-      "url": "https://news.yahoo.co.jp/pickup/6605914?source=rss",
+      "title": "日産 新型スカイラインを先行公開",
+      "url": "https://news.yahoo.co.jp/pickup/6606231?source=rss",
       "sentiment": "bullish",
-      "score": 0.43,
-      "published": "12/12 07:44"
+      "score": 0.59,
+      "published": "12/14 17:32"
     },
     {
       "region": "JP",
-      "title": "ハウス食品G ココイチ売却の背景",
-      "url": "https://news.yahoo.co.jp/pickup/6605932?source=rss",
-      "sentiment": "bullish",
-      "score": 0.52,
-      "published": "12/12 10:13"
+      "title": "賃金伸びない日本 労使交渉の現状",
+      "url": "https://news.yahoo.co.jp/pickup/6606217?source=rss",
+      "sentiment": "bearish",
+      "score": 0.4,
+      "published": "12/14 16:30"
     }
   ]
 }
