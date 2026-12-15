@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-14 18:45 JST",
+  "updated_at": "2026-12-15 19:24 JST",
   "market_condition": {
     "score": 24,
     "label": "EXTREME FEAR",
     "level": "danger",
-    "rpg_message": "きけん！ VIXは 22.85、きょうふ指数は 24 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=22.85 / F&G=24. EXTREME VOLATILITY DETECTED."
+    "rpg_message": "きけん！ VIXは 23.78、きょうふ指数は 24 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=23.78 / F&G=24. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 22.85,
+      "value": 23.78,
       "unit": "",
-      "change": -0.4,
+      "change": -0.83,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        28.29,
         26.8,
         23.81,
         21.96,
@@ -32,21 +31,21 @@
         20.73,
         26.23,
         23.25,
-        22.85
+        24.61,
+        23.78
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 4.88,
+      "value": 4.86,
       "unit": "%",
-      "change": -0.05,
+      "change": -0.02,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        4.92,
         4.9,
         4.85,
         4.94,
@@ -59,21 +58,21 @@
         5.0,
         4.94,
         4.93,
-        4.88
+        4.88,
+        4.86
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.87,
+      "value": 161.9,
       "unit": "円",
-      "change": 0.31,
+      "change": 0.49,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        159.26,
         159.21,
         159.28,
         159.56,
@@ -86,21 +85,21 @@
         160.73,
         161.09,
         161.56,
-        161.87
+        161.41,
+        161.9
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 58684.0,
+      "value": 58198.0,
       "unit": "",
-      "change": 1119.0,
+      "change": -486.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        57012.0,
         57499.0,
         58711.0,
         60071.0,
@@ -113,7 +112,8 @@
         59355.0,
         59814.0,
         57565.0,
-        58684.0
+        58684.0,
+        58198.0
       ]
     },
     {
@@ -127,7 +127,6 @@
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        21,
         29,
         30,
         32,
@@ -138,6 +137,7 @@
         29,
         28,
         24,
+        28,
         24,
         24,
         24
@@ -173,9 +173,9 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
+      "bullish": 0,
       "neutral": 3,
-      "bearish": 1
+      "bearish": 2
     },
     "jp": {
       "bullish": 3,
@@ -186,83 +186,83 @@
   "news": [
     {
       "region": "US",
-      "title": "Stock market today: Dow, S&P 500, Nasdaq futures waver with AI trade in focus",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-futures-waver-as-ai-trade-jitters-linger-090000368.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.85,
-      "published": "12/14 18:00"
-    },
-    {
-      "region": "US",
-      "title": "What do Q3 earnings calls reveal about U.S. corporate health?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/q3-earnings-calls-reveal-u-093213328.html?.tsrc=rss",
+      "title": "Cheap Stocks, Nervous Market, Big Opportunity: Where to Put $10,000 Before 2027",
+      "url": "https://www.fool.com/investing/2026/12/15/cheap-stocks-nervous-market-big-opportunity-where-to-put-10000-before-2027/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.77,
-      "published": "12/14 18:32"
+      "score": 0.93,
+      "published": "12/15 18:30"
     },
     {
       "region": "US",
-      "title": "The S&P 500 Just Did Something for the First Time in 7 Months. History Says This Will Happen Before 2027",
-      "url": "https://www.fool.com/investing/2026/12/14/the-s-and-p-500-just-did-something-for-the-first-time-in-7-months-history-says-this-will-happen-before-2027/?.tsrc=rss",
+      "title": "The Stock Market Is on Track to Do Something This Quarter That Happened in Only 4 Others in the Last 23 Years. History Says What Happened Next.",
+      "url": "https://www.fool.com/investing/2026/12/15/the-stock-market-is-on-track-to-do-something-this-quarter-that-happened-in-only-4-others-in-the-last-23-years-history-says-what-happened-next/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.9,
-      "published": "12/14 18:22"
+      "score": 0.92,
+      "published": "12/15 18:03"
     },
     {
       "region": "US",
-      "title": "Nasdaq-100 Is Still Up 455% From 2015 Peak – This Tech Analyst Says AI Bears Risk Missing Another Rally",
-      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq100-2015-peak-tech-analyst-ai-bears-risk-missing-another-rally/cN5v85IR9CY?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.94,
-      "published": "12/14 17:09"
+      "title": "Ed Yardeni Spots A 28% ‘P/E Bear Market’ Hiding In The S&P 500 — Wall Street Sees Earnings Growth Halving In 2027",
+      "url": "https://stocktwits.com/news-articles/markets/equity/ed-yardeni-pe-bear-market-hiding-sandp500-wall-street-earnings-growth-halving-2027/cN5Uw9aRaGY?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.8,
+      "published": "12/15 17:48"
     },
     {
       "region": "US",
-      "title": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Weekly Loss, Markets Await Key Inflation Data — VKTX, PFG, CCMP, ARM, FLUT Stocks In Focus",
-      "url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-climb-overnight-after-weekly-loss-markets-await-key-inflation-data-vktx-pfg-ccmp-arm-flut-stocks-in-focus/cN5v0SAR9C4?.tsrc=rss",
+      "title": "S&P 500 Echoes Tariff Tantrum and 2018 Sell-Off: Boom or Bust Next?",
+      "url": "https://beincrypto.com/sp-500-tariff-tantrum-2018-echo/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.52,
+      "published": "12/15 14:17"
+    },
+    {
+      "region": "US",
+      "title": "Democrats Will Soon Reclaim Control of Congress, While President Donald Trump Holds Veto Power. History Says This Is How the S&P 500 Will Perform in This Scenario.",
+      "url": "https://www.fool.com/investing/2026/12/14/democrats-will-soon-reclaim-control-of-congress-while-president-donald-trump-holds-veto-power-history-says-this-is-how-the-s-and-p-500-will-perform-in-this-scenario/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.65,
-      "published": "12/14 12:24"
+      "score": 0.92,
+      "published": "12/15 10:50"
     },
     {
       "region": "JP",
-      "title": "楽天証券漏えい 2月にも集団提訴",
-      "url": "https://news.yahoo.co.jp/pickup/6606208?source=rss",
+      "title": "免許画像流出 パーク24社長が辞任",
+      "url": "https://news.yahoo.co.jp/pickup/6606343?source=rss",
       "sentiment": "bearish",
-      "score": 0.61,
-      "published": "12/14 16:22"
+      "score": 0.42,
+      "published": "12/15 17:44"
     },
     {
       "region": "JP",
-      "title": "帰国のアステラス社員 心から安堵",
-      "url": "https://news.yahoo.co.jp/pickup/6606212?source=rss",
+      "title": "トキエア 民事再生法の適用申請",
+      "url": "https://news.yahoo.co.jp/pickup/6606327?source=rss",
       "sentiment": "bullish",
-      "score": 0.53,
-      "published": "12/14 16:21"
+      "score": 0.62,
+      "published": "12/15 15:32"
     },
     {
       "region": "JP",
-      "title": "成田空港会社「土地収用」を申請",
-      "url": "https://news.yahoo.co.jp/pickup/6606235?source=rss",
+      "title": "円相場が下落 一時1ドル162円台",
+      "url": "https://news.yahoo.co.jp/pickup/6606334?source=rss",
       "sentiment": "bullish",
-      "score": 0.54,
-      "published": "12/14 18:03"
+      "score": 0.48,
+      "published": "12/15 16:59"
     },
     {
       "region": "JP",
-      "title": "日産 新型スカイラインを先行公開",
-      "url": "https://news.yahoo.co.jp/pickup/6606231?source=rss",
+      "title": "イタリア産生ハム 輸入条件で合意",
+      "url": "https://news.yahoo.co.jp/pickup/6606312?source=rss",
       "sentiment": "bullish",
-      "score": 0.59,
-      "published": "12/14 17:32"
+      "score": 0.71,
+      "published": "12/15 11:49"
     },
     {
       "region": "JP",
-      "title": "賃金伸びない日本 労使交渉の現状",
-      "url": "https://news.yahoo.co.jp/pickup/6606217?source=rss",
+      "title": "人手不足倒産 退職止められぬ中小",
+      "url": "https://news.yahoo.co.jp/pickup/6606325?source=rss",
       "sentiment": "bearish",
-      "score": 0.4,
-      "published": "12/14 16:30"
+      "score": 0.49,
+      "published": "12/15 15:14"
     }
   ]
 }
