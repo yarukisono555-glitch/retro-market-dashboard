@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-15 19:24 JST",
+  "updated_at": "2026-12-16 00:51 JST",
   "market_condition": {
-    "score": 24,
+    "score": 23,
     "label": "EXTREME FEAR",
     "level": "danger",
-    "rpg_message": "きけん！ VIXは 23.78、きょうふ指数は 24 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=23.78 / F&G=24. EXTREME VOLATILITY DETECTED."
+    "rpg_message": "きけん！ VIXは 25.16、きょうふ指数は 23 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=25.16 / F&G=23. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 23.78,
+      "value": 25.16,
       "unit": "",
-      "change": -0.83,
+      "change": 0.55,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
@@ -32,7 +32,7 @@
         26.23,
         23.25,
         24.61,
-        23.78
+        25.16
       ]
     },
     {
@@ -40,13 +40,12 @@
       "label": "US 10Y 利回り",
       "value": 4.86,
       "unit": "%",
-      "change": -0.02,
+      "change": 0.0,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        4.9,
         4.85,
         4.94,
         4.92,
@@ -59,15 +58,16 @@
         4.94,
         4.93,
         4.88,
+        4.86,
         4.86
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.9,
+      "value": 161.95,
       "unit": "円",
-      "change": 0.49,
+      "change": 0.54,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,20 +86,21 @@
         161.09,
         161.56,
         161.41,
-        161.9
+        161.95
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 58198.0,
+      "value": 58684.0,
       "unit": "",
-      "change": -486.0,
+      "change": 1119.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
+        57012.0,
         57499.0,
         58711.0,
         60071.0,
@@ -112,16 +113,15 @@
         59355.0,
         59814.0,
         57565.0,
-        58684.0,
-        58198.0
+        58684.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 24,
+      "value": 23,
       "unit": "/100",
-      "change": 0,
+      "change": -1,
       "change_unit": "",
       "alert": "danger",
       "status": "ok",
@@ -138,9 +138,9 @@
         28,
         24,
         28,
-        24,
-        24,
-        24
+        26,
+        23,
+        23
       ]
     },
     {
@@ -173,8 +173,8 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
-      "neutral": 3,
+      "bullish": 1,
+      "neutral": 2,
       "bearish": 2
     },
     "jp": {
@@ -186,43 +186,43 @@
   "news": [
     {
       "region": "US",
-      "title": "Cheap Stocks, Nervous Market, Big Opportunity: Where to Put $10,000 Before 2027",
-      "url": "https://www.fool.com/investing/2026/12/15/cheap-stocks-nervous-market-big-opportunity-where-to-put-10000-before-2027/?.tsrc=rss",
+      "title": "JPMorgan, Jefferies slash 2027 S&P 500 targets: Here's why",
+      "url": "https://finance.yahoo.com/video/jpmorgan-jefferies-slash-2027-sp-500-targets-heres-why-151353223.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.93,
-      "published": "12/15 18:30"
+      "score": 0.85,
+      "published": "12/16 00:13"
     },
     {
       "region": "US",
-      "title": "The Stock Market Is on Track to Do Something This Quarter That Happened in Only 4 Others in the Last 23 Years. History Says What Happened Next.",
-      "url": "https://www.fool.com/investing/2026/12/15/the-stock-market-is-on-track-to-do-something-this-quarter-that-happened-in-only-4-others-in-the-last-23-years-history-says-what-happened-next/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.92,
-      "published": "12/15 18:03"
+      "title": "AI Boom to Drive Wall Street Higher in 2027 Even as Earnings Growth Eases, Analysts Say",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ai-boom-drive-wall-street-152530711.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.94,
+      "published": "12/16 00:25"
     },
     {
       "region": "US",
-      "title": "Ed Yardeni Spots A 28% ‘P/E Bear Market’ Hiding In The S&P 500 — Wall Street Sees Earnings Growth Halving In 2027",
-      "url": "https://stocktwits.com/news-articles/markets/equity/ed-yardeni-pe-bear-market-hiding-sandp500-wall-street-earnings-growth-halving-2027/cN5Uw9aRaGY?.tsrc=rss",
+      "title": "US Stocks Rise As November PPI Report Shows Cooling Wholesale Inflation — Economists Warn Price Pressures Persist",
+      "url": "https://stocktwits.com/news-articles/markets/equity/us-stocks-rise-as-november-ppi-report-shows-cooling-wholesale-inflation-economists-warn-price-pressures-persist/cN5y3r5Rabh?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.8,
-      "published": "12/15 17:48"
+      "score": 0.76,
+      "published": "12/16 00:20"
     },
     {
       "region": "US",
-      "title": "S&P 500 Echoes Tariff Tantrum and 2018 Sell-Off: Boom or Bust Next?",
-      "url": "https://beincrypto.com/sp-500-tariff-tantrum-2018-echo/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.52,
-      "published": "12/15 14:17"
-    },
-    {
-      "region": "US",
-      "title": "Democrats Will Soon Reclaim Control of Congress, While President Donald Trump Holds Veto Power. History Says This Is How the S&P 500 Will Perform in This Scenario.",
-      "url": "https://www.fool.com/investing/2026/12/14/democrats-will-soon-reclaim-control-of-congress-while-president-donald-trump-holds-veto-power-history-says-this-is-how-the-s-and-p-500-will-perform-in-this-scenario/?.tsrc=rss",
+      "title": "Stock Market Sleigh Ride: Inflation, Fed Uncertainty, and AI Volatility Close Out 2026",
+      "url": "https://www.wallstreethorizon.com/blog/Stock-Market-Sleigh-Ride-Inflation-Fed-Uncertainty-and-AI-Volatility-Close-Out-2026?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.92,
-      "published": "12/15 10:50"
+      "score": 0.54,
+      "published": "12/16 00:17"
+    },
+    {
+      "region": "US",
+      "title": "Warren Buffett Called His Investing Style \"Lethargy Bordering on Sloth.\" All 10 of the S&P 500's Best Days Since 1980 Came During Sell-Offs.",
+      "url": "https://www.fool.com/investing/2026/12/15/warren-buffett-called-his-investing-style-lethargy-bordering-on-sloth-all-10-of-the-s-and-p-500-s-best-days-since-1980-came-during-sell-offs/?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.75,
+      "published": "12/16 00:05"
     },
     {
       "region": "JP",
@@ -234,35 +234,35 @@
     },
     {
       "region": "JP",
-      "title": "トキエア 民事再生法の適用申請",
-      "url": "https://news.yahoo.co.jp/pickup/6606327?source=rss",
-      "sentiment": "bullish",
-      "score": 0.62,
-      "published": "12/15 15:32"
-    },
-    {
-      "region": "JP",
-      "title": "円相場が下落 一時1ドル162円台",
-      "url": "https://news.yahoo.co.jp/pickup/6606334?source=rss",
-      "sentiment": "bullish",
-      "score": 0.48,
-      "published": "12/15 16:59"
-    },
-    {
-      "region": "JP",
-      "title": "イタリア産生ハム 輸入条件で合意",
-      "url": "https://news.yahoo.co.jp/pickup/6606312?source=rss",
-      "sentiment": "bullish",
-      "score": 0.71,
-      "published": "12/15 11:49"
-    },
-    {
-      "region": "JP",
-      "title": "人手不足倒産 退職止められぬ中小",
-      "url": "https://news.yahoo.co.jp/pickup/6606325?source=rss",
+      "title": "就航わずか3年 トキエア経営破綻",
+      "url": "https://news.yahoo.co.jp/pickup/6606384?source=rss",
       "sentiment": "bearish",
-      "score": 0.49,
-      "published": "12/15 15:14"
+      "score": 0.59,
+      "published": "12/15 23:57"
+    },
+    {
+      "region": "JP",
+      "title": "Bleu Bleuet 会社更生法適用申請",
+      "url": "https://news.yahoo.co.jp/pickup/6606331?source=rss",
+      "sentiment": "bullish",
+      "score": 0.66,
+      "published": "12/15 16:38"
+    },
+    {
+      "region": "JP",
+      "title": "JAL 2歳から座席購入が必要に",
+      "url": "https://news.yahoo.co.jp/pickup/6606326?source=rss",
+      "sentiment": "bullish",
+      "score": 0.58,
+      "published": "12/15 15:19"
+    },
+    {
+      "region": "JP",
+      "title": "森永製菓 おっとっとなど値上げへ",
+      "url": "https://news.yahoo.co.jp/pickup/6606383?source=rss",
+      "sentiment": "bullish",
+      "score": 0.75,
+      "published": "12/15 23:45"
     }
   ]
 }
