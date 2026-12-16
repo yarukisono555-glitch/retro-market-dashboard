@@ -1,24 +1,25 @@
 {
-  "updated_at": "2026-12-16 00:51 JST",
+  "updated_at": "2026-12-16 15:11 JST",
   "market_condition": {
-    "score": 23,
+    "score": 22,
     "label": "EXTREME FEAR",
     "level": "danger",
-    "rpg_message": "きけん！ VIXは 25.16、きょうふ指数は 23 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=25.16 / F&G=23. EXTREME VOLATILITY DETECTED."
+    "rpg_message": "きけん！ VIXは 24.61、きょうふ指数は 22 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=24.61 / F&G=22. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 25.16,
+      "value": 24.61,
       "unit": "",
-      "change": 0.55,
+      "change": 1.36,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
+        28.29,
         26.8,
         23.81,
         21.96,
@@ -31,8 +32,7 @@
         20.73,
         26.23,
         23.25,
-        24.61,
-        25.16
+        24.61
       ]
     },
     {
@@ -40,12 +40,13 @@
       "label": "US 10Y 利回り",
       "value": 4.86,
       "unit": "%",
-      "change": 0.0,
+      "change": -0.02,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
+        4.9,
         4.85,
         4.94,
         4.92,
@@ -58,22 +59,20 @@
         4.94,
         4.93,
         4.88,
-        4.86,
         4.86
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.95,
+      "value": 161.99,
       "unit": "円",
-      "change": 0.54,
+      "change": 0.23,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        159.21,
         159.28,
         159.56,
         159.61,
@@ -86,21 +85,21 @@
         161.09,
         161.56,
         161.41,
-        161.95
+        161.76,
+        161.99
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 58684.0,
+      "value": 58038.0,
       "unit": "",
-      "change": 1119.0,
+      "change": -646.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        57012.0,
         57499.0,
         58711.0,
         60071.0,
@@ -113,21 +112,21 @@
         59355.0,
         59814.0,
         57565.0,
-        58684.0
+        58684.0,
+        58038.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 23,
+      "value": 22,
       "unit": "/100",
-      "change": -1,
+      "change": 0,
       "change_unit": "",
       "alert": "danger",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        29,
         30,
         32,
         43,
@@ -139,8 +138,9 @@
         24,
         28,
         26,
-        23,
-        23
+        22,
+        22,
+        22
       ]
     },
     {
@@ -173,96 +173,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
-      "neutral": 2,
-      "bearish": 2
+      "bullish": 0,
+      "neutral": 1,
+      "bearish": 4
     },
     "jp": {
-      "bullish": 3,
+      "bullish": 4,
       "neutral": 0,
-      "bearish": 2
+      "bearish": 1
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "JPMorgan, Jefferies slash 2027 S&P 500 targets: Here's why",
-      "url": "https://finance.yahoo.com/video/jpmorgan-jefferies-slash-2027-sp-500-targets-heres-why-151353223.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.85,
-      "published": "12/16 00:13"
+      "title": "Dow Jones Futures: Techs Signal Another Strong Open After Dow, Nvidia Hit New Lows",
+      "url": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures%3A-techs.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.49,
+      "published": "12/16 13:09"
     },
     {
       "region": "US",
-      "title": "AI Boom to Drive Wall Street Higher in 2027 Even as Earnings Growth Eases, Analysts Say",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ai-boom-drive-wall-street-152530711.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.94,
-      "published": "12/16 00:25"
+      "title": "Morgan Stanley's Mike Wilson Says Buy the Dip as Fed Hawkishness Peaks",
+      "url": "https://beincrypto.com/morgan-stanley-wilson-buy-the-dip/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.41,
+      "published": "12/16 13:00"
     },
     {
       "region": "US",
-      "title": "US Stocks Rise As November PPI Report Shows Cooling Wholesale Inflation — Economists Warn Price Pressures Persist",
-      "url": "https://stocktwits.com/news-articles/markets/equity/us-stocks-rise-as-november-ppi-report-shows-cooling-wholesale-inflation-economists-warn-price-pressures-persist/cN5y3r5Rabh?.tsrc=rss",
+      "title": "U.S. stock futures fall as rate hike fears, tech losses batter Wall St",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-fall-rate-014553537.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.95,
+      "published": "12/16 10:45"
+    },
+    {
+      "region": "US",
+      "title": "The Federal Reserve Keeps Hiking Interest Rates: Will It Crash the Stock Market?",
+      "url": "https://www.fool.com/investing/2026/12/15/the-federal-reserve-keeps-hiking-interest-rates-will-it-crash-the-stock-market/?.tsrc=rss",
       "sentiment": "bearish",
       "score": 0.76,
-      "published": "12/16 00:20"
+      "published": "12/16 10:20"
     },
     {
       "region": "US",
-      "title": "Stock Market Sleigh Ride: Inflation, Fed Uncertainty, and AI Volatility Close Out 2026",
-      "url": "https://www.wallstreethorizon.com/blog/Stock-Market-Sleigh-Ride-Inflation-Fed-Uncertainty-and-AI-Volatility-Close-Out-2026?.tsrc=rss",
+      "title": "An Unusual Market Signal Recently Flashed For Just The 3rd Time Since 2020, Per Tom Lee. The Last Two “Times You Wanted To Be Buying The Market Hand Over Fist.”",
+      "url": "https://247wallst.com/investing/2026/12/15/an-unusual-market-signal-recently-flashed-for-just-the-3rd-time-since-2020-per-tom-lee-the-last-two-times-you-wanted-to-be-buying-the-market-hand-over-fist/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.54,
-      "published": "12/16 00:17"
-    },
-    {
-      "region": "US",
-      "title": "Warren Buffett Called His Investing Style \"Lethargy Bordering on Sloth.\" All 10 of the S&P 500's Best Days Since 1980 Came During Sell-Offs.",
-      "url": "https://www.fool.com/investing/2026/12/15/warren-buffett-called-his-investing-style-lethargy-bordering-on-sloth-all-10-of-the-s-and-p-500-s-best-days-since-1980-came-during-sell-offs/?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.75,
-      "published": "12/16 00:05"
+      "score": 0.67,
+      "published": "12/16 09:37"
     },
     {
       "region": "JP",
-      "title": "免許画像流出 パーク24社長が辞任",
-      "url": "https://news.yahoo.co.jp/pickup/6606343?source=rss",
-      "sentiment": "bearish",
-      "score": 0.42,
-      "published": "12/15 17:44"
-    },
-    {
-      "region": "JP",
-      "title": "就航わずか3年 トキエア経営破綻",
-      "url": "https://news.yahoo.co.jp/pickup/6606384?source=rss",
-      "sentiment": "bearish",
-      "score": 0.59,
-      "published": "12/15 23:57"
-    },
-    {
-      "region": "JP",
-      "title": "Bleu Bleuet 会社更生法適用申請",
-      "url": "https://news.yahoo.co.jp/pickup/6606331?source=rss",
+      "title": "小売り各社 食料品減税へ準備加速",
+      "url": "https://news.yahoo.co.jp/pickup/6606418?source=rss",
       "sentiment": "bullish",
-      "score": 0.66,
-      "published": "12/15 16:38"
+      "score": 0.51,
+      "published": "12/16 11:12"
     },
     {
       "region": "JP",
-      "title": "JAL 2歳から座席購入が必要に",
-      "url": "https://news.yahoo.co.jp/pickup/6606326?source=rss",
+      "title": "中小企業税優遇 年3千億円削減へ",
+      "url": "https://news.yahoo.co.jp/pickup/6606413?source=rss",
       "sentiment": "bullish",
-      "score": 0.58,
-      "published": "12/15 15:19"
+      "score": 0.61,
+      "published": "12/16 10:18"
     },
     {
       "region": "JP",
-      "title": "森永製菓 おっとっとなど値上げへ",
-      "url": "https://news.yahoo.co.jp/pickup/6606383?source=rss",
+      "title": "都営バス5本連続で満員通過 課題",
+      "url": "https://news.yahoo.co.jp/pickup/6606402?source=rss",
       "sentiment": "bullish",
-      "score": 0.75,
-      "published": "12/15 23:45"
+      "score": 0.5,
+      "published": "12/16 08:26"
+    },
+    {
+      "region": "JP",
+      "title": "中小企業に賃上げ6%の壁 どう対応",
+      "url": "https://news.yahoo.co.jp/pickup/6606445?source=rss",
+      "sentiment": "bullish",
+      "score": 0.55,
+      "published": "12/16 14:59"
+    },
+    {
+      "region": "JP",
+      "title": "マック×鬼滅 抽選販売にした理由",
+      "url": "https://news.yahoo.co.jp/pickup/6606436?source=rss",
+      "sentiment": "bearish",
+      "score": 0.43,
+      "published": "12/16 13:57"
     }
   ]
 }
