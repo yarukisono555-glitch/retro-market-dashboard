@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-16 18:40 JST",
+  "updated_at": "2026-12-17 06:27 JST",
   "market_condition": {
-    "score": 22,
+    "score": 23,
     "label": "EXTREME FEAR",
     "level": "danger",
-    "rpg_message": "きけん！ VIXは 24.21、きょうふ指数は 22 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=24.21 / F&G=22. EXTREME VOLATILITY DETECTED."
+    "rpg_message": "きけん！ VIXは 23.72、きょうふ指数は 23 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=23.72 / F&G=23. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 24.21,
+      "value": 23.72,
       "unit": "",
-      "change": -0.4,
+      "change": -1.68,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        26.8,
         23.81,
         21.96,
         19.26,
@@ -32,22 +31,21 @@
         26.23,
         23.25,
         24.61,
-        24.21
+        25.4,
+        23.72
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 4.86,
+      "value": 4.89,
       "unit": "%",
-      "change": -0.02,
+      "change": 0.05,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        4.9,
-        4.85,
         4.94,
         4.92,
         5.05,
@@ -59,15 +57,17 @@
         4.94,
         4.93,
         4.88,
-        4.86
+        4.86,
+        4.84,
+        4.89
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.1,
+      "value": 162.2,
       "unit": "円",
-      "change": 0.34,
+      "change": 0.44,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,15 +86,15 @@
         161.56,
         161.41,
         161.76,
-        162.1
+        162.2
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 58033.0,
+      "value": 58198.0,
       "unit": "",
-      "change": -651.0,
+      "change": -486.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -113,15 +113,15 @@
         59814.0,
         57565.0,
         58684.0,
-        58033.0
+        58198.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 22,
+      "value": 23,
       "unit": "/100",
-      "change": 0,
+      "change": 1,
       "change_unit": "",
       "alert": "danger",
       "status": "ok",
@@ -138,9 +138,9 @@
         24,
         28,
         26,
-        22,
-        22,
-        22
+        24,
+        23,
+        23
       ]
     },
     {
@@ -173,56 +173,56 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
-      "neutral": 4,
-      "bearish": 0
+      "bullish": 2,
+      "neutral": 2,
+      "bearish": 1
     },
     "jp": {
-      "bullish": 4,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 1
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Stock market today: Dow, S&P 500, Nasdaq futures drift higher, Nvidia stock rises",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.77,
-      "published": "12/16 18:36"
-    },
-    {
-      "region": "US",
-      "title": "Should You Buy AI Stocks for 2027? 1 Reason For and 1 Reason Against",
-      "url": "https://www.fool.com/investing/2026/12/16/should-you-buy-ai-stocks-for-2027-1-reason-for-and-1-reason-against/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.93,
-      "published": "12/16 18:30"
-    },
-    {
-      "region": "US",
-      "title": "The Nasdaq Is in Correction Territory, While the S&P 500 and Dow Are Bordering on It -- and History Says None of These Stock Indexes Is Close to a Bottom",
-      "url": "https://www.fool.com/investing/2026/12/16/the-nasdaq-in-correction-territory-while-sp-500-and-dow-border-on-it-history-says-no-stock-indexes-close-to-a-bottom/?.tsrc=rss",
+      "title": "How major US stock indexes fared Wednesday 12/16/2026",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212030028.html?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.52,
-      "published": "12/16 18:25"
+      "published": "12/17 06:20"
     },
     {
       "region": "US",
-      "title": "The Dow Plunged 3,000 Points in 4 Days. JPMorgan Warns the Fed Could Make It Worse. Here's What to Do Now.",
-      "url": "https://www.fool.com/investing/2026/12/16/the-dow-plunged-3-000-points-in-4-days-jpmorgan-warns-the-fed-could-make-it-worse-here-s-what-to-do-now/?.tsrc=rss",
+      "title": "Monitor These Indicators As Battering Ram Pounds Market",
+      "url": "https://finance.yahoo.com/m/01437c92-228f-3d14-b9e2-0a6b95625de7/monitor-these-indicators-as.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.59,
-      "published": "12/16 18:23"
+      "score": 0.86,
+      "published": "12/17 06:02"
     },
     {
       "region": "US",
-      "title": "Doug Kass Turns Buyer Amid SPY And QQQ Selloff — Here’s Why Wall Street Hasn’t Given Up On A Santa Claus Rally",
-      "url": "https://stocktwits.com/news-articles/markets/equity/doug-kass-buyer-spy-qqq-selloff-wall-street-santa-claus-rally/cNdGcQsRaRs?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.8,
-      "published": "12/16 17:45"
+      "title": "Update: Mega-Cap Chipmakers Push US Equity Indexes Higher Amid Rising Treasury Yields, Surging Dollar",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mega-cap-chipmakers-push-us-205203931.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.91,
+      "published": "12/17 05:52"
+    },
+    {
+      "region": "US",
+      "title": "Stock Market Today: Nasdaq Climbs As Micron Pops; Bitcoin Slide Weighs On Crypto Names (Live Coverage)",
+      "url": "https://finance.yahoo.com/m/e984e570-ded6-3ce1-bf95-659486a14b54/stock-market-today%3A-nasdaq.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.62,
+      "published": "12/17 05:22"
+    },
+    {
+      "region": "US",
+      "title": "S&P 500 Faces a Shocking Reality as 2026 Gains Shrink to Just 1%",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-faces-shocking-reality-195243100.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.97,
+      "published": "12/17 04:52"
     },
     {
       "region": "JP",
@@ -234,19 +234,19 @@
     },
     {
       "region": "JP",
+      "title": "情報漏えい パーク24に行政指導",
+      "url": "https://news.yahoo.co.jp/pickup/6606490?source=rss",
+      "sentiment": "bearish",
+      "score": 0.72,
+      "published": "12/16 21:23"
+    },
+    {
+      "region": "JP",
       "title": "韓国訪日客 初の年間1千万人超え",
       "url": "https://news.yahoo.co.jp/pickup/6606465?source=rss",
       "sentiment": "bullish",
       "score": 0.58,
       "published": "12/16 17:24"
-    },
-    {
-      "region": "JP",
-      "title": "日本郵政社長 親子合併案に言及",
-      "url": "https://news.yahoo.co.jp/pickup/6606469?source=rss",
-      "sentiment": "bullish",
-      "score": 0.47,
-      "published": "12/16 17:49"
     },
     {
       "region": "JP",
@@ -258,11 +258,11 @@
     },
     {
       "region": "JP",
-      "title": "中小企業に賃上げ6%の壁 どう対応",
-      "url": "https://news.yahoo.co.jp/pickup/6606445?source=rss",
+      "title": "アシアナ航空 38年の歴史に幕",
+      "url": "https://news.yahoo.co.jp/pickup/6606461?source=rss",
       "sentiment": "bullish",
-      "score": 0.55,
-      "published": "12/16 14:59"
+      "score": 0.4,
+      "published": "12/16 17:01"
     }
   ]
 }
