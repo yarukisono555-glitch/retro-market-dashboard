@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-16 15:11 JST",
+  "updated_at": "2026-12-16 18:40 JST",
   "market_condition": {
     "score": 22,
     "label": "EXTREME FEAR",
     "level": "danger",
-    "rpg_message": "きけん！ VIXは 24.61、きょうふ指数は 22 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=24.61 / F&G=22. EXTREME VOLATILITY DETECTED."
+    "rpg_message": "きけん！ VIXは 24.21、きょうふ指数は 22 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=24.21 / F&G=22. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 24.61,
+      "value": 24.21,
       "unit": "",
-      "change": 1.36,
+      "change": -0.4,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        28.29,
         26.8,
         23.81,
         21.96,
@@ -32,7 +31,8 @@
         20.73,
         26.23,
         23.25,
-        24.61
+        24.61,
+        24.21
       ]
     },
     {
@@ -65,9 +65,9 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.99,
+      "value": 162.1,
       "unit": "円",
-      "change": 0.23,
+      "change": 0.34,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,15 +86,15 @@
         161.56,
         161.41,
         161.76,
-        161.99
+        162.1
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 58038.0,
+      "value": 58033.0,
       "unit": "",
-      "change": -646.0,
+      "change": -651.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -113,7 +113,7 @@
         59814.0,
         57565.0,
         58684.0,
-        58038.0
+        58033.0
       ]
     },
     {
@@ -173,9 +173,9 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
-      "neutral": 1,
-      "bearish": 4
+      "bullish": 1,
+      "neutral": 4,
+      "bearish": 0
     },
     "jp": {
       "bullish": 4,
@@ -186,67 +186,75 @@
   "news": [
     {
       "region": "US",
-      "title": "Dow Jones Futures: Techs Signal Another Strong Open After Dow, Nvidia Hit New Lows",
-      "url": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures%3A-techs.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.49,
-      "published": "12/16 13:09"
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures drift higher, Nvidia stock rises",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.77,
+      "published": "12/16 18:36"
     },
     {
       "region": "US",
-      "title": "Morgan Stanley's Mike Wilson Says Buy the Dip as Fed Hawkishness Peaks",
-      "url": "https://beincrypto.com/morgan-stanley-wilson-buy-the-dip/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.41,
-      "published": "12/16 13:00"
-    },
-    {
-      "region": "US",
-      "title": "U.S. stock futures fall as rate hike fears, tech losses batter Wall St",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-fall-rate-014553537.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.95,
-      "published": "12/16 10:45"
-    },
-    {
-      "region": "US",
-      "title": "The Federal Reserve Keeps Hiking Interest Rates: Will It Crash the Stock Market?",
-      "url": "https://www.fool.com/investing/2026/12/15/the-federal-reserve-keeps-hiking-interest-rates-will-it-crash-the-stock-market/?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.76,
-      "published": "12/16 10:20"
-    },
-    {
-      "region": "US",
-      "title": "An Unusual Market Signal Recently Flashed For Just The 3rd Time Since 2020, Per Tom Lee. The Last Two “Times You Wanted To Be Buying The Market Hand Over Fist.”",
-      "url": "https://247wallst.com/investing/2026/12/15/an-unusual-market-signal-recently-flashed-for-just-the-3rd-time-since-2020-per-tom-lee-the-last-two-times-you-wanted-to-be-buying-the-market-hand-over-fist/?.tsrc=rss",
+      "title": "Should You Buy AI Stocks for 2027? 1 Reason For and 1 Reason Against",
+      "url": "https://www.fool.com/investing/2026/12/16/should-you-buy-ai-stocks-for-2027-1-reason-for-and-1-reason-against/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.67,
-      "published": "12/16 09:37"
+      "score": 0.93,
+      "published": "12/16 18:30"
+    },
+    {
+      "region": "US",
+      "title": "The Nasdaq Is in Correction Territory, While the S&P 500 and Dow Are Bordering on It -- and History Says None of These Stock Indexes Is Close to a Bottom",
+      "url": "https://www.fool.com/investing/2026/12/16/the-nasdaq-in-correction-territory-while-sp-500-and-dow-border-on-it-history-says-no-stock-indexes-close-to-a-bottom/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.52,
+      "published": "12/16 18:25"
+    },
+    {
+      "region": "US",
+      "title": "The Dow Plunged 3,000 Points in 4 Days. JPMorgan Warns the Fed Could Make It Worse. Here's What to Do Now.",
+      "url": "https://www.fool.com/investing/2026/12/16/the-dow-plunged-3-000-points-in-4-days-jpmorgan-warns-the-fed-could-make-it-worse-here-s-what-to-do-now/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.59,
+      "published": "12/16 18:23"
+    },
+    {
+      "region": "US",
+      "title": "Doug Kass Turns Buyer Amid SPY And QQQ Selloff — Here’s Why Wall Street Hasn’t Given Up On A Santa Claus Rally",
+      "url": "https://stocktwits.com/news-articles/markets/equity/doug-kass-buyer-spy-qqq-selloff-wall-street-santa-claus-rally/cNdGcQsRaRs?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.8,
+      "published": "12/16 17:45"
     },
     {
       "region": "JP",
-      "title": "小売り各社 食料品減税へ準備加速",
-      "url": "https://news.yahoo.co.jp/pickup/6606418?source=rss",
+      "title": "三菱重に下請法違反で勧告 公取委",
+      "url": "https://news.yahoo.co.jp/pickup/6606453?source=rss",
+      "sentiment": "bearish",
+      "score": 0.58,
+      "published": "12/16 16:22"
+    },
+    {
+      "region": "JP",
+      "title": "韓国訪日客 初の年間1千万人超え",
+      "url": "https://news.yahoo.co.jp/pickup/6606465?source=rss",
       "sentiment": "bullish",
-      "score": 0.51,
-      "published": "12/16 11:12"
+      "score": 0.58,
+      "published": "12/16 17:24"
     },
     {
       "region": "JP",
-      "title": "中小企業税優遇 年3千億円削減へ",
-      "url": "https://news.yahoo.co.jp/pickup/6606413?source=rss",
+      "title": "日本郵政社長 親子合併案に言及",
+      "url": "https://news.yahoo.co.jp/pickup/6606469?source=rss",
       "sentiment": "bullish",
-      "score": 0.61,
-      "published": "12/16 10:18"
+      "score": 0.47,
+      "published": "12/16 17:49"
     },
     {
       "region": "JP",
-      "title": "都営バス5本連続で満員通過 課題",
-      "url": "https://news.yahoo.co.jp/pickup/6606402?source=rss",
+      "title": "エーザイ 39年ぶりにトップ交代",
+      "url": "https://news.yahoo.co.jp/pickup/6606460?source=rss",
       "sentiment": "bullish",
       "score": 0.5,
-      "published": "12/16 08:26"
+      "published": "12/16 17:08"
     },
     {
       "region": "JP",
@@ -255,14 +263,6 @@
       "sentiment": "bullish",
       "score": 0.55,
       "published": "12/16 14:59"
-    },
-    {
-      "region": "JP",
-      "title": "マック×鬼滅 抽選販売にした理由",
-      "url": "https://news.yahoo.co.jp/pickup/6606436?source=rss",
-      "sentiment": "bearish",
-      "score": 0.43,
-      "published": "12/16 13:57"
     }
   ]
 }
