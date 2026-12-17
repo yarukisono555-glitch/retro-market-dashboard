@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-17 10:58 JST",
+  "updated_at": "2026-12-18 03:08 JST",
   "market_condition": {
-    "score": 23,
-    "label": "EXTREME FEAR",
-    "level": "danger",
-    "rpg_message": "きけん！ VIXは 23.77、きょうふ指数は 23 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=23.77 / F&G=23. EXTREME VOLATILITY DETECTED."
+    "score": 32,
+    "label": "FEAR",
+    "level": "warn",
+    "rpg_message": "VIXが 20.61 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=20.61 / F&G=32. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 23.77,
+      "value": 20.61,
       "unit": "",
-      "change": -1.63,
+      "change": -3.16,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        23.81,
         21.96,
         19.26,
         18.38,
@@ -32,21 +31,21 @@
         23.25,
         24.61,
         25.4,
-        23.77
+        23.77,
+        20.61
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 4.89,
+      "value": 4.98,
       "unit": "%",
-      "change": 0.05,
+      "change": 0.09,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        4.94,
         4.92,
         5.05,
         5.08,
@@ -59,15 +58,16 @@
         4.88,
         4.86,
         4.84,
-        4.89
+        4.89,
+        4.98
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.09,
+      "value": 161.56,
       "unit": "円",
-      "change": 0.3,
+      "change": -0.23,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,15 +86,15 @@
         161.41,
         161.76,
         161.79,
-        162.09
+        161.56
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 59272.0,
+      "value": 58033.0,
       "unit": "",
-      "change": 1074.0,
+      "change": -165.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -113,21 +113,20 @@
         57565.0,
         58684.0,
         58198.0,
-        59272.0
+        58033.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 23,
+      "value": 32,
       "unit": "/100",
-      "change": 1,
+      "change": 9,
       "change_unit": "",
-      "alert": "danger",
+      "alert": "warn",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        30,
         32,
         43,
         42,
@@ -139,8 +138,9 @@
         28,
         26,
         24,
-        23,
-        23
+        28,
+        32,
+        32
       ]
     },
     {
@@ -173,96 +173,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 4,
+      "bullish": 3,
       "neutral": 1,
-      "bearish": 0
+      "bearish": 1
     },
     "jp": {
-      "bullish": 3,
+      "bullish": 4,
       "neutral": 0,
-      "bearish": 2
+      "bearish": 1
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move",
-      "url": "https://finance.yahoo.com/m/2b3ea87e-8660-3ccb-bb2f-48b8b6b3efc3/dow-jones-futures%3A-ai-leads.html?.tsrc=rss",
+      "title": "Update: US Equity Indexes Jump as Chipmakers Rebound Second Day Amid Thin Trading Volumes",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-jump-chipmakers-174351759.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.61,
+      "published": "12/18 02:43"
+    },
+    {
+      "region": "US",
+      "title": "Tech rally lifts stock markets after AI turbulence",
+      "url": "https://finance.yahoo.com/technology/ai/articles/tech-firms-resume-gains-fresh-024656545.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.47,
+      "published": "12/18 01:56"
+    },
+    {
+      "region": "US",
+      "title": "The Smartest Vanguard ETF to Buy With $500 Before Year-End",
+      "url": "https://www.fool.com/investing/2026/12/17/the-smartest-vanguard-etf-to-buy-with-usd500-before-year-end/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.77,
+      "published": "12/18 01:20"
+    },
+    {
+      "region": "US",
+      "title": "Before the bell: Bitcoin bounces, but fund money keeps heading out",
+      "url": "https://www.thestreet.com/crypto/markets/before-the-bell-bitcoin-bounces-but-fund-money-keeps-heading-out?.tsrc=rss",
       "sentiment": "bullish",
       "score": 0.49,
-      "published": "12/17 10:45"
+      "published": "12/18 01:02"
     },
     {
       "region": "US",
-      "title": "4 Financial Stocks to Buy That Are Up More Than 10% Since the Stock Market Peaked in October",
-      "url": "https://www.fool.com/investing/2026/12/16/4-financial-stocks-to-buy-that-are-up-more-than-10-since-the-stock-market-peaked-in-october/?.tsrc=rss",
+      "title": "Stock Market Midday, Dec. 17: Markets Rally as Tech Megacaps Rebound on Chip Optimism",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-midday-dec-17-markets-rally-as-tech-megacaps-rebound-on-chip-optimism/?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.95,
-      "published": "12/17 10:20"
-    },
-    {
-      "region": "US",
-      "title": "‘The Second Fat Pitch Is Here,’ Morgan Stanley’s Mike Wilson Just Said, and the Stock Market Just Threw Him a Curve. Here’s What Buying the Last 21 Broken Lows Did to a 61-Year-Old’s $600,000",
-      "url": "https://247wallst.com/investing/2026/12/16/the-second-fat-pitch-is-here-morgan-stanleys-mike-wilson-just-said-and-the-stock-market-just-threw-him-a-curve-heres-what-buying-the-last-21-broken-lows-did-to-a-61-year-olds-600000/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.88,
-      "published": "12/17 10:17"
-    },
-    {
-      "region": "US",
-      "title": "U.S. stock futures upbeat after tech rebound boosts Wall St",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-upbeat-tech-004548022.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.71,
-      "published": "12/17 09:45"
-    },
-    {
-      "region": "US",
-      "title": "S&P 500, Nasdaq Futures Gain Amid Uptick In Chipmaker Stocks — META, ANT, NVDA, AVGO In Focus",
-      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-futures-gain-amid-uptick-in-chipmaker-stocks-meta-ant-nvda-avgo-in-focus/cNdTUWSRac5?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.84,
-      "published": "12/17 09:34"
+      "score": 0.82,
+      "published": "12/18 02:42"
     },
     {
       "region": "JP",
-      "title": "情報漏えい パーク24に行政指導",
-      "url": "https://news.yahoo.co.jp/pickup/6606490?source=rss",
-      "sentiment": "bearish",
-      "score": 0.72,
-      "published": "12/16 21:23"
-    },
-    {
-      "region": "JP",
-      "title": "韓国訪日客 初の年間1千万人超え",
-      "url": "https://news.yahoo.co.jp/pickup/6606465?source=rss",
+      "title": "ECBが0.25%利上げ決定 今年3回目",
+      "url": "https://news.yahoo.co.jp/pickup/6606618?source=rss",
       "sentiment": "bullish",
-      "score": 0.58,
-      "published": "12/16 17:24"
+      "score": 0.66,
+      "published": "12/17 22:46"
     },
     {
       "region": "JP",
-      "title": "エーザイ 39年ぶりにトップ交代",
-      "url": "https://news.yahoo.co.jp/pickup/6606460?source=rss",
+      "title": "個人金融資産 2522兆円で過去最高",
+      "url": "https://news.yahoo.co.jp/pickup/6606572?source=rss",
       "sentiment": "bullish",
-      "score": 0.5,
-      "published": "12/16 17:08"
+      "score": 0.73,
+      "published": "12/17 15:54"
     },
     {
       "region": "JP",
-      "title": "アシアナ航空 38年の歴史に幕",
-      "url": "https://news.yahoo.co.jp/pickup/6606461?source=rss",
+      "title": "羽田事故 一部乗客に指示伝わらず",
+      "url": "https://news.yahoo.co.jp/pickup/6606533?source=rss",
       "sentiment": "bullish",
-      "score": 0.4,
-      "published": "12/16 17:01"
-    },
-    {
-      "region": "JP",
-      "title": "勤務時間外の連絡制限 実現する?",
-      "url": "https://news.yahoo.co.jp/pickup/6606477?source=rss",
-      "sentiment": "bearish",
       "score": 0.42,
-      "published": "12/16 19:09"
+      "published": "12/17 11:11"
+    },
+    {
+      "region": "JP",
+      "title": "食料品の消費減税 飲食店に影響は",
+      "url": "https://news.yahoo.co.jp/pickup/6606551?source=rss",
+      "sentiment": "bearish",
+      "score": 0.66,
+      "published": "12/17 12:45"
+    },
+    {
+      "region": "JP",
+      "title": "新型パジェロ発売 7000台超を受注",
+      "url": "https://news.yahoo.co.jp/pickup/6606588?source=rss",
+      "sentiment": "bullish",
+      "score": 0.69,
+      "published": "12/17 17:29"
     }
   ]
 }
