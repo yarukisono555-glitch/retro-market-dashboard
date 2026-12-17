@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-17 06:27 JST",
+  "updated_at": "2026-12-17 10:58 JST",
   "market_condition": {
     "score": 23,
     "label": "EXTREME FEAR",
     "level": "danger",
-    "rpg_message": "きけん！ VIXは 23.72、きょうふ指数は 23 だ！ パニック売りに まきこまれるな！",
-    "matrix_message": "[CRITICAL_ALERT] VIX=23.72 / F&G=23. EXTREME VOLATILITY DETECTED."
+    "rpg_message": "きけん！ VIXは 23.77、きょうふ指数は 23 だ！ パニック売りに まきこまれるな！",
+    "matrix_message": "[CRITICAL_ALERT] VIX=23.77 / F&G=23. EXTREME VOLATILITY DETECTED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 23.72,
+      "value": 23.77,
       "unit": "",
-      "change": -1.68,
+      "change": -1.63,
       "change_unit": "",
       "alert": "warn",
       "status": "ok",
@@ -32,7 +32,7 @@
         23.25,
         24.61,
         25.4,
-        23.72
+        23.77
       ]
     },
     {
@@ -65,15 +65,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.2,
+      "value": 162.09,
       "unit": "円",
-      "change": 0.44,
+      "change": 0.3,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        159.28,
         159.56,
         159.61,
         160.71,
@@ -86,21 +85,21 @@
         161.56,
         161.41,
         161.76,
-        162.2
+        161.79,
+        162.09
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 58198.0,
+      "value": 59272.0,
       "unit": "",
-      "change": -486.0,
+      "change": 1074.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        57499.0,
         58711.0,
         60071.0,
         60356.0,
@@ -113,7 +112,8 @@
         59814.0,
         57565.0,
         58684.0,
-        58198.0
+        58198.0,
+        59272.0
       ]
     },
     {
@@ -173,9 +173,9 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 2,
-      "neutral": 2,
-      "bearish": 1
+      "bullish": 4,
+      "neutral": 1,
+      "bearish": 0
     },
     "jp": {
       "bullish": 3,
@@ -186,51 +186,43 @@
   "news": [
     {
       "region": "US",
-      "title": "How major US stock indexes fared Wednesday 12/16/2026",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212030028.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.52,
-      "published": "12/17 06:20"
-    },
-    {
-      "region": "US",
-      "title": "Monitor These Indicators As Battering Ram Pounds Market",
-      "url": "https://finance.yahoo.com/m/01437c92-228f-3d14-b9e2-0a6b95625de7/monitor-these-indicators-as.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.86,
-      "published": "12/17 06:02"
-    },
-    {
-      "region": "US",
-      "title": "Update: Mega-Cap Chipmakers Push US Equity Indexes Higher Amid Rising Treasury Yields, Surging Dollar",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mega-cap-chipmakers-push-us-205203931.html?.tsrc=rss",
+      "title": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move",
+      "url": "https://finance.yahoo.com/m/2b3ea87e-8660-3ccb-bb2f-48b8b6b3efc3/dow-jones-futures%3A-ai-leads.html?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.91,
-      "published": "12/17 05:52"
+      "score": 0.49,
+      "published": "12/17 10:45"
     },
     {
       "region": "US",
-      "title": "Stock Market Today: Nasdaq Climbs As Micron Pops; Bitcoin Slide Weighs On Crypto Names (Live Coverage)",
-      "url": "https://finance.yahoo.com/m/e984e570-ded6-3ce1-bf95-659486a14b54/stock-market-today%3A-nasdaq.html?.tsrc=rss",
+      "title": "4 Financial Stocks to Buy That Are Up More Than 10% Since the Stock Market Peaked in October",
+      "url": "https://www.fool.com/investing/2026/12/16/4-financial-stocks-to-buy-that-are-up-more-than-10-since-the-stock-market-peaked-in-october/?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.62,
-      "published": "12/17 05:22"
+      "score": 0.95,
+      "published": "12/17 10:20"
     },
     {
       "region": "US",
-      "title": "S&P 500 Faces a Shocking Reality as 2026 Gains Shrink to Just 1%",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-faces-shocking-reality-195243100.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.97,
-      "published": "12/17 04:52"
+      "title": "‘The Second Fat Pitch Is Here,’ Morgan Stanley’s Mike Wilson Just Said, and the Stock Market Just Threw Him a Curve. Here’s What Buying the Last 21 Broken Lows Did to a 61-Year-Old’s $600,000",
+      "url": "https://247wallst.com/investing/2026/12/16/the-second-fat-pitch-is-here-morgan-stanleys-mike-wilson-just-said-and-the-stock-market-just-threw-him-a-curve-heres-what-buying-the-last-21-broken-lows-did-to-a-61-year-olds-600000/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.88,
+      "published": "12/17 10:17"
     },
     {
-      "region": "JP",
-      "title": "三菱重に下請法違反で勧告 公取委",
-      "url": "https://news.yahoo.co.jp/pickup/6606453?source=rss",
-      "sentiment": "bearish",
-      "score": 0.58,
-      "published": "12/16 16:22"
+      "region": "US",
+      "title": "U.S. stock futures upbeat after tech rebound boosts Wall St",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-upbeat-tech-004548022.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.71,
+      "published": "12/17 09:45"
+    },
+    {
+      "region": "US",
+      "title": "S&P 500, Nasdaq Futures Gain Amid Uptick In Chipmaker Stocks — META, ANT, NVDA, AVGO In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-futures-gain-amid-uptick-in-chipmaker-stocks-meta-ant-nvda-avgo-in-focus/cNdTUWSRac5?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.84,
+      "published": "12/17 09:34"
     },
     {
       "region": "JP",
@@ -263,6 +255,14 @@
       "sentiment": "bullish",
       "score": 0.4,
       "published": "12/16 17:01"
+    },
+    {
+      "region": "JP",
+      "title": "勤務時間外の連絡制限 実現する?",
+      "url": "https://news.yahoo.co.jp/pickup/6606477?source=rss",
+      "sentiment": "bearish",
+      "score": 0.42,
+      "published": "12/16 19:09"
     }
   ]
 }
