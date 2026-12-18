@@ -1,25 +1,24 @@
 {
-  "updated_at": "2026-12-18 10:04 JST",
+  "updated_at": "2026-12-19 02:56 JST",
   "market_condition": {
-    "score": 32,
+    "score": 41,
     "label": "FEAR",
     "level": "warn",
-    "rpg_message": "VIXが 20.38 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=20.38 / F&G=32. DEFENSIVE POSITIONING ADVISED."
+    "rpg_message": "VIXが 18.19 まで あがっている。市場に 警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=18.19 / F&G=41. DEFENSIVE POSITIONING ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 20.38,
+      "value": 18.19,
       "unit": "",
-      "change": -3.39,
+      "change": -2.19,
       "change_unit": "",
-      "alert": "warn",
+      "alert": "normal",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        21.96,
         19.26,
         18.38,
         18.46,
@@ -32,21 +31,21 @@
         24.61,
         25.4,
         23.77,
-        20.38
+        20.38,
+        18.19
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 4.97,
+      "value": 4.98,
       "unit": "%",
-      "change": 0.08,
+      "change": 0.01,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        4.92,
         5.05,
         5.08,
         5.08,
@@ -59,15 +58,16 @@
         4.86,
         4.84,
         4.89,
-        4.97
+        4.97,
+        4.98
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.3,
+      "value": 161.61,
       "unit": "円",
-      "change": -0.84,
+      "change": -0.53,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -86,15 +86,15 @@
         161.76,
         161.79,
         162.14,
-        161.3
+        161.61
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60812.0,
+      "value": 59766.0,
       "unit": "",
-      "change": 2779.0,
+      "change": 1733.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -113,21 +113,20 @@
         58684.0,
         58198.0,
         58033.0,
-        60812.0
+        59766.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 32,
+      "value": 41,
       "unit": "/100",
       "change": 9,
       "change_unit": "",
-      "alert": "warn",
+      "alert": "normal",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        32,
         43,
         42,
         34,
@@ -139,8 +138,9 @@
         26,
         24,
         28,
-        32,
-        32
+        37,
+        41,
+        41
       ]
     },
     {
@@ -173,96 +173,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
-      "neutral": 4,
-      "bearish": 0
+      "bullish": 3,
+      "neutral": 1,
+      "bearish": 1
     },
     "jp": {
-      "bullish": 5,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 0
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Why Wolfspeed Stock Is Up Today",
-      "url": "https://www.fool.com/investing/2026/12/17/why-wolfspeed-stock-just-jumped/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.85,
-      "published": "12/18 08:40"
-    },
-    {
-      "region": "US",
-      "title": "For Friday: Triple Witching Volume, Anthropic Joins Nasdaq-100",
-      "url": "https://finance.yahoo.com/m/3185c580-004d-3c2a-b636-1ad99819878a/for-friday%3A-triple-witching.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.73,
-      "published": "12/18 07:50"
-    },
-    {
-      "region": "US",
-      "title": "Market Volatility Is Accelerating as the Year Nears a Close. 3 Consumer Stocks That Have What It Takes to Weather the Storm.",
-      "url": "https://www.fool.com/investing/2026/12/17/market-volatility-is-accelerating-as-the-year-nears-a-close-3-consumer-stocks-that-have-what-it-takes-to-weather-the-storm/?.tsrc=rss",
+      "title": "Update: US Equity Indexes Rise as Stocks Extend Rally Amid Improving Consumer Sentiment",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-rise-stocks-173652427.html?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.74,
-      "published": "12/18 07:35"
+      "score": 0.93,
+      "published": "12/19 02:36"
     },
     {
       "region": "US",
-      "title": "T. Rowe Price (TROW) Ascends But Remains Behind Market: Some Facts to Note",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/t-rowe-price-trow-ascends-221503388.html?.tsrc=rss",
+      "title": "Why Compass Pathways Stock Jumped This Week, and the 1 Event That Decides What Comes Next",
+      "url": "https://www.fool.com/coverage/market-movers/2026/12/18/why-compass-pathways-stock-jumped-this-week-and-the-1-event-that-decides-what-comes-next/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.89,
-      "published": "12/18 07:15"
+      "score": 0.92,
+      "published": "12/19 01:44"
     },
     {
       "region": "US",
-      "title": "Medpace (MEDP) Gains But Lags Market: What You Should Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/medpace-medp-gains-lags-market-221503878.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.56,
-      "published": "12/18 07:15"
+      "title": "The Market Hasn't Rallied Like This in Over a Year",
+      "url": "https://finance.yahoo.com/m/065d18c7-8a1a-3b4a-a347-ec179f3a7b79/the-market-hasn%27t-rallied.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.52,
+      "published": "12/19 01:38"
+    },
+    {
+      "region": "US",
+      "title": "What Could Go Wrong With Vistra Stock?",
+      "url": "https://www.trefis.com/stock/vst/articles/636856/what-could-go-wrong-with-vistra-stock/2026-12-18?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.68,
+      "published": "12/19 02:19"
+    },
+    {
+      "region": "US",
+      "title": "Coca-Cola, Procter & Gamble Lead Consumer Staples' 2026 Gains, BofA Says",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-procter-gamble-lead-170635877.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.88,
+      "published": "12/19 02:06"
     },
     {
       "region": "JP",
-      "title": "ECBが0.25%利上げ決定 今年3回目",
-      "url": "https://news.yahoo.co.jp/pickup/6606618?source=rss",
+      "title": "住宅ローン軽減策を強化へ 国交相",
+      "url": "https://news.yahoo.co.jp/pickup/6606740?source=rss",
       "sentiment": "bullish",
+      "score": 0.65,
+      "published": "12/18 21:54"
+    },
+    {
+      "region": "JP",
+      "title": "銀行で預金金利の引き上げ相次ぐ",
+      "url": "https://news.yahoo.co.jp/pickup/6606729?source=rss",
+      "sentiment": "bullish",
+      "score": 0.57,
+      "published": "12/18 20:16"
+    },
+    {
+      "region": "JP",
+      "title": "ソニー生命 新たな金銭詐取が判明",
+      "url": "https://news.yahoo.co.jp/pickup/6606699?source=rss",
+      "sentiment": "bearish",
       "score": 0.66,
-      "published": "12/17 22:46"
+      "published": "12/18 16:38"
     },
     {
       "region": "JP",
-      "title": "個人金融資産 2522兆円で過去最高",
-      "url": "https://news.yahoo.co.jp/pickup/6606572?source=rss",
-      "sentiment": "bullish",
-      "score": 0.73,
-      "published": "12/17 15:54"
+      "title": "置き配盗難は原則補償せず 国指針",
+      "url": "https://news.yahoo.co.jp/pickup/6606705?source=rss",
+      "sentiment": "bearish",
+      "score": 0.54,
+      "published": "12/18 16:43"
     },
     {
       "region": "JP",
-      "title": "羽田事故 一部乗客に指示伝わらず",
-      "url": "https://news.yahoo.co.jp/pickup/6606533?source=rss",
+      "title": "住宅ローン 日銀利上げでどうなる",
+      "url": "https://news.yahoo.co.jp/pickup/6606689?source=rss",
       "sentiment": "bullish",
-      "score": 0.42,
-      "published": "12/17 11:11"
-    },
-    {
-      "region": "JP",
-      "title": "新型パジェロ発売 7000台超を受注",
-      "url": "https://news.yahoo.co.jp/pickup/6606588?source=rss",
-      "sentiment": "bullish",
-      "score": 0.69,
-      "published": "12/17 17:29"
-    },
-    {
-      "region": "JP",
-      "title": "玩具商戦「キダルト」層に存在感",
-      "url": "https://news.yahoo.co.jp/pickup/6606633?source=rss",
-      "sentiment": "bullish",
-      "score": 0.46,
-      "published": "12/18 07:42"
+      "score": 0.62,
+      "published": "12/18 14:02"
     }
   ]
 }
