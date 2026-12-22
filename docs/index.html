@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="COCKPIT">
+  <meta name="theme-color" content="#050508" id="meta-theme-color">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
   <title>MARKET COCKPIT // Multi-Theme Sentiment Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Share+Tech+Mono&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body class="theme-8bit fx-on crt-on">
-  <!-- 全テーマ共通 背景アニメーションCanvas -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <div id="app-shell" class="app-shell">
@@ -19,10 +24,11 @@
       <div class="header-left">
         <div class="brand-row">
           <span id="live-dot" class="live-dot" aria-hidden="true">●</span>
-          <h1 class="brand-title">MARKET COCKPIT <span class="version">v2.0</span></h1>
+          <h1 class="brand-title">MARKET COCKPIT <span class="version">v3.0</span></h1>
         </div>
         <div class="meta-row">
           <span id="updated-at">UPDATED: --</span>
+          <span id="freshness-badge" class="freshness-badge hidden"></span>
           <span id="data-source-badge" class="source-badge hidden"></span>
         </div>
       </div>
@@ -35,6 +41,9 @@
           <option value="steampunk">THEME: STEAMPUNK</option>
           <option value="chillout">THEME: CHILLOUT</option>
         </select>
+        <button id="btn-refresh" class="ctrl-btn" type="button" title="最新JSONを再読み込み">
+          ↻ 更新
+        </button>
         <button id="btn-fx" class="ctrl-btn" type="button" title="背景・アニメーション演出のON/OFF">
           FX: ON
         </button>
@@ -50,6 +59,7 @@
         <div class="condition-status">
           <span class="section-tag">CONDITION</span>
           <span id="condition-badge" class="level-badge level-normal">LOADING</span>
+          <span id="news-bias-badge" class="news-bias-badge hidden">AI NEWS: --</span>
         </div>
         <div class="condition-score-wrap">
           <span class="score-label">FEAR &amp; GREED:</span>
@@ -58,7 +68,6 @@
         </div>
       </div>
 
-      <!-- ゲージ -->
       <div class="gauge-container">
         <div class="gauge-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gauge-track">
           <div id="gauge-fill" class="gauge-fill"></div>
@@ -72,7 +81,6 @@
         </div>
       </div>
 
-      <!-- メッセージウィンドウ -->
       <div class="message-box">
         <span id="msg-prefix" class="msg-prefix">▶</span>
         <p id="condition-message" class="msg-text">データを よみこんでいます...</p>
@@ -84,21 +92,18 @@
     <section class="zone-cards" aria-label="主要マーケット指標">
       <div class="zone-header">
         <h2 class="zone-title">TELEMETRY // INDICATORS (14D)</h2>
-        <span class="zone-sub">SLOT-BASED AUTO LAYOUT</span>
+        <span class="zone-sub">AUTO FALLBACK &amp; 14D RANGE</span>
       </div>
-      <div id="cards-grid" class="cards-grid">
-        <!-- app.js が動的生成 -->
-      </div>
+      <div id="cards-grid" class="cards-grid"></div>
     </section>
 
     <!-- ZONE 3: 日米AIニュース・センチメント -->
     <section class="panel zone-news" aria-label="日米AIニュース感情分析">
       <div class="zone-header">
         <h2 class="zone-title">AI NEWS SENTIMENT // US &amp; JP</h2>
-        <span class="zone-sub">POWERED BY HUGGING FACE</span>
+        <span id="news-count" class="zone-sub">HUGGING FACE LOCAL AI</span>
       </div>
 
-      <!-- 日米の強気/中立/弱気サマリーバー -->
       <div class="sentiment-bars">
         <div class="sentiment-row">
           <div class="sentiment-meta">
@@ -125,7 +130,6 @@
         </div>
       </div>
 
-      <!-- フィルタボタン -->
       <div class="news-filters">
         <div class="filter-group" role="group" aria-label="地域フィルタ">
           <button class="filter-btn active" data-filter-region="ALL" type="button">ALL</button>
@@ -139,21 +143,21 @@
         </div>
       </div>
 
-      <!-- ニュース一覧 -->
-      <ul id="news-list" class="news-list">
-        <!-- app.js が動的生成 -->
-      </ul>
+      <ul id="news-list" class="news-list"></ul>
     </section>
 
-    <!-- FOOTER & 演出確認シミュレータ -->
+    <!-- FOOTER (UI TESTは折りたたみ収納) -->
     <footer class="cockpit-footer">
-      <div class="sim-controls">
-        <span class="sim-label">UI TEST (演出確認):</span>
-        <button class="sim-btn" data-sim="normal" type="button">NORMAL</button>
-        <button class="sim-btn" data-sim="warn" type="button">WARN</button>
-        <button class="sim-btn" data-sim="danger" type="button">DANGER</button>
-      </div>
-      <div class="footer-note">STATIC SERVERLESS COCKPIT // 5 THEMES</div>
+      <details class="sim-details">
+        <summary class="sim-summary">⚙ UI TEST (演出シミュレーション)</summary>
+        <div class="sim-controls">
+          <button class="sim-btn" data-sim="normal" type="button">NORMAL</button>
+          <button class="sim-btn" data-sim="warn" type="button">WARN</button>
+          <button class="sim-btn" data-sim="danger" type="button">DANGER</button>
+          <button class="sim-btn" data-sim="reset" type="button">実データに戻す</button>
+        </div>
+      </details>
+      <div class="footer-note">SERVERLESS COCKPIT v3.0 // 5 THEMES</div>
     </footer>
   </div>
 
