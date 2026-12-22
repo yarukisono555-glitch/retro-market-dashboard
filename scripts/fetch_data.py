@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Market Data & AI Sentiment Script (Local Hugging Face Transformers Inference)
-Fetches 6 market indicators (with automatic fallbacks & intraday latest override for USD/JPY)
-and US/JP RSS news, runs sentiment analysis locally on CPU, and writes docs/data/market.json.
+Market Cockpit Data Engine v3.0
+- 6 market indicators with automatic fallbacks & date-aware intraday override for USD/JPY
+- US/JP RSS news with deduplication
+- Free local CPU Hugging Face inference + JP financial keyword hybrid correction
+- Integrated Market Condition (Indicators + AI News Bias) & ISO timestamp for freshness monitoring
 """
 
 import json
 import math
 import os
+import re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -32,14 +35,12 @@ HTTP_HEADERS = {
     "Accept": "application/json, text/plain, */*",
 }
 
-# Hugging Face 公開モデル設定（トークン不要・初回のみ自動ダウンロード）
 HF_MODEL_US = os.getenv("HF_MODEL_US", "ProsusAI/finbert")
 HF_MODEL_JP = os.getenv(
     "HF_MODEL_JP",
     "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
 )
 
-# ニュースRSS設定
 US_RSS_URLS = [
     "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US",
     "https://feeds.content.dowjones.io/public/rss/mw_topstories",
@@ -49,6 +50,18 @@ JP_RSS_URLS = [
     "https://www.nhk.or.jp/rss/news/cat5.xml",
 ]
 MAX_NEWS_PER_REGION = 5
+
+# 日本語金融ニュース用ハイブリッド補正辞書（明確な市場方向ワードのみ）
+JP_BULL_WORDS = (
+    "最高値", "上場来高値", "年初来高値", "大幅高", "急伸", "続伸", "反発",
+    "上方修正", "増益", "黒字転換", "好決算", "過去最高益", "増配", "自社株買い",
+    "買い優勢", "堅調", "上振れ", "利下げ期待",
+)
+JP_BEAR_WORDS = (
+    "暴落", "急落", "大幅安", "続落", "反落", "年初来安値", "全面安",
+    "下方修正", "減益", "赤字", "減配", "売り優勢", "軟調", "下振れ",
+    "破綻", "デフォルト", "景気後退", "リセッション", "ショック", "インフレ再燃",
+)
 
 
 # =========================================================
@@ -73,14 +86,38 @@ def get_prev_card(prev_data: dict, card_id: str) -> dict | None:
     return None
 
 
-def fetch_yf_closes(symbol: str, period: str = "1mo") -> list[float]:
+def _to_utc_date(ts):
+    try:
+        if getattr(ts, "tzinfo", None) is not None:
+            return ts.tz_convert("UTC").date()
+        return ts.date()
+    except Exception:
+        return None
+
+
+def fetch_yf_series(symbol: str, period: str = "1mo") -> tuple[list, list[float]]:
     ticker = yf.Ticker(symbol)
     hist = ticker.history(period=period, auto_adjust=False)
     if hist is None or hist.empty or "Close" not in hist.columns:
         raise ValueError(f"Empty history for {symbol}")
-    closes = [float(v) for v in hist["Close"].dropna().tolist() if not math.isnan(float(v))]
+
+    dates = []
+    closes = []
+    for idx, val in hist["Close"].items():
+        if val is None:
+            continue
+        fval = float(val)
+        if not math.isnan(fval):
+            dates.append(_to_utc_date(idx))
+            closes.append(fval)
+
     if len(closes) < 2:
         raise ValueError(f"Insufficient data points for {symbol}")
+    return dates, closes
+
+
+def fetch_yf_closes(symbol: str, period: str = "1mo") -> list[float]:
+    _, closes = fetch_yf_series(symbol, period=period)
     return closes
 
 
@@ -132,21 +169,30 @@ def build_yf_card(
     use_intraday_latest: bool = False,
 ) -> dict:
     try:
-        closes = fetch_yf_closes(symbol, period="1mo")
+        dates, closes = fetch_yf_series(symbol, period="1mo")
         if tnx_guard and closes[-1] > 20:
             closes = [c / 10.0 for c in closes]
-        history = [round(c, round_digits) for c in closes[-14:]]
 
-        # 日足締め時刻のズレを抑えるため、指定時のみ直近1時間足の最終終値で最新値を上書き
+        history = [round(c, round_digits) for c in closes[-14:]]
+        last_daily_date = dates[-1] if dates else None
+
+        # 日付整合性を保ちつつ1時間足で最新値を補正（別日付なら末尾追加、同日なら上書き）
         if use_intraday_latest:
             try:
                 intra = yf.Ticker(symbol).history(period="5d", interval="1h", auto_adjust=False)
                 if intra is not None and not intra.empty and "Close" in intra.columns:
-                    intra_closes = [
-                        float(v) for v in intra["Close"].dropna().tolist() if not math.isnan(float(v))
+                    intra_valid = [
+                        (_to_utc_date(idx), float(v))
+                        for idx, v in intra["Close"].items()
+                        if v is not None and not math.isnan(float(v))
                     ]
-                    if intra_closes:
-                        history[-1] = round(intra_closes[-1], round_digits)
+                    if intra_valid:
+                        intra_date, intra_val = intra_valid[-1]
+                        rounded_intra = round(intra_val, round_digits)
+                        if last_daily_date and intra_date and intra_date > last_daily_date:
+                            history = (history + [rounded_intra])[-14:]
+                        else:
+                            history[-1] = rounded_intra
             except Exception as intra_err:
                 print(f"  [WARN] {card_id:20s} 1時間足取得失敗（日足終値を使用）: {intra_err}")
 
@@ -373,8 +419,12 @@ def fetch_extra_sentiment_card(prev_data: dict) -> dict:
 
 
 # =========================================================
-# 4. RSS NEWS + LOCAL HUGGING FACE TRANSFORMERS INFERENCE
+# 4. RSS NEWS (DEDUP) + HYBRID LOCAL AI SENTIMENT
 # =========================================================
+def normalize_title(title: str) -> str:
+    return re.sub(r"\s+", "", title).lower()[:40]
+
+
 def fetch_rss_items(urls: list[str], region: str, limit: int) -> list[dict]:
     for url in urls:
         try:
@@ -382,11 +432,19 @@ def fetch_rss_items(urls: list[str], region: str, limit: int) -> list[dict]:
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
             items = []
-            for entry in feed.entries[:limit]:
+            seen = set()
+            for entry in feed.entries:
+                if len(items) >= limit:
+                    break
                 title = (entry.get("title") or "").strip()
                 link = (entry.get("link") or "").strip()
                 if not title or not link:
                     continue
+                key = normalize_title(title)
+                if key in seen:
+                    continue
+                seen.add(key)
+
                 pub_str = ""
                 if entry.get("published_parsed"):
                     dt = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc).astimezone(JST)
@@ -419,6 +477,21 @@ def map_hf_label(raw_label: str) -> str:
     return "neutral"
 
 
+def apply_jp_finance_hybrid(title: str, sent: str, score: float) -> tuple[str, float]:
+    """汎用日本語モデルの金融文脈ズレを明確な市場ワードで補正する"""
+    bull_hits = sum(1 for w in JP_BULL_WORDS if w in title)
+    bear_hits = sum(1 for w in JP_BEAR_WORDS if w in title)
+    if bull_hits > bear_hits:
+        if sent != "bullish":
+            return "bullish", round(max(0.72, min(0.88, 0.70 + bull_hits * 0.08)), 2)
+        return "bullish", round(min(0.99, score + 0.08), 2)
+    if bear_hits > bull_hits:
+        if sent != "bearish":
+            return "bearish", round(max(0.72, min(0.88, 0.70 + bear_hits * 0.08)), 2)
+        return "bearish", round(min(0.99, score + 0.08), 2)
+    return sent, score
+
+
 def run_local_sentiment(items: list[dict], model_id: str, region_tag: str) -> None:
     if not items:
         return
@@ -428,7 +501,7 @@ def run_local_sentiment(items: list[dict], model_id: str, region_tag: str) -> No
         print(f"  [SKIP] transformers 未導入のため {region_tag} のAI判定をスキップ: {e}")
         return
 
-    print(f"  [LOAD] {region_tag}モデル読込中 ({model_id}) ※初回はダウンロードに数分かかります...")
+    print(f"  [LOAD] {region_tag}モデル読込中 ({model_id})...")
     try:
         clf = pipeline("text-classification", model=model_id, device="cpu")
         titles = [item["title"][:300] for item in items]
@@ -439,6 +512,8 @@ def run_local_sentiment(items: list[dict], model_id: str, region_tag: str) -> No
                 out = max(out, key=lambda x: float(x.get("score", 0.0)))
             sent = map_hf_label(str(out.get("label", "")))
             score = round(float(out.get("score", 0.0)), 2)
+            if region_tag == "JP":
+                sent, score = apply_jp_finance_hybrid(item["title"], sent, score)
             item["sentiment"] = sent
             item["score"] = score
             print(f"  [AI]   [{region_tag}] {sent:7s} ({score:.2f}) | {item['title'][:45]}")
@@ -446,28 +521,55 @@ def run_local_sentiment(items: list[dict], model_id: str, region_tag: str) -> No
         print(f"  [WARN] {region_tag} ローカル推論エラー ({model_id}): {e}")
 
 
-def build_market_condition(cards: list[dict]) -> dict:
+# =========================================================
+# 5. INTEGRATED MARKET CONDITION (INDICATORS + AI NEWS)
+# =========================================================
+def build_market_condition(cards: list[dict], summary: dict) -> dict:
     card_map = {c["id"]: c for c in cards}
     fg_score = int(round(card_map.get("fear_greed", {}).get("value", 50)))
     vix_val = float(card_map.get("vix", {}).get("value", 15.0))
 
+    total_bull = summary["us"]["bullish"] + summary["jp"]["bullish"]
+    total_bear = summary["us"]["bearish"] + summary["jp"]["bearish"]
+    total_cnt = max(
+        1,
+        total_bull + total_bear + summary["us"]["neutral"] + summary["jp"]["neutral"],
+    )
+    news_net = round((total_bull - total_bear) / total_cnt, 2)
+
+    if news_net >= 0.2:
+        news_bias = "bullish"
+        news_jp = "ニュース強気優勢"
+        news_en = "NEWS:BULLISH"
+    elif news_net <= -0.2:
+        news_bias = "bearish"
+        news_jp = "ニュース弱気優勢"
+        news_en = "NEWS:BEARISH"
+    else:
+        news_bias = "neutral"
+        news_jp = "ニュース中立圏"
+        news_en = "NEWS:NEUTRAL"
+
+    # 指標＋AIニュース連動による危険度判定
     if fg_score <= 25 or vix_val >= 30:
         level = "danger"
-        rpg_msg = f"きけん！ VIXは {vix_val}、きょうふ指数は {fg_score} だ！ パニック売りに まきこまれるな！"
-        mat_msg = f"[CRITICAL_ALERT] VIX={vix_val} / F&G={fg_score}. EXTREME VOLATILITY DETECTED."
-    elif fg_score <= 42 or vix_val >= 20:
+        rpg_msg = f"きけん！ VIX {vix_val}・きょうふ指数 {fg_score}（{news_jp}）だ！ パニック売りに まきこまれるな！"
+        mat_msg = f"[CRITICAL_ALERT] VIX={vix_val} / F&G={fg_score} / {news_en}. EXTREME VOLATILITY."
+    elif fg_score <= 42 or vix_val >= 20 or (news_bias == "bearish" and fg_score <= 52):
         level = "warn"
-        rpg_msg = f"VIXが {vix_val} まで あがっている。市場に 警戒感が ひろがっているぞ！"
-        mat_msg = f"[SYS_WARN] VIX={vix_val} / F&G={fg_score}. DEFENSIVE POSITIONING ADVISED."
+        rpg_msg = f"ちゅうい！ VIX {vix_val}・きょうふ指数 {fg_score}（{news_jp}）。警戒感が ひろがっているぞ！"
+        mat_msg = f"[SYS_WARN] VIX={vix_val} / F&G={fg_score} / {news_en}. DEFENSIVE STANCE ADVISED."
     else:
         level = "normal"
-        rpg_msg = f"VIXは {vix_val} で 安定している！ 落ち着いて 相場を 観察しよう。"
-        mat_msg = f"[SYS_OK] VIX={vix_val} / F&G={fg_score}. MARKET CONDITIONS NOMINAL."
+        rpg_msg = f"VIX {vix_val} で 安定している（{news_jp}）！ 落ち着いて 相場を 観察しよう。"
+        mat_msg = f"[SYS_OK] VIX={vix_val} / F&G={fg_score} / {news_en}. CONDITIONS NOMINAL."
 
     return {
         "score": fg_score,
         "label": fg_label_from_score(fg_score),
         "level": level,
+        "news_bias": news_bias,
+        "news_net": news_net,
         "rpg_message": rpg_msg,
         "matrix_message": mat_msg,
     }
@@ -477,8 +579,10 @@ def build_market_condition(cards: list[dict]) -> dict:
 # MAIN
 # =========================================================
 def main() -> None:
-    now_str = datetime.now(JST).strftime("%Y-%m-%d %H:%M JST")
-    print(f"=== MARKET COCKPIT DATA FETCH ({now_str}) ===")
+    now_dt = datetime.now(JST)
+    now_str = now_dt.strftime("%Y-%m-%d %H:%M JST")
+    now_iso = now_dt.isoformat(timespec="seconds")
+    print(f"=== MARKET COCKPIT DATA FETCH v3.0 ({now_str}) ===")
     prev_data = load_previous_data(OUTPUT_PATH)
 
     print("\n[1/3] マーケット指標を取得中...")
@@ -512,7 +616,7 @@ def main() -> None:
     us_news = fetch_rss_items(US_RSS_URLS, "US", MAX_NEWS_PER_REGION)
     jp_news = fetch_rss_items(JP_RSS_URLS, "JP", MAX_NEWS_PER_REGION)
 
-    print("\n[3/3] Hugging Face ローカルモデルで感情分析を実行中...")
+    print("\n[3/3] Hugging Face ローカルモデル + 金融ハイブリッド補正を実行中...")
     run_local_sentiment(us_news, HF_MODEL_US, "US")
     run_local_sentiment(jp_news, HF_MODEL_JP, "JP")
     all_news = us_news + jp_news
@@ -527,7 +631,8 @@ def main() -> None:
 
     result = {
         "updated_at": now_str,
-        "market_condition": build_market_condition(cards),
+        "updated_at_iso": now_iso,
+        "market_condition": build_market_condition(cards, summary),
         "cards": cards,
         "news_summary": summary,
         "news": all_news,
