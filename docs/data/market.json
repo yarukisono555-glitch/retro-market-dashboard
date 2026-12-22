@@ -1,19 +1,22 @@
 {
-  "updated_at": "2026-12-22 06:21 JST",
+  "updated_at": "2026-12-22 11:19 JST",
+  "updated_at_iso": "2026-12-22T11:19:09+09:00",
   "market_condition": {
     "score": 40,
     "label": "FEAR",
     "level": "warn",
-    "rpg_message": "VIXが 16.95 まで あがっている。市場に 警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=16.95 / F&G=40. DEFENSIVE POSITIONING ADVISED."
+    "news_bias": "bullish",
+    "news_net": 0.2,
+    "rpg_message": "ちゅうい！ VIX 17.0・きょうふ指数 40（ニュース強気優勢）。警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=17.0 / F&G=40 / NEWS:BULLISH. DEFENSIVE STANCE ADVISED."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 16.95,
+      "value": 17.0,
       "unit": "",
-      "change": -0.44,
+      "change": -0.39,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -32,7 +35,7 @@
         23.77,
         20.38,
         17.39,
-        16.95
+        17.0
       ]
     },
     {
@@ -65,15 +68,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.7,
+      "value": 161.73,
       "unit": "円",
-      "change": 0.2,
+      "change": 0.04,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        160.71,
         160.58,
         160.93,
         160.74,
@@ -86,21 +88,21 @@
         161.79,
         162.14,
         161.5,
-        161.7
+        161.69,
+        161.73
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60482.0,
+      "value": 61624.0,
       "unit": "",
-      "change": 716.0,
+      "change": 1142.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        60356.0,
         60633.0,
         61610.0,
         59945.0,
@@ -113,7 +115,8 @@
         58198.0,
         58033.0,
         59766.0,
-        60482.0
+        60482.0,
+        61624.0
       ]
     },
     {
@@ -132,7 +135,7 @@
         31,
         29,
         28,
-        24,
+        25,
         28,
         26,
         24,
@@ -173,56 +176,64 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 3,
+      "bullish": 2,
       "neutral": 2,
-      "bearish": 0
+      "bearish": 1
     },
     "jp": {
-      "bullish": 2,
-      "neutral": 1,
+      "bullish": 3,
+      "neutral": 0,
       "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Tech Stocks Rebound For the Fourth Straight Session. Markets Rose Again.",
-      "url": "https://www.ibtimes.com/stocks-rise-bank-america-oversold-signal-ai-risks-3811156?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.72,
-      "published": "12/22 06:05"
-    },
-    {
-      "region": "US",
-      "title": "Update: US Equity Indexes Rise as Communication Services Offsets Declines in Chipmakers",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-rise-communication-205914974.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.91,
-      "published": "12/22 05:59"
-    },
-    {
-      "region": "US",
-      "title": "The S&P 500 Rose 1% Three Days Straight",
-      "url": "https://www.trefis.com/stock/spy/articles/636963/the-s-p-500-rose-1-three-days-straight-after-39-such-runs-since-1950-it-was-up-a-year-late/2026-12-21?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.93,
-      "published": "12/22 05:50"
-    },
-    {
-      "region": "US",
-      "title": "Santa Skipped The S&P 500 Three Years Running",
-      "url": "https://www.trefis.com/stock/spy/articles/636957/santa-skipped-the-s-p-500-3-years-running-stocks-rose-the-next-year-after-12-of-17-misses/2026-12-21?.tsrc=rss",
+      "title": "Here's What I'm Doing to Prepare for the Next Bear Market",
+      "url": "https://www.fool.com/investing/2026/12/21/here-s-what-i-m-doing-to-prepare-for-the-next-bear-market/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.77,
-      "published": "12/22 05:40"
+      "score": 0.94,
+      "published": "12/22 10:43"
     },
     {
       "region": "US",
-      "title": "What Next For Ondas Stock After The Jump?",
-      "url": "https://www.trefis.com/stock/onds/articles/637315/what-next-for-ondas-stock-after-the-jump/2026-12-21?.tsrc=rss",
+      "title": "U.S. stock futures steady after Wall St rises for 4th consecutive session",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-003856886.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.45,
+      "published": "12/22 09:38"
+    },
+    {
+      "region": "US",
+      "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.8,
+      "published": "12/22 09:17"
+    },
+    {
+      "region": "US",
+      "title": "If a Stock Market Crash Is Coming, Warren Buffett Said This Is the No. 1 Move Investors Should Make",
+      "url": "https://www.fool.com/investing/2026/12/21/if-a-stock-market-crash-is-coming-warren-buffett-said-this-is-the-no-1-move-investors-should-make/?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.91,
-      "published": "12/22 05:20"
+      "published": "12/22 07:20"
+    },
+    {
+      "region": "US",
+      "title": "Update: US Equity Indexes Advance as Communication Services Offsets Declines in Chipmakers While Treasury Yields Rise",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-advance-communication-220701803.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.91,
+      "published": "12/22 07:07"
+    },
+    {
+      "region": "JP",
+      "title": "スーパー玉出運営に39億円を追徴",
+      "url": "https://news.yahoo.co.jp/pickup/6607123?source=rss",
+      "sentiment": "bullish",
+      "score": 0.55,
+      "published": "12/22 07:17"
     },
     {
       "region": "JP",
@@ -234,35 +245,27 @@
     },
     {
       "region": "JP",
-      "title": "MUFG 貯蓄預金の受け付け再開へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607007?source=rss",
+      "title": "ランチ代「300円未満」最多 調査",
+      "url": "https://news.yahoo.co.jp/pickup/6607138?source=rss",
       "sentiment": "bullish",
-      "score": 0.57,
-      "published": "12/21 06:17"
+      "score": 0.49,
+      "published": "12/22 09:05"
     },
     {
       "region": "JP",
-      "title": "パスワード管理文具 売り切れ続出",
-      "url": "https://news.yahoo.co.jp/pickup/6607065?source=rss",
+      "title": "マック サイドサラダなど終了へ",
+      "url": "https://news.yahoo.co.jp/pickup/6607153?source=rss",
+      "sentiment": "bullish",
+      "score": 0.42,
+      "published": "12/22 10:48"
+    },
+    {
+      "region": "JP",
+      "title": "「痛バ」で8万円 推し活費用調査",
+      "url": "https://news.yahoo.co.jp/pickup/6607152?source=rss",
       "sentiment": "bearish",
-      "score": 0.38,
-      "published": "12/21 15:46"
-    },
-    {
-      "region": "JP",
-      "title": "トラブル相次ぐ中古車IKKI 破産へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607073?source=rss",
-      "sentiment": "bullish",
-      "score": 0.46,
-      "published": "12/21 17:23"
-    },
-    {
-      "region": "JP",
-      "title": "宿泊予約サイト使い到着「閉館」",
-      "url": "https://news.yahoo.co.jp/pickup/6607100?source=rss",
-      "sentiment": "neutral",
-      "score": 0.35,
-      "published": "12/21 21:04"
+      "score": 0.6,
+      "published": "12/22 11:08"
     }
   ]
 }
