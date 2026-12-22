@@ -2,6 +2,8 @@
   "use strict";
 
   const VALID_THEMES = ["8bit", "matrix", "wafu", "steampunk", "chillout"];
+  const TF_ORDER = ["1D", "1W", "1M", "1Y"];
+  const TF_LABELS = { "1D": "1日", "1W": "1週間", "1M": "1ヶ月", "1Y": "1年" };
   const THEME_COLORS = {
     "8bit": "#050508",
     "matrix": "#020804",
@@ -14,7 +16,7 @@
   // 1. FALLBACK DATA
   // =========================================================
   const FALLBACK_DATA = {
-    updated_at: "2026-12-22 07:17 JST",
+    updated_at: "2026-12-23 07:17 JST",
     updated_at_iso: new Date().toISOString(),
     market_condition: {
       score: 38,
@@ -26,6 +28,27 @@
       matrix_message: "[SYS_WARN] VIX=21.45 / F&G=38 / NEWS:BEARISH. DEFENSIVE STANCE ADVISED."
     },
     cards: [
+      {
+        id: "sp500",
+        label: "S&P 500 (^GSPC)",
+        value: 5985.40,
+        unit: "",
+        change: 28.60,
+        change_pct: 0.48,
+        change_unit: "",
+        alert: "normal",
+        status: "ok",
+        note: "米国株式市場ベンチマーク // タップで 1日・1週間・1ヶ月・1年 を切替",
+        wide: true,
+        default_tf: "1D",
+        history: [5860, 5880, 5875, 5900, 5915, 5905, 5920, 5940, 5935, 5955, 5960, 5950, 5956.8, 5985.4],
+        timeframes: {
+          "1D": { label: "1日", history: [5958, 5962, 5960, 5968, 5972, 5970, 5976, 5981, 5978, 5985.4], change: 28.60, change_pct: 0.48 },
+          "1W": { label: "1週間", history: [5910, 5925, 5918, 5942, 5950, 5946, 5965, 5972, 5985.4], change: 75.40, change_pct: 1.28 },
+          "1M": { label: "1ヶ月", history: [5810, 5835, 5820, 5860, 5885, 5870, 5910, 5930, 5950, 5985.4], change: 175.40, change_pct: 3.02 },
+          "1Y": { label: "1年", history: [4980, 5120, 5240, 5190, 5360, 5480, 5550, 5620, 5740, 5830, 5920, 5985.4], change: 1005.40, change_pct: 20.19 }
+        }
+      },
       { id: "vix", label: "VIX (恐怖指数)", value: 21.45, unit: "", change: 1.82, change_unit: "", alert: "warn", status: "ok", note: "20超で警戒 / 30超で危険", history: [15.8, 16.2, 16.0, 16.9, 17.4, 17.1, 18.0, 18.6, 18.2, 19.1, 19.5, 19.8, 19.63, 21.45] },
       { id: "us10y", label: "US 10Y 利回り", value: 4.32, unit: "%", change: 0.04, change_unit: "%", alert: "normal", status: "ok", note: "米長期金利の指標", history: [4.12, 4.15, 4.18, 4.16, 4.20, 4.22, 4.21, 4.25, 4.24, 4.27, 4.29, 4.26, 4.28, 4.32] },
       { id: "usdjpy", label: "USD / JPY", value: 159.54, unit: "円", change: 0.12, change_unit: "", alert: "normal", status: "ok", note: "円安=輸出株追い風", history: [157.8, 158.1, 158.0, 158.5, 158.9, 158.6, 158.4, 158.9, 159.1, 159.0, 159.2, 159.3, 159.42, 159.54] },
@@ -38,8 +61,8 @@
       jp: { bullish: 1, neutral: 1, bearish: 3 }
     },
     news: [
-      { region: "US", title: "Fed officials signal caution on rate cuts as inflation remains sticky", url: "https://finance.yahoo.com/", sentiment: "bearish", score: 0.91, published: "12/22 06:15" },
-      { region: "JP", title: "日経平均は反発、輸出関連や半導体主力株に買い戻しの動き", url: "https://finance.yahoo.co.jp/", sentiment: "bullish", score: 0.87, published: "12/22 06:00" }
+      { region: "US", title: "Fed officials signal caution on rate cuts as inflation remains sticky", url: "https://finance.yahoo.com/", sentiment: "bearish", score: 0.91, published: "12/23 06:15" },
+      { region: "JP", title: "日経平均は反発、輸出関連や半導体主力株に買い戻しの動き", url: "https://finance.yahoo.co.jp/", sentiment: "bullish", score: 0.87, published: "12/23 06:00" }
     ]
   };
 
@@ -53,6 +76,7 @@
     crt: localStorage.getItem("mc_crt") !== "off",
     regionFilter: "ALL",
     sentFilter: "ALL",
+    cardTimeframes: {},
     data: null,
     originalCondition: null,
     typingTimer: null
@@ -272,23 +296,21 @@
     return Number.isInteger(val) ? String(val) : val.toFixed(2);
   }
 
-  function formatChange(val, unit = "") {
+  function formatChange(val, unit = "", pct = null) {
     if (typeof val !== "number" || Number.isNaN(val)) return { text: "--", cls: "change-flat" };
-    if (val > 0) return { text: `+${formatNumber(val)}${unit} ▲`, cls: "change-up" };
-    if (val < 0) return { text: `${formatNumber(val)}${unit} ▼`, cls: "change-down" };
-    return { text: `0.00${unit} ─`, cls: "change-flat" };
+    const pctPart = typeof pct === "number" && !Number.isNaN(pct)
+      ? ` (${pct > 0 ? "+" : ""}${pct.toFixed(2)}%)`
+      : "";
+    if (val > 0) return { text: `+${formatNumber(val)}${unit}${pctPart} ▲`, cls: "change-up" };
+    if (val < 0) return { text: `${formatNumber(val)}${unit}${pctPart} ▼`, cls: "change-down" };
+    return { text: `0.00${unit}${pctPart} ─`, cls: "change-flat" };
   }
 
   function renderFreshness(isoStr) {
-    if (!isoStr) {
-      els.freshnessBadge.classList.add("hidden");
-      return;
-    }
+    if (!isoStr) { els.freshnessBadge.classList.add("hidden"); return; }
     const ts = Date.parse(isoStr);
-    if (Number.isNaN(ts)) {
-      els.freshnessBadge.classList.add("hidden");
-      return;
-    }
+    if (Number.isNaN(ts)) { els.freshnessBadge.classList.add("hidden"); return; }
+
     const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
     const diffHr = Math.floor(diffMin / 60);
     const diffDay = Math.floor(diffHr / 24);
@@ -298,7 +320,6 @@
     else if (diffHr < 48) label = `${diffHr}時間前`;
     else label = `${diffDay}日前`;
 
-    // 土日休場（最大約57時間）を許容し、72時間超で遅延警告
     const isDelayed = diffHr >= 72;
     els.freshnessBadge.textContent = isDelayed ? `DELAYED (${label})` : `FRESH (${label})`;
     els.freshnessBadge.classList.toggle("is-delayed", isDelayed);
@@ -345,12 +366,15 @@
     return { prefix: "✦", cursor: "◦", text: map[level] || map.normal, typing: false };
   }
 
-  function buildSparklineSVG(history, cardId) {
+  function buildSparklineSVG(history, cardId, isWide = false) {
+    const w = isWide ? 360 : 160;
+    const h = isWide ? 64 : 44;
+
     if (!Array.isArray(history) || history.length < 2) {
-      return `<svg viewBox="0 0 160 44"><line x1="0" y1="22" x2="160" y2="22" stroke="currentColor" stroke-dasharray="4 4" opacity="0.4"/></svg>`;
+      return `<svg viewBox="0 0 ${w} ${h}"><line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="currentColor" stroke-dasharray="4 4" opacity="0.4"/></svg>`;
     }
 
-    const w = 160, h = 44, padX = 4, padY = 6;
+    const padX = 4, padY = 6;
     const min = Math.min(...history), max = Math.max(...history);
     const range = max - min || 1;
 
@@ -367,12 +391,17 @@
     if (state.theme === "8bit") {
       let d = `M ${points[0].x} ${points[0].y}`;
       for (let i = 1; i < points.length; i++) d += ` H ${points[i].x} V ${points[i].y}`;
-      const dots = points.map((p, idx) => {
-        const isLast = idx === points.length - 1;
-        const size = isLast ? 4 : 2;
-        const fill = isLast ? "var(--accent)" : "var(--chart-stroke)";
-        return `<rect x="${p.x - size / 2}" y="${p.y - size / 2}" width="${size}" height="${size}" fill="${fill}"/>`;
-      }).join("");
+
+      const showAllDots = points.length <= 40;
+      const dots = showAllDots
+        ? points.map((p, idx) => {
+            const isLast = idx === points.length - 1;
+            const size = isLast ? 4 : 2;
+            const fill = isLast ? "var(--accent)" : "var(--chart-stroke)";
+            return `<rect x="${p.x - size / 2}" y="${p.y - size / 2}" width="${size}" height="${size}" fill="${fill}"/>`;
+          }).join("")
+        : `<rect x="${last.x - 2.5}" y="${last.y - 2.5}" width="5" height="5" fill="var(--accent)"/>`;
+
       return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--chart-stroke)" stroke-width="2" shape-rendering="crispEdges"/>${dots}</svg>`;
     }
 
@@ -383,7 +412,7 @@
       return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0b96b" stop-opacity="0.28"/><stop offset="100%" stop-color="#e0b96b" stop-opacity="0"/></linearGradient></defs><path d="${areaPath}" fill="url(#${gradId})"/><path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="1.9" stroke-linejoin="round"/><circle cx="${last.x}" cy="${last.y}" r="3.4" fill="#d93829" stroke="#f2eadf" stroke-width="0.9"/></svg>`;
     }
     if (state.theme === "steampunk") {
-      return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0b85a" stop-opacity="0.3"/><stop offset="100%" stop-color="#f0b85a" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="11" x2="${w}" y2="11" stroke="rgba(240,184,90,0.16)" stroke-dasharray="2 3"/><line x1="0" y1="22" x2="${w}" y2="22" stroke="rgba(240,184,90,0.22)" stroke-dasharray="2 3"/><line x1="0" y1="33" x2="${w}" y2="33" stroke="rgba(240,184,90,0.16)" stroke-dasharray="2 3"/><path d="${areaPath}" fill="url(#${gradId})"/><path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="2"/><circle cx="${last.x}" cy="${last.y}" r="3.2" fill="#f3e0c2" stroke="#9d6d2b" stroke-width="1.2"/></svg>`;
+      return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0b85a" stop-opacity="0.3"/><stop offset="100%" stop-color="#f0b85a" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="${h * 0.25}" x2="${w}" y2="${h * 0.25}" stroke="rgba(240,184,90,0.16)" stroke-dasharray="2 3"/><line x1="0" y1="${h * 0.5}" x2="${w}" y2="${h * 0.5}" stroke="rgba(240,184,90,0.22)" stroke-dasharray="2 3"/><line x1="0" y1="${h * 0.75}" x2="${w}" y2="${h * 0.75}" stroke="rgba(240,184,90,0.16)" stroke-dasharray="2 3"/><path d="${areaPath}" fill="url(#${gradId})"/><path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="2"/><circle cx="${last.x}" cy="${last.y}" r="3.2" fill="#f3e0c2" stroke="#9d6d2b" stroke-width="1.2"/></svg>`;
     }
     if (state.theme === "chillout") {
       return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.38"/><stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.02"/></linearGradient></defs><path d="${areaPath}" fill="url(#${gradId})"/><path d="${linePath}" fill="none" stroke="var(--chart-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${last.x}" cy="${last.y}" r="3.4" fill="#f9a8d4"/></svg>`;
@@ -421,7 +450,6 @@
     els.condBadge.textContent = levelTextMap[level] || level.toUpperCase();
     els.condBadge.className = `level-badge level-${level}`;
 
-    // AIニュース地合いバッジ
     if (cond.news_bias) {
       const biasLabelMap = { bullish: "AI NEWS: BULL 強気", neutral: "AI NEWS: NEUT 中立", bearish: "AI NEWS: BEAR 弱気" };
       els.newsBiasBadge.textContent = biasLabelMap[cond.news_bias] || "AI NEWS: --";
@@ -466,31 +494,55 @@
     els.cardsGrid.innerHTML = "";
     (cards || []).forEach((card) => {
       const article = document.createElement("article");
-      const alertCls = card.alert && card.alert !== "normal" ? `alert-${card.alert}` : "";
-      article.className = `indicator-card ${alertCls}`;
+      const hasTf = Boolean(card.timeframes && Object.keys(card.timeframes).length > 0);
+      const availTfs = hasTf ? TF_ORDER.filter((k) => card.timeframes[k]) : [];
+      const activeTf = hasTf
+        ? (availTfs.includes(state.cardTimeframes[card.id])
+            ? state.cardTimeframes[card.id]
+            : (availTfs.includes(card.default_tf) ? card.default_tf : availTfs[0]))
+        : null;
 
-      const chg = formatChange(card.change, card.change_unit || "");
+      const tfObj = activeTf ? card.timeframes[activeTf] : null;
+      const hist = tfObj ? (tfObj.history || []) : (Array.isArray(card.history) ? card.history : []);
+      const chgVal = tfObj ? tfObj.change : card.change;
+      const chgPct = tfObj ? tfObj.change_pct : (typeof card.change_pct === "number" ? card.change_pct : null);
+      const rangePrefix = tfObj ? (tfObj.label || TF_LABELS[activeTf] || activeTf) : "14D";
+
+      const clsList = ["indicator-card"];
+      if (card.wide) clsList.push("card-wide");
+      if (hasTf) clsList.push("has-timeframes");
+      if (card.alert && card.alert !== "normal") clsList.push(`alert-${card.alert}`);
+      article.className = clsList.join(" ");
+
+      const chg = formatChange(chgVal, card.change_unit || "", chgPct);
       const badges = [];
       if (card.alert === "warn") badges.push(`<span class="mini-badge warn">警戒</span>`);
       if (card.alert === "danger") badges.push(`<span class="mini-badge danger">危険</span>`);
       if (card.status === "stale") badges.push(`<span class="mini-badge stale" title="最新取得失敗・前回値保持">STALE</span>`);
 
-      const hist = Array.isArray(card.history) ? card.history : [];
+      const tfButtonsHtml = hasTf
+        ? `<div class="tf-pills" role="group" aria-label="表示期間切替">${availTfs.map((k) => {
+            const lbl = card.timeframes[k].label || TF_LABELS[k] || k;
+            const act = k === activeTf ? " active" : "";
+            return `<button type="button" class="tf-pill${act}" data-tf-key="${k}">${lbl}</button>`;
+          }).join("")}</div>`
+        : "";
+
       const rangeLo = hist.length >= 2 ? formatNumber(Math.min(...hist)) : "--";
       const rangeHi = hist.length >= 2 ? formatNumber(Math.max(...hist)) : "--";
 
       article.innerHTML = `
         <div class="card-top">
           <div class="card-label"></div>
-          <div class="card-badges">${badges.join("")}</div>
+          <div class="card-badges">${tfButtonsHtml}${badges.join("")}</div>
         </div>
         <div class="card-main">
           <div><span class="card-value"></span><span class="card-unit"></span></div>
           <div class="card-change ${chg.cls}"></div>
         </div>
-        <div class="card-chart">${buildSparklineSVG(hist, card.id)}</div>
+        <div class="card-chart">${buildSparklineSVG(hist, `${card.id}-${activeTf || "14d"}`, Boolean(card.wide))}</div>
         <div class="card-range">
-          <span>14D L: ${rangeLo}</span>
+          <span>${rangePrefix} L: ${rangeLo}</span>
           <span>H: ${rangeHi}</span>
         </div>
         <div class="card-note"></div>
@@ -501,6 +553,26 @@
       article.querySelector(".card-unit").textContent = card.unit || "";
       article.querySelector(".card-change").textContent = chg.text;
       article.querySelector(".card-note").textContent = card.note || "";
+
+      if (hasTf && availTfs.length > 1) {
+        // 期間ボタン直接タップ
+        article.querySelectorAll(".tf-pill").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.cardTimeframes[card.id] = btn.dataset.tfKey;
+            renderCards(state.data?.cards || []);
+          });
+        });
+
+        // カード全体のタップで 1日 -> 1週間 -> 1ヶ月 -> 1年 を循環切替
+        article.addEventListener("click", () => {
+          const curIdx = availTfs.indexOf(activeTf);
+          const nextKey = availTfs[(curIdx + 1) % availTfs.length];
+          state.cardTimeframes[card.id] = nextKey;
+          renderCards(state.data?.cards || []);
+        });
+      }
+
       els.cardsGrid.appendChild(article);
     });
   }
