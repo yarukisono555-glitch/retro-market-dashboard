@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-22 11:19 JST",
-  "updated_at_iso": "2026-12-22T11:19:09+09:00",
+  "updated_at": "2026-12-22 11:23 JST",
+  "updated_at_iso": "2026-12-22T11:23:51+09:00",
   "market_condition": {
     "score": 40,
     "label": "FEAR",
     "level": "warn",
-    "news_bias": "bullish",
-    "news_net": 0.2,
-    "rpg_message": "ちゅうい！ VIX 17.0・きょうふ指数 40（ニュース強気優勢）。警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=17.0 / F&G=40 / NEWS:BULLISH. DEFENSIVE STANCE ADVISED."
+    "news_bias": "neutral",
+    "news_net": 0.1,
+    "rpg_message": "ちゅうい！ VIX 17.0・きょうふ指数 40（ニュース中立圏）。警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=17.0 / F&G=40 / NEWS:NEUTRAL. DEFENSIVE STANCE ADVISED."
   },
   "cards": [
     {
@@ -95,15 +95,14 @@
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 61624.0,
+      "value": 61606.0,
       "unit": "",
-      "change": 1142.0,
+      "change": 167.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        60633.0,
         61610.0,
         59945.0,
         59623.0,
@@ -116,7 +115,8 @@
         58033.0,
         59766.0,
         60482.0,
-        61624.0
+        61439.0,
+        61606.0
       ]
     },
     {
@@ -176,8 +176,8 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 2,
-      "neutral": 2,
+      "bullish": 1,
+      "neutral": 3,
       "bearish": 1
     },
     "jp": {
@@ -187,6 +187,14 @@
     }
   },
   "news": [
+    {
+      "region": "US",
+      "title": "Buffett Named Vanguard for His 90/10 Plan. 2 iShares ETFs Do It for $180 a Year on $500,000",
+      "url": "https://247wallst.com/investing/etf/2026/12/21/buffett-named-vanguard-for-his-90-10-plan-2-ishares-etfs-do-it-for-180-a-year-on-500000/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.95,
+      "published": "12/22 11:03"
+    },
     {
       "region": "US",
       "title": "Here's What I'm Doing to Prepare for the Next Bear Market",
@@ -218,14 +226,6 @@
       "sentiment": "neutral",
       "score": 0.91,
       "published": "12/22 07:20"
-    },
-    {
-      "region": "US",
-      "title": "Update: US Equity Indexes Advance as Communication Services Offsets Declines in Chipmakers While Treasury Yields Rise",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-advance-communication-220701803.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.91,
-      "published": "12/22 07:07"
     },
     {
       "region": "JP",
