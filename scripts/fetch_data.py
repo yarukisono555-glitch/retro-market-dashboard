@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Market Cockpit Data Engine v3.0
+Market Cockpit Data Engine v3.1
+- Adds S&P 500 (^GSPC) with multi-timeframe history (1D / 1W / 1M / 1Y)
 - 6 market indicators with automatic fallbacks & date-aware intraday override for USD/JPY
 - US/JP RSS news with deduplication
 - Free local CPU Hugging Face inference + JP financial keyword hybrid correction
@@ -51,7 +52,6 @@ JP_RSS_URLS = [
 ]
 MAX_NEWS_PER_REGION = 5
 
-# 日本語金融ニュース用ハイブリッド補正辞書（明確な市場方向ワードのみ）
 JP_BULL_WORDS = (
     "最高値", "上場来高値", "年初来高値", "大幅高", "急伸", "続伸", "反発",
     "上方修正", "増益", "黒字転換", "好決算", "過去最高益", "増配", "自社株買い",
@@ -95,11 +95,18 @@ def _to_utc_date(ts):
         return None
 
 
-def fetch_yf_series(symbol: str, period: str = "1mo") -> tuple[list, list[float]]:
+def _to_native_date(ts):
+    try:
+        return ts.date()
+    except Exception:
+        return None
+
+
+def fetch_yf_series(symbol: str, period: str = "1mo", interval: str = "1d") -> tuple[list, list[float]]:
     ticker = yf.Ticker(symbol)
-    hist = ticker.history(period=period, auto_adjust=False)
+    hist = ticker.history(period=period, interval=interval, auto_adjust=False)
     if hist is None or hist.empty or "Close" not in hist.columns:
-        raise ValueError(f"Empty history for {symbol}")
+        raise ValueError(f"Empty history for {symbol} ({period}/{interval})")
 
     dates = []
     closes = []
@@ -108,16 +115,16 @@ def fetch_yf_series(symbol: str, period: str = "1mo") -> tuple[list, list[float]
             continue
         fval = float(val)
         if not math.isnan(fval):
-            dates.append(_to_utc_date(idx))
+            dates.append(_to_native_date(idx))
             closes.append(fval)
 
     if len(closes) < 2:
-        raise ValueError(f"Insufficient data points for {symbol}")
+        raise ValueError(f"Insufficient data points for {symbol} ({period}/{interval})")
     return dates, closes
 
 
 def fetch_yf_closes(symbol: str, period: str = "1mo") -> list[float]:
-    _, closes = fetch_yf_series(symbol, period=period)
+    _, closes = fetch_yf_series(symbol, period=period, interval="1d")
     return closes
 
 
@@ -152,6 +159,120 @@ def fg_label_from_score(score: int) -> str:
     return "EXTREME GREED"
 
 
+def calc_change_pair(latest: float, base: float, round_digits: int = 2) -> tuple[float, float]:
+    chg = round(latest - base, round_digits)
+    pct = round(((latest - base) / base) * 100.0, 2) if base else 0.0
+    return chg, pct
+
+
+# =========================================================
+# 0. MULTI-TIMEFRAME CARD (S&P 500: 1D / 1W / 1M / 1Y)
+# =========================================================
+def build_sp500_card(prev_data: dict) -> dict:
+    symbol = "^GSPC"
+    round_digits = 2
+    try:
+        daily_dates, daily_closes = fetch_yf_series(symbol, period="1y", interval="1d")
+        daily_rounded = [round(c, round_digits) for c in daily_closes]
+
+        # 1D: 直近営業日の15分足
+        hist_1d = daily_rounded[-2:]
+        base_1d = daily_rounded[-2]
+        try:
+            d15, c15 = fetch_yf_series(symbol, period="5d", interval="15m")
+            latest_d = d15[-1]
+            same_day = [round(c, round_digits) for d, c in zip(d15, c15) if d == latest_d]
+            if len(same_day) >= 2:
+                hist_1d = same_day
+            else:
+                hist_1d = [round(c, round_digits) for c in c15[-26:]]
+
+            # 前営業日終値を基準に前日比を算出
+            prev_daily = [c for d, c in zip(daily_dates, daily_rounded) if d and latest_d and d < latest_d]
+            if prev_daily:
+                base_1d = prev_daily[-1]
+            else:
+                base_1d = hist_1d[0]
+        except Exception as e1d:
+            print(f"  [WARN] {'sp500':20s} 1D(15m)取得失敗 -> 日足フォールバック ({e1d})")
+
+        latest = hist_1d[-1] if hist_1d else daily_rounded[-1]
+
+        # 1W: 直近5営業日の1時間足
+        hist_1w = daily_rounded[-6:]
+        try:
+            d1h, c1h = fetch_yf_series(symbol, period="1mo", interval="1h")
+            uniq_dates = []
+            for d in d1h:
+                if d and (not uniq_dates or uniq_dates[-1] != d):
+                    uniq_dates.append(d)
+            last_5 = set(uniq_dates[-5:])
+            week_pts = [round(c, round_digits) for d, c in zip(d1h, c1h) if d in last_5]
+            if len(week_pts) >= 2:
+                hist_1w = week_pts
+        except Exception as e1w:
+            print(f"  [WARN] {'sp500':20s} 1W(1h)取得失敗 -> 日足フォールバック ({e1w})")
+
+        # 1M: 直近22営業日の日足
+        hist_1m = list(daily_rounded[-22:])
+        if hist_1m:
+            hist_1m[-1] = latest
+
+        # 1Y: 直近約1年（最大252営業日）の日足
+        hist_1y = list(daily_rounded[-252:])
+        if hist_1y:
+            hist_1y[-1] = latest
+
+        c_1d, p_1d = calc_change_pair(hist_1d[-1], base_1d, round_digits)
+        c_1w, p_1w = calc_change_pair(hist_1w[-1], hist_1w[0], round_digits)
+        c_1m, p_1m = calc_change_pair(hist_1m[-1], hist_1m[0], round_digits)
+        c_1y, p_1y = calc_change_pair(hist_1y[-1], hist_1y[0], round_digits)
+
+        alert = "danger" if p_1d <= -2.5 else ("warn" if p_1d <= -1.2 else "normal")
+        print(f"  [OK]   {'sp500':20s} (^GSPC): {latest} (1D:{p_1d:+.2f}% / 1W:{p_1w:+.2f}% / 1M:{p_1m:+.2f}% / 1Y:{p_1y:+.2f}%)")
+
+        return {
+            "id": "sp500",
+            "label": "S&P 500 (^GSPC)",
+            "value": latest,
+            "unit": "",
+            "change": c_1d,
+            "change_pct": p_1d,
+            "change_unit": "",
+            "alert": alert,
+            "status": "ok",
+            "note": "米国株式市場ベンチマーク // タップで 1日・1週間・1ヶ月・1年 を切替",
+            "wide": True,
+            "default_tf": "1D",
+            "history": hist_1m[-14:],
+            "timeframes": {
+                "1D": {"label": "1日", "history": hist_1d, "change": c_1d, "change_pct": p_1d},
+                "1W": {"label": "1週間", "history": hist_1w, "change": c_1w, "change_pct": p_1w},
+                "1M": {"label": "1ヶ月", "history": hist_1m, "change": c_1m, "change_pct": p_1m},
+                "1Y": {"label": "1年", "history": hist_1y, "change": c_1y, "change_pct": p_1y},
+            },
+        }
+    except Exception as e:
+        print(f"  [FAIL] {'sp500':20s} ({symbol}): {e}")
+        fallback = get_prev_card(prev_data, "sp500")
+        if fallback:
+            print("         -> 前回値を保持 (status=stale)")
+            return fallback
+        return {
+            "id": "sp500",
+            "label": "S&P 500 (^GSPC)",
+            "value": 0,
+            "unit": "",
+            "change": 0,
+            "change_unit": "",
+            "alert": "normal",
+            "status": "stale",
+            "note": "取得失敗: 米国株式市場ベンチマーク",
+            "wide": True,
+            "history": [],
+        }
+
+
 # =========================================================
 # 1. STABLE 4 INDICATORS (yfinance)
 # =========================================================
@@ -169,14 +290,30 @@ def build_yf_card(
     use_intraday_latest: bool = False,
 ) -> dict:
     try:
-        dates, closes = fetch_yf_series(symbol, period="1mo")
+        ticker = yf.Ticker(symbol)
+        hist = ticker.history(period="1mo", auto_adjust=False)
+        if hist is None or hist.empty or "Close" not in hist.columns:
+            raise ValueError(f"Empty history for {symbol}")
+
+        dates = []
+        closes = []
+        for idx, val in hist["Close"].items():
+            if val is None:
+                continue
+            fval = float(val)
+            if not math.isnan(fval):
+                dates.append(_to_utc_date(idx))
+                closes.append(fval)
+
+        if len(closes) < 2:
+            raise ValueError(f"Insufficient data points for {symbol}")
+
         if tnx_guard and closes[-1] > 20:
             closes = [c / 10.0 for c in closes]
 
         history = [round(c, round_digits) for c in closes[-14:]]
         last_daily_date = dates[-1] if dates else None
 
-        # 日付整合性を保ちつつ1時間足で最新値を補正（別日付なら末尾追加、同日なら上書き）
         if use_intraday_latest:
             try:
                 intra = yf.Ticker(symbol).history(period="5d", interval="1h", auto_adjust=False)
@@ -478,7 +615,6 @@ def map_hf_label(raw_label: str) -> str:
 
 
 def apply_jp_finance_hybrid(title: str, sent: str, score: float) -> tuple[str, float]:
-    """汎用日本語モデルの金融文脈ズレを明確な市場ワードで補正する"""
     bull_hits = sum(1 for w in JP_BULL_WORDS if w in title)
     bear_hits = sum(1 for w in JP_BEAR_WORDS if w in title)
     if bull_hits > bear_hits:
@@ -550,7 +686,6 @@ def build_market_condition(cards: list[dict], summary: dict) -> dict:
         news_jp = "ニュース中立圏"
         news_en = "NEWS:NEUTRAL"
 
-    # 指標＋AIニュース連動による危険度判定
     if fg_score <= 25 or vix_val >= 30:
         level = "danger"
         rpg_msg = f"きけん！ VIX {vix_val}・きょうふ指数 {fg_score}（{news_jp}）だ！ パニック売りに まきこまれるな！"
@@ -582,11 +717,12 @@ def main() -> None:
     now_dt = datetime.now(JST)
     now_str = now_dt.strftime("%Y-%m-%d %H:%M JST")
     now_iso = now_dt.isoformat(timespec="seconds")
-    print(f"=== MARKET COCKPIT DATA FETCH v3.0 ({now_str}) ===")
+    print(f"=== MARKET COCKPIT DATA FETCH v3.1 ({now_str}) ===")
     prev_data = load_previous_data(OUTPUT_PATH)
 
     print("\n[1/3] マーケット指標を取得中...")
     cards = [
+        build_sp500_card(prev_data),
         build_yf_card(
             "vix", "VIX (恐怖指数)", "^VIX", "", "", "20超で警戒 / 30超で危険",
             prev_data,
