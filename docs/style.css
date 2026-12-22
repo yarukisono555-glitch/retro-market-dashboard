@@ -276,6 +276,7 @@ body.theme-chillout .ctrl-btn,
 body.theme-chillout .ctrl-select,
 body.theme-chillout .filter-btn,
 body.theme-chillout .sim-btn,
+body.theme-chillout .tf-pill,
 body.theme-chillout .freshness-badge,
 body.theme-chillout .news-bias-badge,
 body.theme-chillout .tag-sent,
@@ -660,7 +661,7 @@ body.theme-chillout .msg-cursor {
 }
 
 /* =========================================================
-   ZONE 2: 6指標テレメトリ・グリッド
+   ZONE 2: テレメトリ・グリッド（ワイドカード＋期間切替対応）
    ========================================================= */
 .zone-header {
   display: flex;
@@ -690,18 +691,64 @@ body.theme-chillout .msg-cursor {
   position: relative;
 }
 
+.indicator-card.card-wide {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+}
+
+.indicator-card.has-timeframes {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, border-color 0.2s ease;
+}
+
+.indicator-card.has-timeframes:hover {
+  border-color: var(--accent);
+}
+
+.indicator-card.has-timeframes:active {
+  transform: scale(0.994);
+}
+
 .indicator-card.alert-warn   { border-color: var(--warn); }
 .indicator-card.alert-danger { border-color: var(--danger); }
 
 .card-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .card-label  { font-size: 0.84rem; color: var(--text-muted); font-weight: 700; }
-.card-badges { display: flex; gap: 4px; flex-shrink: 0; }
+.card-badges { display: flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; }
+
+.tf-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tf-pill {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--text-muted);
+  font-family: var(--font-main);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  cursor: pointer;
+  line-height: 1.25;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.tf-pill.active {
+  background: var(--accent);
+  color: #09090d;
+  border-color: var(--accent);
+  font-weight: 700;
+}
 
 .mini-badge {
   font-size: 0.68rem;
@@ -718,13 +765,15 @@ body.theme-chillout .msg-cursor {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .card-value  { font-family: var(--font-num); font-size: 1.46rem; line-height: 1.15; }
+.card-wide .card-value { font-size: 1.78rem; }
 .card-unit   { font-size: 0.78rem; color: var(--text-muted); margin-left: 2px; }
 .card-change { font-size: 0.84rem; font-weight: 700; }
+.card-wide .card-change { font-size: 0.96rem; }
 
 .change-up   { color: var(--bull); }
 .change-down { color: var(--bear); }
@@ -734,6 +783,11 @@ body.theme-chillout .msg-cursor {
   width: 100%;
   height: 42px;
   margin-top: 2px;
+}
+
+.card-wide .card-chart {
+  height: 70px;
+  margin-top: 4px;
 }
 
 .card-chart svg {
@@ -870,9 +924,7 @@ body.theme-chillout .tag-sent.bearish { color: #1f1224; }
   padding-top: 6px;
 }
 
-.sim-details {
-  display: inline-block;
-}
+.sim-details { display: inline-block; }
 
 .sim-summary {
   cursor: pointer;
@@ -921,10 +973,15 @@ body.theme-chillout .tag-sent.bearish { color: #1f1224; }
   .ctrl-btn { flex: 1; font-size: 0.74rem; padding: 6px 4px; text-align: center; }
   .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .indicator-card { padding: 9px 9px; }
+  .indicator-card.card-wide { padding: 11px 11px; }
   .card-label { font-size: 0.74rem; }
   .card-value { font-size: 1.16rem; }
+  .card-wide .card-value { font-size: 1.48rem; }
   .card-change { font-size: 0.74rem; }
+  .card-wide .card-change { font-size: 0.84rem; }
   .card-chart { height: 34px; }
+  .card-wide .card-chart { height: 58px; }
+  .tf-pill { font-size: 0.66rem; padding: 2px 6px; }
   .card-range { font-size: 0.62rem; }
   .card-note { font-size: 0.65rem; }
   .news-link { font-size: 0.85rem; }
