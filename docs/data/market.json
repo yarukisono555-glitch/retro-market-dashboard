@@ -1,28 +1,27 @@
 {
-  "updated_at": "2026-12-22 11:23 JST",
-  "updated_at_iso": "2026-12-22T11:23:51+09:00",
+  "updated_at": "2026-12-23 04:57 JST",
+  "updated_at_iso": "2026-12-23T04:57:15+09:00",
   "market_condition": {
-    "score": 40,
+    "score": 44,
     "label": "FEAR",
-    "level": "warn",
-    "news_bias": "neutral",
-    "news_net": 0.1,
-    "rpg_message": "ちゅうい！ VIX 17.0・きょうふ指数 40（ニュース中立圏）。警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=17.0 / F&G=40 / NEWS:NEUTRAL. DEFENSIVE STANCE ADVISED."
+    "level": "normal",
+    "news_bias": "bullish",
+    "news_net": 0.5,
+    "rpg_message": "VIX 17.55 で 安定している（ニュース強気優勢）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=17.55 / F&G=44 / NEWS:BULLISH. CONDITIONS NOMINAL."
   },
   "cards": [
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 17.0,
+      "value": 17.55,
       "unit": "",
-      "change": -0.39,
+      "change": 0.55,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        18.38,
         18.46,
         21.67,
         23.26,
@@ -35,21 +34,21 @@
         23.77,
         20.38,
         17.39,
-        17.0
+        17.0,
+        17.55
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 5.01,
+      "value": 5.02,
       "unit": "%",
-      "change": 0.03,
+      "change": 0.01,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        5.08,
         5.08,
         5.02,
         5.0,
@@ -62,15 +61,16 @@
         4.89,
         4.97,
         4.98,
-        5.01
+        5.01,
+        5.02
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.73,
+      "value": 161.67,
       "unit": "円",
-      "change": 0.04,
+      "change": -0.02,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -89,20 +89,21 @@
         162.14,
         161.5,
         161.69,
-        161.73
+        161.67
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 61606.0,
+      "value": 61439.0,
       "unit": "",
-      "change": 167.0,
+      "change": 957.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
+        60633.0,
         61610.0,
         59945.0,
         59623.0,
@@ -115,35 +116,34 @@
         58033.0,
         59766.0,
         60482.0,
-        61439.0,
-        61606.0
+        61439.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 40,
+      "value": 44,
       "unit": "/100",
-      "change": 1,
+      "change": 4,
       "change_unit": "",
-      "alert": "warn",
+      "alert": "normal",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        42,
         34,
         31,
         29,
         28,
-        25,
+        24,
         28,
         26,
         24,
         28,
         37,
         44,
-        40,
-        40
+        43,
+        43,
+        44
       ]
     },
     {
@@ -181,91 +181,91 @@
       "bearish": 1
     },
     "jp": {
-      "bullish": 3,
+      "bullish": 5,
       "neutral": 0,
-      "bearish": 2
+      "bearish": 0
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Buffett Named Vanguard for His 90/10 Plan. 2 iShares ETFs Do It for $180 a Year on $500,000",
-      "url": "https://247wallst.com/investing/etf/2026/12/21/buffett-named-vanguard-for-his-90-10-plan-2-ishares-etfs-do-it-for-180-a-year-on-500000/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.95,
-      "published": "12/22 11:03"
-    },
-    {
-      "region": "US",
-      "title": "Here's What I'm Doing to Prepare for the Next Bear Market",
-      "url": "https://www.fool.com/investing/2026/12/21/here-s-what-i-m-doing-to-prepare-for-the-next-bear-market/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.94,
-      "published": "12/22 10:43"
-    },
-    {
-      "region": "US",
-      "title": "U.S. stock futures steady after Wall St rises for 4th consecutive session",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-003856886.html?.tsrc=rss",
+      "title": "Buyers of $1,000 in Deere a Decade Ago Are More Than $3,000 Ahead of the S&P 500, Even After Profit Slipped in 2026",
+      "url": "https://247wallst.com/investing/2026/12/22/buyers-of-1000-in-deere-a-decade-ago-are-more-than-3000-ahead-of-the-sp-500-even-after-profit-slipped-in-2026/?.tsrc=rss",
       "sentiment": "bearish",
+      "score": 0.96,
+      "published": "12/23 04:37"
+    },
+    {
+      "region": "US",
+      "title": "Does RSP Fall Less When The Giants Fall?",
+      "url": "https://www.trefis.com/stock/rsp/articles/637513/does-rsp-fall-less-when-the-giants-fall/2026-12-22?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.66,
+      "published": "12/23 04:29"
+    },
+    {
+      "region": "US",
+      "title": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-cuts-p-500-target-190446557.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.37,
+      "published": "12/23 04:04"
+    },
+    {
+      "region": "US",
+      "title": "Prediction: Investors Who View Bear Markets as Opportunities Will Flourish in 2027",
+      "url": "https://www.fool.com/investing/2026/12/22/prediction-investors-who-view-bear-markets-as-opportunities-will-flourish-in-2027/?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.64,
+      "published": "12/23 03:50"
+    },
+    {
+      "region": "US",
+      "title": "The Best Stock in the S&P 500 This Year Is Up 733%, and It Isn’t an AI Stock",
+      "url": "https://247wallst.com/investing/2026/12/22/the-best-stock-in-the-sp-500-this-year-is-up-733-and-it-isnt-an-ai-stock/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.62,
+      "published": "12/23 03:02"
+    },
+    {
+      "region": "JP",
+      "title": "岩手の日テレ系フジ系 経営統合へ",
+      "url": "https://news.yahoo.co.jp/pickup/6607251?source=rss",
+      "sentiment": "bullish",
+      "score": 0.59,
+      "published": "12/22 22:57"
+    },
+    {
+      "region": "JP",
+      "title": "ソニーグループの本社ビル 売却へ",
+      "url": "https://news.yahoo.co.jp/pickup/6607229?source=rss",
+      "sentiment": "bullish",
+      "score": 0.44,
+      "published": "12/22 19:46"
+    },
+    {
+      "region": "JP",
+      "title": "ダイハツ 軽初の本格HVを投入へ",
+      "url": "https://news.yahoo.co.jp/pickup/6607205?source=rss",
+      "sentiment": "bullish",
+      "score": 0.59,
+      "published": "12/22 17:13"
+    },
+    {
+      "region": "JP",
+      "title": "都市部の「出社回帰」進む 調査",
+      "url": "https://news.yahoo.co.jp/pickup/6607254?source=rss",
+      "sentiment": "bullish",
+      "score": 0.58,
+      "published": "12/22 23:42"
+    },
+    {
+      "region": "JP",
+      "title": "置き配指針巡り波紋 国交省が説明",
+      "url": "https://news.yahoo.co.jp/pickup/6607231?source=rss",
+      "sentiment": "bullish",
       "score": 0.45,
-      "published": "12/22 09:38"
-    },
-    {
-      "region": "US",
-      "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
-      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.8,
-      "published": "12/22 09:17"
-    },
-    {
-      "region": "US",
-      "title": "If a Stock Market Crash Is Coming, Warren Buffett Said This Is the No. 1 Move Investors Should Make",
-      "url": "https://www.fool.com/investing/2026/12/21/if-a-stock-market-crash-is-coming-warren-buffett-said-this-is-the-no-1-move-investors-should-make/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.91,
-      "published": "12/22 07:20"
-    },
-    {
-      "region": "JP",
-      "title": "スーパー玉出運営に39億円を追徴",
-      "url": "https://news.yahoo.co.jp/pickup/6607123?source=rss",
-      "sentiment": "bullish",
-      "score": 0.55,
-      "published": "12/22 07:17"
-    },
-    {
-      "region": "JP",
-      "title": "首都圏の中古マンション価格下落",
-      "url": "https://news.yahoo.co.jp/pickup/6607042?source=rss",
-      "sentiment": "bearish",
-      "score": 0.51,
-      "published": "12/21 12:01"
-    },
-    {
-      "region": "JP",
-      "title": "ランチ代「300円未満」最多 調査",
-      "url": "https://news.yahoo.co.jp/pickup/6607138?source=rss",
-      "sentiment": "bullish",
-      "score": 0.49,
-      "published": "12/22 09:05"
-    },
-    {
-      "region": "JP",
-      "title": "マック サイドサラダなど終了へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607153?source=rss",
-      "sentiment": "bullish",
-      "score": 0.42,
-      "published": "12/22 10:48"
-    },
-    {
-      "region": "JP",
-      "title": "「痛バ」で8万円 推し活費用調査",
-      "url": "https://news.yahoo.co.jp/pickup/6607152?source=rss",
-      "sentiment": "bearish",
-      "score": 0.6,
-      "published": "12/22 11:08"
+      "published": "12/22 20:24"
     }
   ]
 }
