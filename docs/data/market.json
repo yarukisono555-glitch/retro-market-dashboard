@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-23 11:18 JST",
-  "updated_at_iso": "2026-12-23T11:18:43+09:00",
+  "updated_at": "2026-12-24 04:38 JST",
+  "updated_at_iso": "2026-12-24T04:38:14+09:00",
   "market_condition": {
-    "score": 44,
-    "label": "FEAR",
+    "score": 50,
+    "label": "NEUTRAL",
     "level": "normal",
     "news_bias": "neutral",
     "news_net": 0.1,
-    "rpg_message": "VIX 17.35 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=17.35 / F&G=44 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
+    "rpg_message": "VIX 15.86 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=15.86 / F&G=50 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
   },
   "cards": [
     {
       "id": "sp500",
       "label": "S&P 500 (^GSPC)",
-      "value": 7315.88,
+      "value": 7360.04,
       "unit": "",
-      "change": -33.28,
-      "change_pct": -0.45,
+      "change": 10.88,
+      "change_pct": 0.15,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -38,52 +38,40 @@
         7196.6,
         7301.33,
         7349.16,
-        7315.88
+        7360.04
       ],
       "timeframes": {
         "1D": {
           "label": "1日",
           "history": [
-            7310.06,
-            7303.09,
-            7300.43,
-            7318.07,
-            7308.35,
-            7302.52,
-            7299.43,
-            7295.14,
-            7298.35,
-            7298.06,
-            7288.48,
-            7279.1,
-            7289.96,
-            7289.96,
-            7295.04,
-            7303.42,
-            7315.98,
-            7313.84,
-            7307.74,
-            7303.91,
-            7308.33,
-            7303.94,
-            7300.54,
-            7308.14,
-            7312.12,
-            7315.88
+            7346.93,
+            7343.07,
+            7335.45,
+            7321.38,
+            7327.61,
+            7319.54,
+            7323.08,
+            7328.03,
+            7331.01,
+            7330.59,
+            7335.22,
+            7338.91,
+            7349.26,
+            7345.72,
+            7351.08,
+            7356.38,
+            7360.21,
+            7362.43,
+            7358.75,
+            7358.62,
+            7360.04
           ],
-          "change": -33.28,
-          "change_pct": -0.45
+          "change": 10.88,
+          "change_pct": 0.15
         },
         "1W": {
           "label": "1週間",
           "history": [
-            6918.65,
-            6895.34,
-            6928.47,
-            6936.3,
-            6982.68,
-            6989.65,
-            6969.9,
             7128.68,
             7153.64,
             7162.42,
@@ -111,10 +99,16 @@
             7303.42,
             7303.91,
             7308.14,
-            7315.88
+            7315.88,
+            7321.38,
+            7328.03,
+            7338.91,
+            7356.38,
+            7358.62,
+            7360.01
           ],
-          "change": 397.23,
-          "change_pct": 5.74
+          "change": 231.33,
+          "change_pct": 3.25
         },
         "1M": {
           "label": "1ヶ月",
@@ -140,10 +134,10 @@
             7196.6,
             7301.33,
             7349.16,
-            7315.88
+            7360.04
           ],
-          "change": 405.49,
-          "change_pct": 5.87
+          "change": 449.65,
+          "change_pct": 6.51
         },
         "1Y": {
           "label": "1年",
@@ -398,19 +392,19 @@
             7196.6,
             7301.33,
             7349.16,
-            7315.88
+            7360.04
           ],
-          "change": 406.09,
-          "change_pct": 5.88
+          "change": 450.25,
+          "change_pct": 6.52
         }
       }
     },
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 17.35,
+      "value": 15.86,
       "unit": "",
-      "change": 0.35,
+      "change": -1.14,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -429,15 +423,15 @@
         20.38,
         17.39,
         17.0,
-        17.35
+        15.86
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 5.01,
+      "value": 5.03,
       "unit": "%",
-      "change": 0.0,
+      "change": 0.02,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
@@ -456,15 +450,15 @@
         4.97,
         4.98,
         5.01,
-        5.01
+        5.03
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.63,
+      "value": 161.82,
       "unit": "円",
-      "change": -0.06,
+      "change": 0.13,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -483,20 +477,21 @@
         161.5,
         161.69,
         161.69,
-        161.63
+        161.82
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60496.0,
+      "value": 61439.0,
       "unit": "",
-      "change": -943.0,
+      "change": 957.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
+        60633.0,
         61610.0,
         59945.0,
         59623.0,
@@ -509,22 +504,20 @@
         58033.0,
         59766.0,
         60482.0,
-        61439.0,
-        60496.0
+        61439.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 44,
+      "value": 50,
       "unit": "/100",
-      "change": 4,
+      "change": 6,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        34,
         31,
         29,
         28,
@@ -536,8 +529,9 @@
         37,
         44,
         43,
-        44,
-        44
+        49,
+        50,
+        50
       ]
     },
     {
@@ -583,83 +577,83 @@
   "news": [
     {
       "region": "US",
-      "title": "Does HPE Stock's Wild Ride Change Anything?",
-      "url": "https://www.trefis.com/stock/hpe/articles/637504/does-hpe-stock-s-wild-ride-change-anything/2026-12-22?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.87,
-      "published": "12/23 10:55"
-    },
-    {
-      "region": "US",
-      "title": "Strategist picks Chevron & Pfizer for dividends as S&P risks rise",
-      "url": "https://www.thestreet.com/investing/chevron-pfizer-could-offer-income-security-as-sp-500-risks-rise?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.89,
-      "published": "12/23 10:21"
-    },
-    {
-      "region": "US",
-      "title": "U.S. stock futures steady after Wall St declines on AI chip export curbs",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-005801223.html?.tsrc=rss",
+      "title": "Why Did Applied Materials Stock Fall?",
+      "url": "https://www.trefis.com/stock/amat/articles/638082/why-did-applied-materials-stock-fall-2/2026-12-23?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.9,
-      "published": "12/23 09:58"
+      "score": 0.84,
+      "published": "12/24 04:10"
     },
     {
       "region": "US",
-      "title": "Wall Street Expects 15% From the S&P 500 in 2027. Analysts See Double That in These 5 Stocks",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-expects-15-p-004724922.html?.tsrc=rss",
+      "title": "BIV Softened Every Big Stock Fall, At A Cost",
+      "url": "https://www.trefis.com/stock/biv/articles/638102/what-a-slice-of-biv-bond-etf-did-for-stocks/2026-12-23?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.7,
+      "published": "12/24 04:00"
+    },
+    {
+      "region": "US",
+      "title": "What Is Driving Cerebras Stock?",
+      "url": "https://www.trefis.com/stock/cbrs/articles/638070/what-is-driving-cerebras-stock/2026-12-23?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.79,
+      "published": "12/24 03:40"
+    },
+    {
+      "region": "US",
+      "title": "2026’s Best Stock Returned 744%. These 3 Could Lead the Pack in 2027",
+      "url": "https://247wallst.com/investing/2026/12/23/2026s-best-stock-returned-744-these-3-could-lead-the-pack-in-2027/?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.87,
-      "published": "12/23 09:47"
+      "score": 0.84,
+      "published": "12/24 03:38"
     },
     {
       "region": "US",
-      "title": "What Next For e.l.f. Beauty Stock After The Drop?",
-      "url": "https://www.trefis.com/stock/elf/articles/637655/what-next-for-elf-beauty-stock-after-the-drop/2026-12-22?.tsrc=rss",
+      "title": "VYM Yields About 2.4%. This Invesco ETF Yields About 4.8%, Pays Monthly and Owns Only the S&P 500’s Calmest Dividend Stocks",
+      "url": "https://247wallst.com/investing/etf/2026/12/23/vym-yields-about-2-4-this-invesco-etf-yields-about-4-8-pays-monthly-and-owns-only-the-sp-500s-calmest-dividend-stocks/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.86,
-      "published": "12/23 09:38"
+      "score": 0.91,
+      "published": "12/24 03:33"
     },
     {
       "region": "JP",
-      "title": "京成押上線で脱線事故 けが人複数",
-      "url": "https://news.yahoo.co.jp/pickup/6607278?source=rss",
-      "sentiment": "bearish",
-      "score": 0.41,
-      "published": "12/23 10:00"
-    },
-    {
-      "region": "JP",
-      "title": "岩手の日テレ系フジ系 経営統合へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607251?source=rss",
-      "sentiment": "bullish",
-      "score": 0.59,
-      "published": "12/22 22:57"
-    },
-    {
-      "region": "JP",
-      "title": "野村不動産が所得隠し 追徴課税",
-      "url": "https://news.yahoo.co.jp/pickup/6607255?source=rss",
-      "sentiment": "bearish",
-      "score": 0.51,
-      "published": "12/23 06:10"
-    },
-    {
-      "region": "JP",
-      "title": "S&P エヌビディアを1段階格下げ",
-      "url": "https://news.yahoo.co.jp/pickup/6607258?source=rss",
+      "title": "トヨタと日産 提携交渉を開始へ",
+      "url": "https://news.yahoo.co.jp/pickup/6607362?source=rss",
       "sentiment": "bullish",
       "score": 0.53,
-      "published": "12/23 06:30"
+      "published": "12/23 20:02"
     },
     {
       "region": "JP",
-      "title": "ソニーグループの本社ビル 売却へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607229?source=rss",
+      "title": "JR西 全エリアで運賃を値上げへ",
+      "url": "https://news.yahoo.co.jp/pickup/6607374?source=rss",
       "sentiment": "bullish",
-      "score": 0.44,
-      "published": "12/22 19:46"
+      "score": 0.62,
+      "published": "12/23 22:27"
+    },
+    {
+      "region": "JP",
+      "title": "楽天証券の漏えい 顧客5人が提訴",
+      "url": "https://news.yahoo.co.jp/pickup/6607358?source=rss",
+      "sentiment": "bearish",
+      "score": 0.66,
+      "published": "12/23 19:08"
+    },
+    {
+      "region": "JP",
+      "title": "セブン社長 地域別価格の導入検討",
+      "url": "https://news.yahoo.co.jp/pickup/6607341?source=rss",
+      "sentiment": "bullish",
+      "score": 0.47,
+      "published": "12/23 17:53"
+    },
+    {
+      "region": "JP",
+      "title": "ジープ約2万台リコール 発火恐れ",
+      "url": "https://news.yahoo.co.jp/pickup/6607335?source=rss",
+      "sentiment": "bearish",
+      "score": 0.72,
+      "published": "12/23 17:22"
     }
   ]
 }
