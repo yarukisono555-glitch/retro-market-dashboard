@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23 08:31 JST",
-  "updated_at_iso": "2026-12-23T08:31:08+09:00",
+  "updated_at": "2026-12-23 11:18 JST",
+  "updated_at_iso": "2026-12-23T11:18:43+09:00",
   "market_condition": {
     "score": 44,
     "label": "FEAR",
@@ -470,7 +470,6 @@
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        160.58,
         160.93,
         160.74,
         160.33,
@@ -483,21 +482,21 @@
         162.14,
         161.5,
         161.69,
+        161.69,
         161.63
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 61439.0,
+      "value": 60496.0,
       "unit": "",
-      "change": 957.0,
+      "change": -943.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        60633.0,
         61610.0,
         59945.0,
         59623.0,
@@ -510,7 +509,8 @@
         58033.0,
         59766.0,
         60482.0,
-        61439.0
+        61439.0,
+        60496.0
       ]
     },
     {
@@ -570,56 +570,64 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
+      "bullish": 1,
       "neutral": 3,
-      "bearish": 2
+      "bearish": 1
     },
     "jp": {
-      "bullish": 4,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 1
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Why Are Investors Paying A Premium For TKO Stock?",
-      "url": "https://www.trefis.com/stock/tko/articles/637540/why-are-investors-paying-a-premium-for-tko-stock/2026-12-22?.tsrc=rss",
+      "title": "Does HPE Stock's Wild Ride Change Anything?",
+      "url": "https://www.trefis.com/stock/hpe/articles/637504/does-hpe-stock-s-wild-ride-change-anything/2026-12-22?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.87,
-      "published": "12/23 08:07"
+      "published": "12/23 10:55"
     },
     {
       "region": "US",
-      "title": "Update: US Equity Indexes Fall as Semiconductor Manufacturers Slide After House Passes Chips Export Control Legislation",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-fall-semiconductor-223624112.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.97,
-      "published": "12/23 07:36"
-    },
-    {
-      "region": "US",
-      "title": "Here's Why I'm Not Worried About a Bear Market in 2027",
-      "url": "https://www.fool.com/investing/2026/12/22/here-s-why-i-m-not-worried-about-a-bear-market-in-2027/?.tsrc=rss",
+      "title": "Strategist picks Chevron & Pfizer for dividends as S&P risks rise",
+      "url": "https://www.thestreet.com/investing/chevron-pfizer-could-offer-income-security-as-sp-500-risks-rise?.tsrc=rss",
       "sentiment": "neutral",
+      "score": 0.89,
+      "published": "12/23 10:21"
+    },
+    {
+      "region": "US",
+      "title": "U.S. stock futures steady after Wall St declines on AI chip export curbs",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-005801223.html?.tsrc=rss",
+      "sentiment": "bearish",
       "score": 0.9,
-      "published": "12/23 07:20"
+      "published": "12/23 09:58"
     },
     {
       "region": "US",
-      "title": "Teradyne (TER) Dips More Than Broader Market: What You Should Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/teradyne-ter-dips-more-broader-221505143.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.52,
-      "published": "12/23 07:15"
+      "title": "Wall Street Expects 15% From the S&P 500 in 2027. Analysts See Double That in These 5 Stocks",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-expects-15-p-004724922.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.87,
+      "published": "12/23 09:47"
     },
     {
       "region": "US",
-      "title": "Paccar (PCAR) Increases Despite Market Slip: Here's What You Need to Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/paccar-pcar-increases-despite-market-221505002.html?.tsrc=rss",
+      "title": "What Next For e.l.f. Beauty Stock After The Drop?",
+      "url": "https://www.trefis.com/stock/elf/articles/637655/what-next-for-elf-beauty-stock-after-the-drop/2026-12-22?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.8,
-      "published": "12/23 07:15"
+      "score": 0.86,
+      "published": "12/23 09:38"
+    },
+    {
+      "region": "JP",
+      "title": "京成押上線で脱線事故 けが人複数",
+      "url": "https://news.yahoo.co.jp/pickup/6607278?source=rss",
+      "sentiment": "bearish",
+      "score": 0.41,
+      "published": "12/23 10:00"
     },
     {
       "region": "JP",
@@ -652,14 +660,6 @@
       "sentiment": "bullish",
       "score": 0.44,
       "published": "12/22 19:46"
-    },
-    {
-      "region": "JP",
-      "title": "ダイハツ 軽初の本格HVを投入へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607205?source=rss",
-      "sentiment": "bullish",
-      "score": 0.59,
-      "published": "12/22 17:13"
     }
   ]
 }
