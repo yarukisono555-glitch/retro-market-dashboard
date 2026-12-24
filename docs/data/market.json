@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-24 04:38 JST",
-  "updated_at_iso": "2026-12-24T04:38:14+09:00",
+  "updated_at": "2026-12-24 11:37 JST",
+  "updated_at_iso": "2026-12-24T11:37:56+09:00",
   "market_condition": {
-    "score": 50,
+    "score": 49,
     "label": "NEUTRAL",
     "level": "normal",
-    "news_bias": "neutral",
-    "news_net": 0.1,
-    "rpg_message": "VIX 15.86 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=15.86 / F&G=50 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
+    "news_bias": "bullish",
+    "news_net": 0.3,
+    "rpg_message": "VIX 15.68 で 安定している（ニュース強気優勢）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=15.68 / F&G=49 / NEWS:BULLISH. CONDITIONS NOMINAL."
   },
   "cards": [
     {
       "id": "sp500",
       "label": "S&P 500 (^GSPC)",
-      "value": 7360.04,
+      "value": 7378.14,
       "unit": "",
-      "change": 10.88,
-      "change_pct": 0.15,
+      "change": 60.07,
+      "change_pct": 0.82,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -25,7 +25,6 @@
       "wide": true,
       "default_tf": "1D",
       "history": [
-        7405.98,
         7297.07,
         7222.54,
         7257.08,
@@ -38,7 +37,8 @@
         7196.6,
         7301.33,
         7349.16,
-        7360.04
+        7318.07,
+        7378.14
       ],
       "timeframes": {
         "1D": {
@@ -64,10 +64,15 @@
             7362.43,
             7358.75,
             7358.62,
-            7360.04
+            7359.92,
+            7360.99,
+            7364.35,
+            7362.96,
+            7362.26,
+            7378.14
           ],
-          "change": 10.88,
-          "change_pct": 0.15
+          "change": 60.07,
+          "change_pct": 0.82
         },
         "1W": {
           "label": "1週間",
@@ -105,15 +110,15 @@
             7338.91,
             7356.38,
             7358.62,
-            7360.01
+            7362.96,
+            7378.14
           ],
-          "change": 231.33,
-          "change_pct": 3.25
+          "change": 249.46,
+          "change_pct": 3.5
         },
         "1M": {
           "label": "1ヶ月",
           "history": [
-            6910.39,
             7237.17,
             7201.09,
             7182.78,
@@ -134,15 +139,15 @@
             7196.6,
             7301.33,
             7349.16,
-            7360.04
+            7318.07,
+            7378.14
           ],
-          "change": 449.65,
-          "change_pct": 6.51
+          "change": 140.97,
+          "change_pct": 1.95
         },
         "1Y": {
           "label": "1年",
           "history": [
-            6909.79,
             6932.05,
             6929.94,
             6905.74,
@@ -392,25 +397,25 @@
             7196.6,
             7301.33,
             7349.16,
-            7360.04
+            7318.07,
+            7378.14
           ],
-          "change": 450.25,
-          "change_pct": 6.52
+          "change": 446.09,
+          "change_pct": 6.44
         }
       }
     },
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 15.86,
+      "value": 15.68,
       "unit": "",
-      "change": -1.14,
+      "change": -1.67,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        18.46,
         21.67,
         23.26,
         21.83,
@@ -423,7 +428,8 @@
         20.38,
         17.39,
         17.0,
-        15.86
+        17.35,
+        15.68
       ]
     },
     {
@@ -437,7 +443,6 @@
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        5.08,
         5.02,
         5.0,
         5.0,
@@ -450,21 +455,21 @@
         4.97,
         4.98,
         5.01,
+        5.01,
         5.03
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.82,
+      "value": 161.77,
       "unit": "円",
-      "change": 0.13,
+      "change": 0.16,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        160.93,
         160.74,
         160.33,
         160.73,
@@ -477,23 +482,21 @@
         161.5,
         161.69,
         161.69,
-        161.82
+        161.61,
+        161.77
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 61439.0,
+      "value": 60534.0,
       "unit": "",
-      "change": 957.0,
+      "change": 337.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        60633.0,
-        61610.0,
-        59945.0,
         59623.0,
         60012.0,
         59355.0,
@@ -504,15 +507,18 @@
         58033.0,
         59766.0,
         60482.0,
-        61439.0
+        61439.0,
+        61014.0,
+        60197.0,
+        60534.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 50,
+      "value": 49,
       "unit": "/100",
-      "change": 6,
+      "change": 5,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -530,8 +536,8 @@
         44,
         43,
         49,
-        50,
-        50
+        49,
+        49
       ]
     },
     {
@@ -569,51 +575,51 @@
       "bearish": 1
     },
     "jp": {
-      "bullish": 3,
+      "bullish": 4,
       "neutral": 0,
-      "bearish": 2
+      "bearish": 1
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Why Did Applied Materials Stock Fall?",
-      "url": "https://www.trefis.com/stock/amat/articles/638082/why-did-applied-materials-stock-fall-2/2026-12-23?.tsrc=rss",
+      "title": "Does FDL Protect Your Stocks In A Crash?",
+      "url": "https://www.trefis.com/stock/fdl/articles/638098/fdl-dividend-etf-vs-the-s-p-500-in-big-falls/2026-12-23?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.85,
+      "published": "12/24 07:58"
+    },
+    {
+      "region": "US",
+      "title": "Why Did SharkNinja Stock Fall?",
+      "url": "https://www.trefis.com/stock/sn/articles/638073/why-did-sharkninja-stock-fall/2026-12-23?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.84,
-      "published": "12/24 04:10"
+      "score": 0.61,
+      "published": "12/24 07:52"
     },
     {
       "region": "US",
-      "title": "BIV Softened Every Big Stock Fall, At A Cost",
-      "url": "https://www.trefis.com/stock/biv/articles/638102/what-a-slice-of-biv-bond-etf-did-for-stocks/2026-12-23?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.7,
-      "published": "12/24 04:00"
-    },
-    {
-      "region": "US",
-      "title": "What Is Driving Cerebras Stock?",
-      "url": "https://www.trefis.com/stock/cbrs/articles/638070/what-is-driving-cerebras-stock/2026-12-23?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.79,
-      "published": "12/24 03:40"
-    },
-    {
-      "region": "US",
-      "title": "2026’s Best Stock Returned 744%. These 3 Could Lead the Pack in 2027",
-      "url": "https://247wallst.com/investing/2026/12/23/2026s-best-stock-returned-744-these-3-could-lead-the-pack-in-2027/?.tsrc=rss",
+      "title": "Update: Wall Street Advances Following US-China Trade Truce Extension",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-advances-following-us-214531400.html?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.84,
-      "published": "12/24 03:38"
+      "score": 0.7,
+      "published": "12/24 06:45"
     },
     {
       "region": "US",
-      "title": "VYM Yields About 2.4%. This Invesco ETF Yields About 4.8%, Pays Monthly and Owns Only the S&P 500’s Calmest Dividend Stocks",
-      "url": "https://247wallst.com/investing/etf/2026/12/23/vym-yields-about-2-4-this-invesco-etf-yields-about-4-8-pays-monthly-and-owns-only-the-sp-500s-calmest-dividend-stocks/?.tsrc=rss",
+      "title": "How major US stock indexes fared Wednesday 12/23/2026",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213131036.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.91,
-      "published": "12/24 03:33"
+      "score": 0.52,
+      "published": "12/24 06:31"
+    },
+    {
+      "region": "US",
+      "title": "Nvidia Now Trades at 15 Times Earnings, Below the S&P 500. Is It a No-Brainer Buy?",
+      "url": "https://www.fool.com/investing/2026/12/23/nvidia-now-trades-at-15-times-earnings-below-the-s-and-p-500-is-it-a-no-brainer-buy/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.58,
+      "published": "12/24 06:04"
     },
     {
       "region": "JP",
@@ -633,6 +639,14 @@
     },
     {
       "region": "JP",
+      "title": "岩手の民放2社が経営統合 狙いは",
+      "url": "https://news.yahoo.co.jp/pickup/6607399?source=rss",
+      "sentiment": "bullish",
+      "score": 0.45,
+      "published": "12/24 08:58"
+    },
+    {
+      "region": "JP",
       "title": "楽天証券の漏えい 顧客5人が提訴",
       "url": "https://news.yahoo.co.jp/pickup/6607358?source=rss",
       "sentiment": "bearish",
@@ -646,14 +660,6 @@
       "sentiment": "bullish",
       "score": 0.47,
       "published": "12/23 17:53"
-    },
-    {
-      "region": "JP",
-      "title": "ジープ約2万台リコール 発火恐れ",
-      "url": "https://news.yahoo.co.jp/pickup/6607335?source=rss",
-      "sentiment": "bearish",
-      "score": 0.72,
-      "published": "12/23 17:22"
     }
   ]
 }
