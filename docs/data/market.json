@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-24 11:37 JST",
-  "updated_at_iso": "2026-12-24T11:37:56+09:00",
+  "updated_at": "2026-12-25 04:34 JST",
+  "updated_at_iso": "2026-12-25T04:34:24+09:00",
   "market_condition": {
-    "score": 49,
+    "score": 54,
     "label": "NEUTRAL",
     "level": "normal",
     "news_bias": "bullish",
-    "news_net": 0.3,
-    "rpg_message": "VIX 15.68 で 安定している（ニュース強気優勢）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=15.68 / F&G=49 / NEWS:BULLISH. CONDITIONS NOMINAL."
+    "news_net": 0.4,
+    "rpg_message": "VIX 14.82 で 安定している（ニュース強気優勢）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=14.82 / F&G=54 / NEWS:BULLISH. CONDITIONS NOMINAL."
   },
   "cards": [
     {
       "id": "sp500",
       "label": "S&P 500 (^GSPC)",
-      "value": 7378.14,
+      "value": 7432.9,
       "unit": "",
-      "change": 60.07,
-      "change_pct": 0.82,
+      "change": 54.46,
+      "change_pct": 0.74,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -25,7 +25,6 @@
       "wide": true,
       "default_tf": "1D",
       "history": [
-        7297.07,
         7222.54,
         7257.08,
         7258.07,
@@ -38,52 +37,34 @@
         7301.33,
         7349.16,
         7318.07,
-        7378.14
+        7378.44,
+        7432.9
       ],
       "timeframes": {
         "1D": {
           "label": "1日",
           "history": [
-            7346.93,
-            7343.07,
-            7335.45,
-            7321.38,
-            7327.61,
-            7319.54,
-            7323.08,
-            7328.03,
-            7331.01,
-            7330.59,
-            7335.22,
-            7338.91,
-            7349.26,
-            7345.72,
-            7351.08,
-            7356.38,
-            7360.21,
-            7362.43,
-            7358.75,
-            7358.62,
-            7359.92,
-            7360.99,
-            7364.35,
-            7362.96,
-            7362.26,
-            7378.14
+            7419.34,
+            7420.75,
+            7431.22,
+            7429.92,
+            7432.19,
+            7431.32,
+            7433.33,
+            7434.83,
+            7425.79,
+            7430.35,
+            7429.24,
+            7434.76,
+            7422.46,
+            7432.9
           ],
-          "change": 60.07,
-          "change_pct": 0.82
+          "change": 54.46,
+          "change_pct": 0.74
         },
         "1W": {
           "label": "1週間",
           "history": [
-            7128.68,
-            7153.64,
-            7162.42,
-            7185.05,
-            7170.92,
-            7194.55,
-            7198.04,
             7248.43,
             7293.9,
             7312.7,
@@ -111,15 +92,18 @@
             7356.38,
             7358.62,
             7362.96,
-            7378.14
+            7378.14,
+            7429.92,
+            7434.83,
+            7434.76,
+            7432.9
           ],
-          "change": 249.46,
-          "change_pct": 3.5
+          "change": 184.47,
+          "change_pct": 2.54
         },
         "1M": {
           "label": "1ヶ月",
           "history": [
-            7237.17,
             7201.09,
             7182.78,
             7297.49,
@@ -140,15 +124,15 @@
             7301.33,
             7349.16,
             7318.07,
-            7378.14
+            7378.44,
+            7432.9
           ],
-          "change": 140.97,
-          "change_pct": 1.95
+          "change": 231.81,
+          "change_pct": 3.22
         },
         "1Y": {
           "label": "1年",
           "history": [
-            6932.05,
             6929.94,
             6905.74,
             6896.24,
@@ -398,25 +382,25 @@
             7301.33,
             7349.16,
             7318.07,
-            7378.14
+            7378.44,
+            7432.9
           ],
-          "change": 446.09,
-          "change_pct": 6.44
+          "change": 502.96,
+          "change_pct": 7.26
         }
       }
     },
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 15.68,
+      "value": 14.82,
       "unit": "",
-      "change": -1.67,
+      "change": -0.86,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        21.67,
         23.26,
         21.83,
         20.73,
@@ -429,7 +413,8 @@
         17.39,
         17.0,
         17.35,
-        15.68
+        15.68,
+        14.82
       ]
     },
     {
@@ -437,13 +422,12 @@
       "label": "US 10Y 利回り",
       "value": 5.03,
       "unit": "%",
-      "change": 0.02,
+      "change": 0.0,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        5.02,
         5.0,
         5.0,
         4.94,
@@ -456,15 +440,16 @@
         4.98,
         5.01,
         5.01,
+        5.03,
         5.03
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.77,
+      "value": 161.92,
       "unit": "円",
-      "change": 0.16,
+      "change": 0.31,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -483,20 +468,21 @@
         161.69,
         161.69,
         161.61,
-        161.77
+        161.92
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60534.0,
+      "value": 60197.0,
       "unit": "",
-      "change": 337.0,
+      "change": -817.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
+        59945.0,
         59623.0,
         60012.0,
         59355.0,
@@ -509,14 +495,13 @@
         60482.0,
         61439.0,
         61014.0,
-        60197.0,
-        60534.0
+        60197.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 49,
+      "value": 54,
       "unit": "/100",
       "change": 5,
       "change_unit": "",
@@ -524,7 +509,6 @@
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        31,
         29,
         28,
         24,
@@ -536,8 +520,9 @@
         44,
         43,
         49,
-        49,
-        49
+        52,
+        54,
+        54
       ]
     },
     {
@@ -571,71 +556,79 @@
   "news_summary": {
     "us": {
       "bullish": 1,
-      "neutral": 3,
-      "bearish": 1
+      "neutral": 2,
+      "bearish": 2
     },
     "jp": {
-      "bullish": 4,
+      "bullish": 5,
       "neutral": 0,
-      "bearish": 1
+      "bearish": 0
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Does FDL Protect Your Stocks In A Crash?",
-      "url": "https://www.trefis.com/stock/fdl/articles/638098/fdl-dividend-etf-vs-the-s-p-500-in-big-falls/2026-12-23?.tsrc=rss",
+      "title": "With a year-end rally in sight, what's in store for markets this January?",
+      "url": "https://finance.yahoo.com/video/with-a-year-end-rally-in-sight-whats-in-store-for-markets-this-january-181947763.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.85,
-      "published": "12/24 07:58"
+      "score": 0.89,
+      "published": "12/25 03:19"
     },
     {
       "region": "US",
-      "title": "Why Did SharkNinja Stock Fall?",
-      "url": "https://www.trefis.com/stock/sn/articles/638073/why-did-sharkninja-stock-fall/2026-12-23?.tsrc=rss",
+      "title": "Investors feel holiday cheer, but how long will the good times last?",
+      "url": "https://www.cbsnews.com/news/2027-stock-market-forecast-ai-risks/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.89,
+      "published": "12/25 04:20"
+    },
+    {
+      "region": "US",
+      "title": "Stocks Climb in Shortened Session as Markets Continue Year-End Rally",
+      "url": "https://www.ibtimes.com/us-stocks-rise-china-trade-truce-extension-3811286?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.61,
-      "published": "12/24 07:52"
+      "score": 0.73,
+      "published": "12/25 04:02"
     },
     {
       "region": "US",
-      "title": "Update: Wall Street Advances Following US-China Trade Truce Extension",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-advances-following-us-214531400.html?.tsrc=rss",
+      "title": "S&P 500 Posts Weekly Gain Amid Broad Climb Led by Energy",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-posts-weekly-gain-184506478.html?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.7,
-      "published": "12/24 06:45"
+      "score": 0.91,
+      "published": "12/25 03:45"
     },
     {
       "region": "US",
-      "title": "How major US stock indexes fared Wednesday 12/23/2026",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213131036.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.52,
-      "published": "12/24 06:31"
-    },
-    {
-      "region": "US",
-      "title": "Nvidia Now Trades at 15 Times Earnings, Below the S&P 500. Is It a No-Brainer Buy?",
-      "url": "https://www.fool.com/investing/2026/12/23/nvidia-now-trades-at-15-times-earnings-below-the-s-and-p-500-is-it-a-no-brainer-buy/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.58,
-      "published": "12/24 06:04"
+      "title": "S&P 500, chip stocks slip as Trump says he will sign chip export bill",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-chip-stocks-slip-183513972.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.96,
+      "published": "12/25 03:35"
     },
     {
       "region": "JP",
-      "title": "トヨタと日産 提携交渉を開始へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607362?source=rss",
+      "title": "京成押上線 25日か26日再開目指す",
+      "url": "https://news.yahoo.co.jp/pickup/6607478?source=rss",
       "sentiment": "bullish",
-      "score": 0.53,
-      "published": "12/23 20:02"
+      "score": 0.45,
+      "published": "12/24 21:04"
     },
     {
       "region": "JP",
-      "title": "JR西 全エリアで運賃を値上げへ",
-      "url": "https://news.yahoo.co.jp/pickup/6607374?source=rss",
+      "title": "ホンダ 日産に資本提携含め打診",
+      "url": "https://news.yahoo.co.jp/pickup/6607455?source=rss",
       "sentiment": "bullish",
-      "score": 0.62,
-      "published": "12/23 22:27"
+      "score": 0.44,
+      "published": "12/24 17:44"
+    },
+    {
+      "region": "JP",
+      "title": "ゆうちょ銀と信金がATM提携へ",
+      "url": "https://news.yahoo.co.jp/pickup/6607414?source=rss",
+      "sentiment": "bullish",
+      "score": 0.63,
+      "published": "12/24 11:53"
     },
     {
       "region": "JP",
@@ -647,19 +640,11 @@
     },
     {
       "region": "JP",
-      "title": "楽天証券の漏えい 顧客5人が提訴",
-      "url": "https://news.yahoo.co.jp/pickup/6607358?source=rss",
-      "sentiment": "bearish",
-      "score": 0.66,
-      "published": "12/23 19:08"
-    },
-    {
-      "region": "JP",
-      "title": "セブン社長 地域別価格の導入検討",
-      "url": "https://news.yahoo.co.jp/pickup/6607341?source=rss",
+      "title": "ラジオ局に公取勧告 会長は堀江氏",
+      "url": "https://news.yahoo.co.jp/pickup/6607470?source=rss",
       "sentiment": "bullish",
-      "score": 0.47,
-      "published": "12/23 17:53"
+      "score": 0.51,
+      "published": "12/24 19:58"
     }
   ]
 }
