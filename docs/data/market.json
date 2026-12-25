@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-25 04:34 JST",
-  "updated_at_iso": "2026-12-25T04:34:24+09:00",
+  "updated_at": "2026-12-25 11:35 JST",
+  "updated_at_iso": "2026-12-25T11:35:09+09:00",
   "market_condition": {
     "score": 54,
     "label": "NEUTRAL",
     "level": "normal",
     "news_bias": "bullish",
-    "news_net": 0.4,
+    "news_net": 0.2,
     "rpg_message": "VIX 14.82 で 安定している（ニュース強気優勢）！ 落ち着いて 相場を 観察しよう。",
     "matrix_message": "[SYS_OK] VIX=14.82 / F&G=54 / NEWS:BULLISH. CONDITIONS NOMINAL."
   },
@@ -95,11 +95,10 @@
             7378.14,
             7429.92,
             7434.83,
-            7434.76,
-            7432.9
+            7434.76
           ],
-          "change": 184.47,
-          "change_pct": 2.54
+          "change": 186.33,
+          "change_pct": 2.57
         },
         "1M": {
           "label": "1ヶ月",
@@ -447,15 +446,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.92,
+      "value": 161.86,
       "unit": "円",
-      "change": 0.31,
+      "change": 0.05,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        160.74,
         160.33,
         160.73,
         161.09,
@@ -468,22 +466,21 @@
         161.69,
         161.69,
         161.61,
-        161.92
+        161.81,
+        161.86
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60197.0,
+      "value": 60357.0,
       "unit": "",
-      "change": -817.0,
+      "change": -258.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        59945.0,
-        59623.0,
         60012.0,
         59355.0,
         59814.0,
@@ -495,7 +492,9 @@
         60482.0,
         61439.0,
         61014.0,
-        60197.0
+        60197.0,
+        60615.0,
+        60357.0
       ]
     },
     {
@@ -555,56 +554,64 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
+      "bullish": 2,
       "neutral": 2,
-      "bearish": 2
+      "bearish": 1
     },
     "jp": {
-      "bullish": 5,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 0
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "With a year-end rally in sight, what's in store for markets this January?",
-      "url": "https://finance.yahoo.com/video/with-a-year-end-rally-in-sight-whats-in-store-for-markets-this-january-181947763.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.89,
-      "published": "12/25 03:19"
-    },
-    {
-      "region": "US",
-      "title": "Investors feel holiday cheer, but how long will the good times last?",
-      "url": "https://www.cbsnews.com/news/2027-stock-market-forecast-ai-risks/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.89,
-      "published": "12/25 04:20"
-    },
-    {
-      "region": "US",
-      "title": "Stocks Climb in Shortened Session as Markets Continue Year-End Rally",
-      "url": "https://www.ibtimes.com/us-stocks-rise-china-trade-truce-extension-3811286?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.73,
-      "published": "12/25 04:02"
-    },
-    {
-      "region": "US",
-      "title": "S&P 500 Posts Weekly Gain Amid Broad Climb Led by Energy",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-posts-weekly-gain-184506478.html?.tsrc=rss",
+      "title": "Fidelity Survey Shows Americans Are Bullish on the Stock Market for 2027",
+      "url": "https://www.fool.com/investing/2026/12/24/fidelity-survey-shows-americans-are-bullish-on-the-stock-market-for-2027/?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.91,
-      "published": "12/25 03:45"
+      "score": 0.69,
+      "published": "12/25 10:05"
     },
     {
       "region": "US",
-      "title": "S&P 500, chip stocks slip as Trump says he will sign chip export bill",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-chip-stocks-slip-183513972.html?.tsrc=rss",
+      "title": "The Weekly Bond Spread: Sticky Inflation Keeps Treasuries Boxed In This Week As Fed Rate-Hike Bets Hold Firm",
+      "url": "https://stocktwits.com/news-articles/markets/equity/the-weekly-bond-spread-sticky-inflation-keeps-treasuries-boxed-in-this-week-as-fed-rate-hike-bets-hold-firm/cNdN1JlRaJv?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.96,
-      "published": "12/25 03:35"
+      "score": 0.92,
+      "published": "12/25 09:22"
+    },
+    {
+      "region": "US",
+      "title": "S&P 500 Gains For Second Straight Week As Investors Brace For Year-End Rally — SPCX, MRNA, ANT, BE, VKTX In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-gains-for-second-straight-week-as-investors-brace-for-year-end-rally-spcx-mrna-ant-be-vktx-in-focus/cNdlBNYRaJH?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.73,
+      "published": "12/25 08:48"
+    },
+    {
+      "region": "US",
+      "title": "Rithm (RITM) Exceeds Market Returns: Some Facts to Consider",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/rithm-ritm-exceeds-market-returns-221504588.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.94,
+      "published": "12/25 07:15"
+    },
+    {
+      "region": "US",
+      "title": "Annaly Capital Management (NLY) Exceeds Market Returns: Some Facts to Consider",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/annaly-capital-management-nly-exceeds-221504288.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.93,
+      "published": "12/25 07:15"
+    },
+    {
+      "region": "JP",
+      "title": "電通過労自殺11年 問題の風化懸念",
+      "url": "https://news.yahoo.co.jp/pickup/6607494?source=rss",
+      "sentiment": "bearish",
+      "score": 0.47,
+      "published": "12/25 06:16"
     },
     {
       "region": "JP",
@@ -616,6 +623,14 @@
     },
     {
       "region": "JP",
+      "title": "ファストリ初任給40万円 27年入社",
+      "url": "https://news.yahoo.co.jp/pickup/6607522?source=rss",
+      "sentiment": "bullish",
+      "score": 0.59,
+      "published": "12/25 09:32"
+    },
+    {
+      "region": "JP",
       "title": "ホンダ 日産に資本提携含め打診",
       "url": "https://news.yahoo.co.jp/pickup/6607455?source=rss",
       "sentiment": "bullish",
@@ -624,27 +639,11 @@
     },
     {
       "region": "JP",
-      "title": "ゆうちょ銀と信金がATM提携へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607414?source=rss",
-      "sentiment": "bullish",
-      "score": 0.63,
-      "published": "12/24 11:53"
-    },
-    {
-      "region": "JP",
-      "title": "岩手の民放2社が経営統合 狙いは",
-      "url": "https://news.yahoo.co.jp/pickup/6607399?source=rss",
-      "sentiment": "bullish",
-      "score": 0.45,
-      "published": "12/24 08:58"
-    },
-    {
-      "region": "JP",
-      "title": "ラジオ局に公取勧告 会長は堀江氏",
-      "url": "https://news.yahoo.co.jp/pickup/6607470?source=rss",
-      "sentiment": "bullish",
-      "score": 0.51,
-      "published": "12/24 19:58"
+      "title": "電車内「編み物」賛否 JR東回答",
+      "url": "https://news.yahoo.co.jp/pickup/6607535?source=rss",
+      "sentiment": "bearish",
+      "score": 0.43,
+      "published": "12/25 11:31"
     }
   ]
 }
