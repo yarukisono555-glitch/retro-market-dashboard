@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-26 04:22 JST",
-  "updated_at_iso": "2026-12-26T04:22:09+09:00",
+  "updated_at": "2026-12-28 11:09 JST",
+  "updated_at_iso": "2026-12-28T11:09:08+09:00",
   "market_condition": {
     "score": 54,
     "label": "NEUTRAL",
     "level": "normal",
-    "news_bias": "bullish",
-    "news_net": 0.4,
-    "rpg_message": "VIX 14.82 で 安定している（ニュース強気優勢）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=14.82 / F&G=54 / NEWS:BULLISH. CONDITIONS NOMINAL."
+    "news_bias": "bearish",
+    "news_net": -0.2,
+    "rpg_message": "VIX 14.82 で 安定している（ニュース弱気優勢）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=14.82 / F&G=54 / NEWS:BEARISH. CONDITIONS NOMINAL."
   },
   "cards": [
     {
@@ -446,9 +446,9 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 161.8,
+      "value": 162.18,
       "unit": "円",
-      "change": -0.01,
+      "change": 0.37,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -467,22 +467,20 @@
         161.69,
         161.61,
         161.81,
-        161.8
+        162.18
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60615.0,
+      "value": 60015.0,
       "unit": "",
-      "change": 418.0,
+      "change": -230.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        59623.0,
-        60012.0,
         59355.0,
         59814.0,
         57565.0,
@@ -494,7 +492,9 @@
         61439.0,
         61014.0,
         60197.0,
-        60615.0
+        60615.0,
+        60245.0,
+        60015.0
       ]
     },
     {
@@ -554,96 +554,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 2,
-      "neutral": 2,
-      "bearish": 1
+      "bullish": 1,
+      "neutral": 4,
+      "bearish": 0
     },
     "jp": {
-      "bullish": 4,
+      "bullish": 1,
       "neutral": 0,
-      "bearish": 1
+      "bearish": 4
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows",
-      "url": "https://247wallst.com/investing/2026/12/25/strategist-warns-the-sp-500-could-fall-15-back-to-its-march-lows/?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.97,
-      "published": "12/26 03:32"
-    },
-    {
-      "region": "US",
-      "title": "Here’s Why Did Parnassus Investments Exited Marsh & McLennan (MRSH) Despite Rebound",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/why-did-parnassus-investments-exited-150408955.html?.tsrc=rss",
+      "title": "S&P 500's Christmas Rally Shares One Uncomfortable Trait With 2008",
+      "url": "https://beincrypto.com/sp-500-rebound-history-2027-catch/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.94,
-      "published": "12/26 00:04"
-    },
-    {
-      "region": "US",
-      "title": "Procter & Gamble (PG) Struggled to Accelerate Sales Despite Price Increases",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/procter-gamble-pg-struggled-accelerate-150126289.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.91,
-      "published": "12/26 00:01"
-    },
-    {
-      "region": "US",
-      "title": "Strong Execution and Market Share Expansion Position TJX Companies (TJX) for Long-Term Growth",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/strong-execution-market-share-expansion-145848996.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.94,
-      "published": "12/25 23:58"
-    },
-    {
-      "region": "US",
-      "title": "Why Does Parnassus See Waste Management (WM) as an Increasingly Attractive Buying Opportunity?",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/why-does-parnassus-see-waste-145202846.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.86,
-      "published": "12/25 23:52"
-    },
-    {
-      "region": "JP",
-      "title": "ホンダ 日産に少額出資を検討",
-      "url": "https://news.yahoo.co.jp/pickup/6607612?source=rss",
-      "sentiment": "bullish",
-      "score": 0.5,
-      "published": "12/25 22:02"
-    },
-    {
-      "region": "JP",
-      "title": "大手冬ボーナス 平均104万9千円",
-      "url": "https://news.yahoo.co.jp/pickup/6607579?source=rss",
-      "sentiment": "bullish",
-      "score": 0.62,
-      "published": "12/25 17:28"
-    },
-    {
-      "region": "JP",
-      "title": "「万博EVバス」190台を廃棄方針",
-      "url": "https://news.yahoo.co.jp/pickup/6607573?source=rss",
-      "sentiment": "bullish",
       "score": 0.48,
-      "published": "12/25 16:33"
+      "published": "12/28 08:00"
     },
     {
-      "region": "JP",
-      "title": "バルミューダ 北米での販売休止へ",
-      "url": "https://news.yahoo.co.jp/pickup/6607608?source=rss",
+      "region": "US",
+      "title": "The S&P 500 Made All Its 2026 Gains While Most Investors Slept",
+      "url": "https://beincrypto.com/sp500-overnight-gains-stock-market-2026/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.42,
-      "published": "12/25 21:06"
+      "score": 0.64,
+      "published": "12/28 06:53"
+    },
+    {
+      "region": "US",
+      "title": "Will the S&P 500 End 2026 as a \"Bad\" Year, or a \"Normal\" Year? History Shows 1 Important Lesson for Investors.",
+      "url": "https://www.fool.com/investing/2026/12/27/will-the-s-and-p-500-end-2026-as-a-bad-year-or-a-normal-year-history-shows-1-important-lesson-for-investors/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.82,
+      "published": "12/28 06:50"
+    },
+    {
+      "region": "US",
+      "title": "5 Smartest Consumer Stocks to Buy as Tech Stocks Stumble",
+      "url": "https://finance.yahoo.com/news/5-smartest-consumer-stocks-buy-191609991.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.85,
+      "published": "12/28 04:16"
+    },
+    {
+      "region": "US",
+      "title": "Fed Minutes, Santa Rally and Other Key Things to Watch this Week",
+      "url": "https://www.barchart.com/story/news/9447521/fed-minutes-santa-rally-and-other-key-things-to-watch-this-week?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.93,
+      "published": "12/28 03:00"
     },
     {
       "region": "JP",
-      "title": "「長崎造船所」の名称廃止を検討",
-      "url": "https://news.yahoo.co.jp/pickup/6607607?source=rss",
+      "title": "三井住友FG 印大手銀の買収検討",
+      "url": "https://news.yahoo.co.jp/pickup/6607844?source=rss",
+      "sentiment": "bullish",
+      "score": 0.51,
+      "published": "12/27 22:41"
+    },
+    {
+      "region": "JP",
+      "title": "民泊なぜ「公害」に 研究員が解説",
+      "url": "https://news.yahoo.co.jp/pickup/6607874?source=rss",
       "sentiment": "bearish",
-      "score": 0.55,
-      "published": "12/25 21:06"
+      "score": 0.42,
+      "published": "12/28 08:48"
+    },
+    {
+      "region": "JP",
+      "title": "ブドウ食べ尽くされ シカ被害深刻",
+      "url": "https://news.yahoo.co.jp/pickup/6607837?source=rss",
+      "sentiment": "bearish",
+      "score": 0.7,
+      "published": "12/27 21:59"
+    },
+    {
+      "region": "JP",
+      "title": "ベランダない家 理由は「動線」",
+      "url": "https://news.yahoo.co.jp/pickup/6607786?source=rss",
+      "sentiment": "bearish",
+      "score": 0.41,
+      "published": "12/27 14:52"
+    },
+    {
+      "region": "JP",
+      "title": "「あけおめ退職」の連鎖 どう防ぐ",
+      "url": "https://news.yahoo.co.jp/pickup/6607785?source=rss",
+      "sentiment": "bearish",
+      "score": 0.4,
+      "published": "12/27 14:38"
     }
   ]
 }
