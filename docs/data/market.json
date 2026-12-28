@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-28 11:09 JST",
-  "updated_at_iso": "2026-12-28T11:09:08+09:00",
+  "updated_at": "2026-12-29 07:53 JST",
+  "updated_at_iso": "2026-12-29T07:53:59+09:00",
   "market_condition": {
-    "score": 54,
+    "score": 52,
     "label": "NEUTRAL",
-    "level": "normal",
+    "level": "warn",
     "news_bias": "bearish",
     "news_net": -0.2,
-    "rpg_message": "VIX 14.82 で 安定している（ニュース弱気優勢）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=14.82 / F&G=54 / NEWS:BEARISH. CONDITIONS NOMINAL."
+    "rpg_message": "ちゅうい！ VIX 15.43・きょうふ指数 52（ニュース弱気優勢）。警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=15.43 / F&G=52 / NEWS:BEARISH. DEFENSIVE STANCE ADVISED."
   },
   "cards": [
     {
       "id": "sp500",
       "label": "S&P 500 (^GSPC)",
-      "value": 7432.9,
+      "value": 7419.22,
       "unit": "",
-      "change": 54.46,
-      "change_pct": 0.74,
+      "change": -11.71,
+      "change_pct": -0.16,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -25,7 +25,6 @@
       "wide": true,
       "default_tf": "1D",
       "history": [
-        7222.54,
         7257.08,
         7258.07,
         7046.57,
@@ -38,40 +37,46 @@
         7349.16,
         7318.07,
         7378.44,
-        7432.9
+        7430.93,
+        7419.22
       ],
       "timeframes": {
         "1D": {
           "label": "1日",
           "history": [
-            7419.34,
-            7420.75,
-            7431.22,
-            7429.92,
-            7432.19,
-            7431.32,
-            7433.33,
-            7434.83,
-            7425.79,
-            7430.35,
-            7429.24,
-            7434.76,
-            7422.46,
-            7432.9
+            7380.93,
+            7391.39,
+            7406.75,
+            7404.83,
+            7393.49,
+            7391.88,
+            7393.45,
+            7394.74,
+            7398.58,
+            7408.08,
+            7405.86,
+            7405.36,
+            7403.23,
+            7402.96,
+            7404.75,
+            7410.63,
+            7416.75,
+            7412.64,
+            7412.72,
+            7418.85,
+            7418.89,
+            7415.7,
+            7419.45,
+            7417.67,
+            7414.93,
+            7419.22
           ],
-          "change": 54.46,
-          "change_pct": 0.74
+          "change": -11.71,
+          "change_pct": -0.16
         },
         "1W": {
           "label": "1週間",
           "history": [
-            7248.43,
-            7293.9,
-            7312.7,
-            7295.28,
-            7294.29,
-            7298.31,
-            7302.84,
             7339.17,
             7339.61,
             7325.78,
@@ -95,15 +100,21 @@
             7378.14,
             7429.92,
             7434.83,
-            7434.76
+            7434.76,
+            7404.83,
+            7394.74,
+            7405.36,
+            7410.63,
+            7418.85,
+            7417.67,
+            7419.22
           ],
-          "change": 186.33,
-          "change_pct": 2.57
+          "change": 80.05,
+          "change_pct": 1.09
         },
         "1M": {
           "label": "1ヶ月",
           "history": [
-            7201.09,
             7182.78,
             7297.49,
             7344.73,
@@ -124,15 +135,15 @@
             7349.16,
             7318.07,
             7378.44,
-            7432.9
+            7430.93,
+            7419.22
           ],
-          "change": 231.81,
-          "change_pct": 3.22
+          "change": 236.44,
+          "change_pct": 3.29
         },
         "1Y": {
           "label": "1年",
           "history": [
-            6929.94,
             6905.74,
             6896.24,
             6845.5,
@@ -382,25 +393,25 @@
             7349.16,
             7318.07,
             7378.44,
-            7432.9
+            7430.93,
+            7419.22
           ],
-          "change": 502.96,
-          "change_pct": 7.26
+          "change": 513.48,
+          "change_pct": 7.44
         }
       }
     },
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 14.82,
+      "value": 15.43,
       "unit": "",
-      "change": -0.86,
+      "change": 0.61,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        23.26,
         21.83,
         20.73,
         26.23,
@@ -413,21 +424,21 @@
         17.0,
         17.35,
         15.68,
-        14.82
+        14.82,
+        15.43
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 5.03,
+      "value": 5.04,
       "unit": "%",
-      "change": 0.0,
+      "change": 0.01,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        5.0,
         5.0,
         4.94,
         4.93,
@@ -440,15 +451,16 @@
         5.01,
         5.01,
         5.03,
-        5.03
+        5.03,
+        5.04
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.18,
+      "value": 162.66,
       "unit": "円",
-      "change": 0.37,
+      "change": 0.85,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -467,20 +479,21 @@
         161.69,
         161.61,
         161.81,
-        162.18
+        162.66
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60015.0,
+      "value": 60245.0,
       "unit": "",
-      "change": -230.0,
+      "change": -370.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
+        60012.0,
         59355.0,
         59814.0,
         57565.0,
@@ -493,22 +506,20 @@
         61014.0,
         60197.0,
         60615.0,
-        60245.0,
-        60015.0
+        60245.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 54,
+      "value": 52,
       "unit": "/100",
-      "change": 5,
+      "change": -2,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        29,
         28,
         24,
         28,
@@ -520,8 +531,9 @@
         43,
         49,
         52,
-        54,
-        54
+        52,
+        52,
+        52
       ]
     },
     {
@@ -554,96 +566,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
-      "neutral": 4,
-      "bearish": 0
+      "bullish": 0,
+      "neutral": 0,
+      "bearish": 5
     },
     "jp": {
-      "bullish": 1,
+      "bullish": 4,
       "neutral": 0,
-      "bearish": 4
+      "bearish": 1
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "S&P 500's Christmas Rally Shares One Uncomfortable Trait With 2008",
-      "url": "https://beincrypto.com/sp-500-rebound-history-2027-catch/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.48,
-      "published": "12/28 08:00"
+      "title": "The bull market looks strong, but an earnings shock could send stocks tumbling",
+      "url": "https://finance.yahoo.com/markets/article/the-bull-market-looks-strong-but-an-earnings-shock-could-send-stocks-tumbling-212800122.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.96,
+      "published": "12/29 06:28"
     },
     {
       "region": "US",
-      "title": "The S&P 500 Made All Its 2026 Gains While Most Investors Slept",
-      "url": "https://beincrypto.com/sp500-overnight-gains-stock-market-2026/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "title": "Stock market sinks after U.S. airstrikes against Cuba",
+      "url": "https://www.cbsnews.com/news/stock-market-today-cuba-strikes-chip-stocks/?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.92,
+      "published": "12/29 07:22"
+    },
+    {
+      "region": "US",
+      "title": "Stock Market Today, Dec. 28: Stocks Slip as Tensions with Cuba and New AI Chip Export Curbs Weigh on Tech",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/28/stock-market-today-dec-28-stocks-slip-as-tensions-with-cuba-and-new-ai-chip-export-curbs-weigh-on-tech/?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.97,
+      "published": "12/29 07:16"
+    },
+    {
+      "region": "US",
+      "title": "Bruker's Sales Haven't Caught Up With Its Stock",
+      "url": "https://www.trefis.com/stock/brkr/articles/638979/bruker-s-sales-haven-t-caught-up-with-its-stock/2026-12-28?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.49,
+      "published": "12/29 07:09"
+    },
+    {
+      "region": "US",
+      "title": "Update: Big-Tech Wobble Pushes US Equity Indexes Lower After Trump Acquiesces to Chip Control Legislation",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/big-tech-wobble-pushes-us-215828643.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.96,
+      "published": "12/29 06:58"
+    },
+    {
+      "region": "JP",
+      "title": "円下落 一時1ドル162円台後半に",
+      "url": "https://news.yahoo.co.jp/pickup/6607971?source=rss",
       "sentiment": "bullish",
-      "score": 0.64,
-      "published": "12/28 06:53"
-    },
-    {
-      "region": "US",
-      "title": "Will the S&P 500 End 2026 as a \"Bad\" Year, or a \"Normal\" Year? History Shows 1 Important Lesson for Investors.",
-      "url": "https://www.fool.com/investing/2026/12/27/will-the-s-and-p-500-end-2026-as-a-bad-year-or-a-normal-year-history-shows-1-important-lesson-for-investors/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.82,
-      "published": "12/28 06:50"
-    },
-    {
-      "region": "US",
-      "title": "5 Smartest Consumer Stocks to Buy as Tech Stocks Stumble",
-      "url": "https://finance.yahoo.com/news/5-smartest-consumer-stocks-buy-191609991.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.85,
-      "published": "12/28 04:16"
-    },
-    {
-      "region": "US",
-      "title": "Fed Minutes, Santa Rally and Other Key Things to Watch this Week",
-      "url": "https://www.barchart.com/story/news/9447521/fed-minutes-santa-rally-and-other-key-things-to-watch-this-week?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.93,
-      "published": "12/28 03:00"
+      "score": 0.44,
+      "published": "12/28 21:22"
     },
     {
       "region": "JP",
-      "title": "三井住友FG 印大手銀の買収検討",
-      "url": "https://news.yahoo.co.jp/pickup/6607844?source=rss",
+      "title": "LNG船の国内建造再開へ 国が支援",
+      "url": "https://news.yahoo.co.jp/pickup/6607919?source=rss",
       "sentiment": "bullish",
-      "score": 0.51,
-      "published": "12/27 22:41"
+      "score": 0.72,
+      "published": "12/28 15:18"
     },
     {
       "region": "JP",
-      "title": "民泊なぜ「公害」に 研究員が解説",
-      "url": "https://news.yahoo.co.jp/pickup/6607874?source=rss",
-      "sentiment": "bearish",
-      "score": 0.42,
-      "published": "12/28 08:48"
+      "title": "麻生コンクリ 福岡市が排除措置",
+      "url": "https://news.yahoo.co.jp/pickup/6607929?source=rss",
+      "sentiment": "bullish",
+      "score": 0.46,
+      "published": "12/28 15:48"
     },
     {
       "region": "JP",
-      "title": "ブドウ食べ尽くされ シカ被害深刻",
-      "url": "https://news.yahoo.co.jp/pickup/6607837?source=rss",
+      "title": "コミケに長蛇の列 45万人来場想定",
+      "url": "https://news.yahoo.co.jp/pickup/6607999?source=rss",
       "sentiment": "bearish",
-      "score": 0.7,
-      "published": "12/27 21:59"
+      "score": 0.54,
+      "published": "12/29 07:50"
     },
     {
       "region": "JP",
-      "title": "ベランダない家 理由は「動線」",
-      "url": "https://news.yahoo.co.jp/pickup/6607786?source=rss",
-      "sentiment": "bearish",
-      "score": 0.41,
-      "published": "12/27 14:52"
-    },
-    {
-      "region": "JP",
-      "title": "「あけおめ退職」の連鎖 どう防ぐ",
-      "url": "https://news.yahoo.co.jp/pickup/6607785?source=rss",
-      "sentiment": "bearish",
-      "score": 0.4,
-      "published": "12/27 14:38"
+      "title": "宇宙での建築事業始動 竹中工務店",
+      "url": "https://news.yahoo.co.jp/pickup/6607968?source=rss",
+      "sentiment": "bullish",
+      "score": 0.56,
+      "published": "12/28 20:53"
     }
   ]
 }
