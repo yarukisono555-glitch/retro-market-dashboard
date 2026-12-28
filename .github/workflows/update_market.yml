@@ -2,11 +2,14 @@ name: Update Market Cockpit Data
 
 on:
   schedule:
-    # 毎時00分の混雑遅延を避けるため17分に設定
-    # 日本時間 月〜金 07:17 JST (UTC 日〜木 22:17)
-    - cron: '17 22 * * 0-4'
-    # 日本時間 月〜金 22:17 JST (UTC 月〜金 13:17)
-    - cron: '17 13 * * 1-5'
+    # 火〜土 06:30 JST（米国引け後）= UTC 月〜金 21:30
+    - cron: '30 21 * * 1-5'
+    # 月〜金 12:17 JST（東京前場後）= UTC 月〜金 03:17
+    - cron: '17 3 * * 1-5'
+    # 月〜金 15:45 JST（東京大引け後）= UTC 月〜金 06:45
+    - cron: '45 6 * * 1-5'
+    # 月〜金 23:45 JST（米国開場後）= UTC 月〜金 14:45
+    - cron: '45 14 * * 1-5'
   workflow_dispatch:
 
 permissions:
