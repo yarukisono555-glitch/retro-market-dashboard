@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-29 07:53 JST",
-  "updated_at_iso": "2026-12-29T07:53:59+09:00",
+  "updated_at": "2026-12-29 20:00 JST",
+  "updated_at_iso": "2026-12-29T20:00:40+09:00",
   "market_condition": {
     "score": 52,
     "label": "NEUTRAL",
-    "level": "warn",
-    "news_bias": "bearish",
-    "news_net": -0.2,
-    "rpg_message": "ちゅうい！ VIX 15.43・きょうふ指数 52（ニュース弱気優勢）。警戒感が ひろがっているぞ！",
-    "matrix_message": "[SYS_WARN] VIX=15.43 / F&G=52 / NEWS:BEARISH. DEFENSIVE STANCE ADVISED."
+    "level": "normal",
+    "news_bias": "neutral",
+    "news_net": 0.1,
+    "rpg_message": "VIX 15.92 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=15.92 / F&G=52 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
   },
   "cards": [
     {
@@ -404,15 +404,14 @@
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 15.43,
+      "value": 15.92,
       "unit": "",
-      "change": 0.61,
+      "change": 0.49,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        21.83,
         20.73,
         26.23,
         23.25,
@@ -425,7 +424,8 @@
         17.35,
         15.68,
         14.82,
-        15.43
+        15.43,
+        15.92
       ]
     },
     {
@@ -458,15 +458,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.66,
+      "value": 162.75,
       "unit": "円",
-      "change": 0.85,
+      "change": 0.84,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        160.33,
         160.73,
         161.09,
         161.56,
@@ -479,22 +478,21 @@
         161.69,
         161.61,
         161.81,
-        162.66
+        161.91,
+        162.75
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60245.0,
+      "value": 60756.0,
       "unit": "",
-      "change": -370.0,
+      "change": 809.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        60012.0,
-        59355.0,
         59814.0,
         57565.0,
         58684.0,
@@ -506,7 +504,9 @@
         61014.0,
         60197.0,
         60615.0,
-        60245.0
+        60245.0,
+        59947.0,
+        60756.0
       ]
     },
     {
@@ -514,13 +514,12 @@
       "label": "FEAR & GREED (CNN)",
       "value": 52,
       "unit": "/100",
-      "change": -2,
+      "change": 0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        28,
         24,
         28,
         26,
@@ -530,6 +529,7 @@
         44,
         43,
         49,
+        52,
         52,
         52,
         52,
@@ -567,8 +567,8 @@
   "news_summary": {
     "us": {
       "bullish": 0,
-      "neutral": 0,
-      "bearish": 5
+      "neutral": 3,
+      "bearish": 2
     },
     "jp": {
       "bullish": 4,
@@ -579,83 +579,83 @@
   "news": [
     {
       "region": "US",
-      "title": "The bull market looks strong, but an earnings shock could send stocks tumbling",
-      "url": "https://finance.yahoo.com/markets/article/the-bull-market-looks-strong-but-an-earnings-shock-could-send-stocks-tumbling-212800122.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.96,
-      "published": "12/29 06:28"
-    },
-    {
-      "region": "US",
-      "title": "Stock market sinks after U.S. airstrikes against Cuba",
-      "url": "https://www.cbsnews.com/news/stock-market-today-cuba-strikes-chip-stocks/?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.92,
-      "published": "12/29 07:22"
-    },
-    {
-      "region": "US",
-      "title": "Stock Market Today, Dec. 28: Stocks Slip as Tensions with Cuba and New AI Chip Export Curbs Weigh on Tech",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/28/stock-market-today-dec-28-stocks-slip-as-tensions-with-cuba-and-new-ai-chip-export-curbs-weigh-on-tech/?.tsrc=rss",
+      "title": "The Stock Market's Most Pessimistic Strategist Sees the S&P 500 Plunging by 33% in 2027 (and History Says He May Be Right!)",
+      "url": "https://www.fool.com/investing/2026/12/29/stock-market-most-pessimistic-strategist-sees-sp-500-plunging-33-in-2027-history-says-hes-right/?.tsrc=rss",
       "sentiment": "bearish",
       "score": 0.97,
-      "published": "12/29 07:16"
+      "published": "12/29 19:21"
     },
     {
       "region": "US",
-      "title": "Bruker's Sales Haven't Caught Up With Its Stock",
-      "url": "https://www.trefis.com/stock/brkr/articles/638979/bruker-s-sales-haven-t-caught-up-with-its-stock/2026-12-28?.tsrc=rss",
+      "title": "Prediction: If the S&P 500 Crashes in 2027, It Won't Be As Bad As These 5 Historic Bear Markets",
+      "url": "https://www.fool.com/investing/2026/12/29/prediction-if-the-s-and-p-500-crashes-in-2027-it-won-t-be-as-bad-as-these-5-historic-bear-markets/?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.49,
-      "published": "12/29 07:09"
+      "score": 0.83,
+      "published": "12/29 18:50"
     },
     {
       "region": "US",
-      "title": "Update: Big-Tech Wobble Pushes US Equity Indexes Lower After Trump Acquiesces to Chip Control Legislation",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/big-tech-wobble-pushes-us-215828643.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.96,
-      "published": "12/29 06:58"
+      "title": "Stock Market News for Dec 29, 2026",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-29-092800861.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.92,
+      "published": "12/29 18:28"
     },
     {
-      "region": "JP",
-      "title": "円下落 一時1ドル162円台後半に",
-      "url": "https://news.yahoo.co.jp/pickup/6607971?source=rss",
-      "sentiment": "bullish",
-      "score": 0.44,
-      "published": "12/28 21:22"
+      "region": "US",
+      "title": "Amazon Crushed the S&P 500 in 2026. Here's How It Can Repeat in 2027",
+      "url": "https://www.fool.com/investing/2026/12/29/amazon-crushed-the-s-and-p-500-in-2026-here-s-how-it-can-repeat-in-2027/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.85,
+      "published": "12/29 18:16"
     },
     {
-      "region": "JP",
-      "title": "LNG船の国内建造再開へ 国が支援",
-      "url": "https://news.yahoo.co.jp/pickup/6607919?source=rss",
-      "sentiment": "bullish",
-      "score": 0.72,
-      "published": "12/28 15:18"
-    },
-    {
-      "region": "JP",
-      "title": "麻生コンクリ 福岡市が排除措置",
-      "url": "https://news.yahoo.co.jp/pickup/6607929?source=rss",
-      "sentiment": "bullish",
-      "score": 0.46,
-      "published": "12/28 15:48"
-    },
-    {
-      "region": "JP",
-      "title": "コミケに長蛇の列 45万人来場想定",
-      "url": "https://news.yahoo.co.jp/pickup/6607999?source=rss",
-      "sentiment": "bearish",
-      "score": 0.54,
-      "published": "12/29 07:50"
-    },
-    {
-      "region": "JP",
-      "title": "宇宙での建築事業始動 竹中工務店",
-      "url": "https://news.yahoo.co.jp/pickup/6607968?source=rss",
-      "sentiment": "bullish",
+      "region": "US",
+      "title": "If Stocks Fall Another 10%, This Is the ETF I'll Continue to Buy",
+      "url": "https://www.fool.com/investing/2026/12/29/if-stocks-fall-another-10-this-is-the-etf-i-ll-continue-to-buy/?.tsrc=rss",
+      "sentiment": "neutral",
       "score": 0.56,
-      "published": "12/28 20:53"
+      "published": "12/29 17:40"
+    },
+    {
+      "region": "JP",
+      "title": "みずほ銀 ネットバンク年明け休止",
+      "url": "https://news.yahoo.co.jp/pickup/6608077?source=rss",
+      "sentiment": "bullish",
+      "score": 0.49,
+      "published": "12/29 19:41"
+    },
+    {
+      "region": "JP",
+      "title": "なぜ円安は続く 日本経済の現状",
+      "url": "https://news.yahoo.co.jp/pickup/6608074?source=rss",
+      "sentiment": "bullish",
+      "score": 0.39,
+      "published": "12/29 18:52"
+    },
+    {
+      "region": "JP",
+      "title": "連合会長 賃金水準は世界に見劣り",
+      "url": "https://news.yahoo.co.jp/pickup/6608031?source=rss",
+      "sentiment": "bearish",
+      "score": 0.72,
+      "published": "12/29 13:35"
+    },
+    {
+      "region": "JP",
+      "title": "食品値上げ 来年1-4月に4919品目",
+      "url": "https://news.yahoo.co.jp/pickup/6608022?source=rss",
+      "sentiment": "bullish",
+      "score": 0.61,
+      "published": "12/29 11:12"
+    },
+    {
+      "region": "JP",
+      "title": "流出する日本の高級フルーツ 実態",
+      "url": "https://news.yahoo.co.jp/pickup/6608046?source=rss",
+      "sentiment": "bullish",
+      "score": 0.62,
+      "published": "12/29 15:47"
     }
   ]
 }
