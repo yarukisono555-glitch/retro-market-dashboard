@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-30 00:29 JST",
-  "updated_at_iso": "2026-12-30T00:29:27+09:00",
+  "updated_at": "2026-12-30 06:38 JST",
+  "updated_at_iso": "2026-12-30T06:38:18+09:00",
   "market_condition": {
-    "score": 52,
+    "score": 49,
     "label": "NEUTRAL",
     "level": "normal",
     "news_bias": "neutral",
     "news_net": -0.1,
-    "rpg_message": "VIX 15.72 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=15.72 / F&G=52 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
+    "rpg_message": "VIX 15.55 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=15.55 / F&G=49 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
   },
   "cards": [
     {
       "id": "sp500",
       "label": "S&P 500 (^GSPC)",
-      "value": 7405.82,
+      "value": 7393.38,
       "unit": "",
-      "change": -13.15,
-      "change_pct": -0.18,
+      "change": -25.59,
+      "change_pct": -0.34,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -38,7 +38,7 @@
         7378.44,
         7430.93,
         7418.97,
-        7405.82
+        7393.38
       ],
       "timeframes": {
         "1D": {
@@ -47,10 +47,32 @@
             7415.3,
             7415.41,
             7401.46,
-            7405.82
+            7405.77,
+            7403.26,
+            7395.05,
+            7394.9,
+            7397.46,
+            7398.21,
+            7396.67,
+            7391.63,
+            7388.28,
+            7389.25,
+            7390.87,
+            7388.82,
+            7385.2,
+            7377.5,
+            7383.11,
+            7383.01,
+            7380.52,
+            7388.67,
+            7388.36,
+            7390.86,
+            7393.86,
+            7392.74,
+            7393.38
           ],
-          "change": -13.15,
-          "change_pct": -0.18
+          "change": -25.59,
+          "change_pct": -0.34
         },
         "1W": {
           "label": "1週間",
@@ -79,10 +101,16 @@
             7418.85,
             7417.67,
             7419.22,
-            7405.88
+            7405.77,
+            7397.46,
+            7388.28,
+            7385.2,
+            7380.52,
+            7393.86,
+            7393.38
           ],
-          "change": 87.81,
-          "change_pct": 1.2
+          "change": 75.31,
+          "change_pct": 1.03
         },
         "1M": {
           "label": "1ヶ月",
@@ -108,15 +136,14 @@
             7378.44,
             7430.93,
             7418.97,
-            7405.82
+            7393.38
           ],
-          "change": 108.33,
-          "change_pct": 1.48
+          "change": 95.89,
+          "change_pct": 1.31
         },
         "1Y": {
           "label": "1年",
           "history": [
-            6905.74,
             6896.24,
             6845.5,
             6858.47,
@@ -367,19 +394,19 @@
             7378.44,
             7430.93,
             7418.97,
-            7405.82
+            7393.38
           ],
-          "change": 500.08,
-          "change_pct": 7.24
+          "change": 497.14,
+          "change_pct": 7.21
         }
       }
     },
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 15.72,
+      "value": 15.55,
       "unit": "",
-      "change": 0.29,
+      "change": 0.12,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -398,7 +425,7 @@
         15.68,
         14.82,
         15.43,
-        15.72
+        15.55
       ]
     },
     {
@@ -431,9 +458,9 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.67,
+      "value": 162.74,
       "unit": "円",
-      "change": 0.76,
+      "change": 0.83,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -452,7 +479,7 @@
         161.61,
         161.81,
         161.91,
-        162.67
+        162.74
       ]
     },
     {
@@ -485,9 +512,9 @@
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 52,
+      "value": 49,
       "unit": "/100",
-      "change": 0,
+      "change": -3,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -505,8 +532,8 @@
         52,
         52,
         51,
-        52,
-        52
+        49,
+        49
       ]
     },
     {
@@ -539,9 +566,9 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 1,
-      "neutral": 3,
-      "bearish": 1
+      "bullish": 0,
+      "neutral": 5,
+      "bearish": 0
     },
     "jp": {
       "bullish": 2,
@@ -552,43 +579,43 @@
   "news": [
     {
       "region": "US",
-      "title": "S&P 500 breaks below its 50-Day moving average: Is it time to buy?",
-      "url": "https://finance.yahoo.com/video/sp-500-breaks-below-its-50-day-moving-average-is-it-time-to-buy-151343532.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.54,
-      "published": "12/30 00:13"
+      "title": "How major US stock indexes fared Tuesday 12/29/2026",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.52,
+      "published": "12/30 06:33"
     },
     {
       "region": "US",
-      "title": "Technology Sector Could Rebound in Early 2027 Amid Strong Earnings Growth Expectations, D.A. Davidson Says",
-      "url": "https://finance.yahoo.com/technology/articles/technology-sector-could-rebound-early-150510625.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.95,
-      "published": "12/30 00:05"
+      "title": "Aptiv Is Out of the S&P 500, and It’s Going Strait to the Small-Cap Index",
+      "url": "https://247wallst.com/investing/2026/12/29/aptiv-is-out-of-the-sp-500-and-its-going-strait-to-the-small-cap-index/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.83,
+      "published": "12/30 06:02"
     },
     {
       "region": "US",
-      "title": "If I Could Only Buy and Hold 1 ETF in 2027, It Would Be This",
-      "url": "https://www.fool.com/investing/2026/12/29/if-i-could-only-buy-and-hold-1-etf-in-2027-it-would-be-this/?.tsrc=rss",
+      "title": "Walt Disney Stock Is Priced Ahead Of Its Profits",
+      "url": "https://www.trefis.com/stock/dis/articles/639726/walt-disney-stock-is-priced-ahead-of-its-profits/2026-12-29?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.93,
-      "published": "12/30 00:05"
+      "published": "12/30 05:30"
     },
     {
       "region": "US",
-      "title": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
-      "url": "https://247wallst.com/investing/2026/12/29/sp-500-today-what-investors-need-to-know-before-the-stock-market-opens-4/?.tsrc=rss",
+      "title": "3 Reasons Why You Should Not Buy the S&P 500 in 2027",
+      "url": "https://www.fool.com/investing/2026/12/29/3-reasons-why-you-should-not-buy-the-s-and-p-500-in-2027/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.94,
-      "published": "12/29 23:28"
+      "score": 0.92,
+      "published": "12/30 05:20"
     },
     {
       "region": "US",
-      "title": "Zacks Investment Ideas feature highlights: Sunoco, Lockheed Martin and Altria Group",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-investment-ideas-feature-highlights-131500236.html?.tsrc=rss",
+      "title": "Software over semis? 5 stocks to own in 2027",
+      "url": "https://www.thestreet.com/video/software-over-semis-5-stocks-to-own-in-2027-2?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.95,
-      "published": "12/29 22:15"
+      "published": "12/30 04:45"
     },
     {
       "region": "JP",
