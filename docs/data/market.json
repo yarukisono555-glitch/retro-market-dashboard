@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-30 23:44 JST",
-  "updated_at_iso": "2026-12-30T23:44:59+09:00",
+  "updated_at": "2026-12-31 05:56 JST",
+  "updated_at_iso": "2026-12-31T05:56:23+09:00",
   "market_condition": {
-    "score": 51,
-    "label": "NEUTRAL",
+    "score": 44,
+    "label": "FEAR",
     "level": "normal",
-    "news_bias": "bullish",
-    "news_net": 0.3,
-    "rpg_message": "VIX 15.63 で 安定している（ニュース強気優勢）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=15.63 / F&G=51 / NEWS:BULLISH. CONDITIONS NOMINAL."
+    "news_bias": "neutral",
+    "news_net": 0.1,
+    "rpg_message": "VIX 16.88 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=16.88 / F&G=44 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
   },
   "cards": [
     {
       "id": "sp500",
       "label": "S&P 500 (^GSPC)",
-      "value": 7398.2,
+      "value": 7330.32,
       "unit": "",
-      "change": 4.8,
-      "change_pct": 0.06,
+      "change": -63.08,
+      "change_pct": -0.85,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -38,41 +38,41 @@
         7430.93,
         7418.97,
         7393.4,
-        7398.2
+        7330.32
       ],
       "timeframes": {
         "1D": {
           "label": "1日",
           "history": [
-            7415.41,
-            7401.46,
-            7405.77,
-            7403.26,
-            7395.05,
-            7394.9,
-            7397.46,
-            7398.21,
-            7396.67,
-            7391.63,
-            7388.28,
-            7389.25,
-            7390.87,
-            7388.82,
-            7385.2,
-            7377.5,
-            7383.11,
-            7383.01,
-            7380.52,
-            7388.67,
-            7388.36,
-            7390.86,
-            7393.86,
-            7392.74,
-            7393.38,
-            7398.2
+            7398.2,
+            7393.12,
+            7392.29,
+            7384.13,
+            7362.51,
+            7363.99,
+            7353.71,
+            7351.32,
+            7348.71,
+            7348.01,
+            7345.69,
+            7346.67,
+            7339.53,
+            7330.6,
+            7326.39,
+            7329.25,
+            7328.65,
+            7317.49,
+            7316.71,
+            7304.7,
+            7310.89,
+            7315.18,
+            7309.22,
+            7322.13,
+            7327.88,
+            7330.32
           ],
-          "change": 4.8,
-          "change_pct": 0.06
+          "change": -63.08,
+          "change_pct": -0.85
         },
         "1W": {
           "label": "1週間",
@@ -101,10 +101,16 @@
             7380.52,
             7393.86,
             7393.38,
-            7397.91
+            7384.13,
+            7351.32,
+            7346.67,
+            7329.25,
+            7304.7,
+            7322.13,
+            7330.28
           ],
-          "change": 76.53,
-          "change_pct": 1.05
+          "change": 8.9,
+          "change_pct": 0.12
         },
         "1M": {
           "label": "1ヶ月",
@@ -130,10 +136,10 @@
             7430.93,
             7418.97,
             7393.4,
-            7398.2
+            7330.32
           ],
-          "change": 53.47,
-          "change_pct": 0.73
+          "change": -14.41,
+          "change_pct": -0.2
         },
         "1Y": {
           "label": "1年",
@@ -389,19 +395,19 @@
             7430.93,
             7418.97,
             7393.4,
-            7398.2
+            7330.32
           ],
-          "change": 501.96,
-          "change_pct": 7.28
+          "change": 434.08,
+          "change_pct": 6.29
         }
       }
     },
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 15.63,
+      "value": 16.88,
       "unit": "",
-      "change": 0.08,
+      "change": 1.33,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -420,15 +426,15 @@
         14.82,
         15.43,
         15.55,
-        15.63
+        16.88
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 5.08,
+      "value": 5.06,
       "unit": "%",
-      "change": 0.02,
+      "change": 0.0,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
@@ -447,15 +453,15 @@
         5.03,
         5.04,
         5.06,
-        5.08
+        5.06
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.27,
+      "value": 162.37,
       "unit": "円",
-      "change": -0.31,
+      "change": -0.21,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -474,20 +480,21 @@
         161.81,
         161.91,
         162.58,
-        162.27
+        162.37
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 61060.0,
+      "value": 60756.0,
       "unit": "",
-      "change": 304.0,
+      "change": 809.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
+        59814.0,
         57565.0,
         58684.0,
         58198.0,
@@ -500,16 +507,15 @@
         60615.0,
         60245.0,
         59947.0,
-        60756.0,
-        61060.0
+        60756.0
       ]
     },
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 51,
+      "value": 44,
       "unit": "/100",
-      "change": 2,
+      "change": -5,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -527,8 +533,8 @@
         52,
         51,
         51,
-        51,
-        51
+        44,
+        44
       ]
     },
     {
@@ -562,8 +568,8 @@
   "news_summary": {
     "us": {
       "bullish": 0,
-      "neutral": 5,
-      "bearish": 0
+      "neutral": 3,
+      "bearish": 2
     },
     "jp": {
       "bullish": 4,
@@ -574,43 +580,43 @@
   "news": [
     {
       "region": "US",
-      "title": "$500,000 In The S&P 500: All At Once Or Over 12 Months?",
-      "url": "https://www.trefis.com/stock/spy/articles/638623/500-000-in-the-s-p-500-all-at-once-or-over-12-months/2026-12-29?.tsrc=rss",
+      "title": "Could 2027 be the year for industrials and pharma stocks?",
+      "url": "https://finance.yahoo.com/video/could-2027-be-the-year-for-industrials-and-pharma-stocks-182825618.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.94,
-      "published": "12/30 23:15"
+      "score": 0.93,
+      "published": "12/31 03:28"
     },
     {
       "region": "US",
-      "title": "$1 Million In SPY Since 2003: Held, $11.8M. Sold After Weak Januaries, $4.3M",
-      "url": "https://www.trefis.com/stock/spy/articles/638196/1-million-in-spy-since-2003-held-11-8m-sold-after-weak-januaries-4-3m/2026-12-29?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.61,
-      "published": "12/30 23:05"
+      "title": "The S&P 500 Is Ending 2026 5% Below Its Record. Should You Sell Before 2027?",
+      "url": "https://www.trefis.com/stock/spy/articles/639884/the-s-p-500-is-ending-2026-5-below-its-record-should-you-sell-before-2027/2026-12-30?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.86,
+      "published": "12/31 05:35"
     },
     {
       "region": "US",
-      "title": "The S&P 500 Is Adding a New AI Infrastructure Stock. Here’s What to Know Before Investing",
-      "url": "https://247wallst.com/investing/2026/12/30/the-sp-500-is-adding-a-new-ai-infrastructure-stock-heres-what-to-know-before-investing/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.94,
-      "published": "12/30 23:03"
+      "title": "Update: US Equity Indexes Slump Following Hawkish Fed Meeting Minutes",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-slump-following-202102835.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.96,
+      "published": "12/31 05:21"
     },
     {
       "region": "US",
-      "title": "If You'd Put $10,000 Into Bitcoin and the S&P 500 5 Years Ago, Only 1 Bet Would Have Grown",
-      "url": "https://www.fool.com/investing/2026/12/30/if-you-d-put-usd10-000-into-bitcoin-and-the-s-and-p-500-five-years-ago-only-one-bet-would-have-grown/?.tsrc=rss",
+      "title": "The S&P 500 and Dow Are Flirting With a Correction. 3 Blue Chip Stocks Built for Times Like These.",
+      "url": "https://www.fool.com/investing/2026/12/30/the-sp-500-and-dow-are-flirting-with-a-correction-3-blue-chip-stocks-built-for-times-like-these/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.94,
-      "published": "12/30 22:50"
+      "score": 0.7,
+      "published": "12/31 05:20"
     },
     {
       "region": "US",
-      "title": "T-Bills Now Pay About What SPYD Does: Switch?",
-      "url": "https://www.trefis.com/stock/spyd/articles/639887/t-bills-now-pay-about-what-spyd-dividend-etf-does-switch/2026-12-30?.tsrc=rss",
+      "title": "What Changed For Rigetti Stock, And What Did Not?",
+      "url": "https://www.trefis.com/stock/rgti/articles/640167/what-changed-for-rigetti-stock-and-what-did-not/2026-12-30?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.9,
-      "published": "12/30 22:41"
+      "score": 0.91,
+      "published": "12/31 05:11"
     },
     {
       "region": "JP",
