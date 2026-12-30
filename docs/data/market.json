@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-30 06:38 JST",
-  "updated_at_iso": "2026-12-30T06:38:18+09:00",
+  "updated_at": "2026-12-30 11:07 JST",
+  "updated_at_iso": "2026-12-30T11:07:19+09:00",
   "market_condition": {
     "score": 49,
     "label": "NEUTRAL",
     "level": "normal",
     "news_bias": "neutral",
-    "news_net": -0.1,
+    "news_net": 0.1,
     "rpg_message": "VIX 15.55 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
     "matrix_message": "[SYS_OK] VIX=15.55 / F&G=49 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
   },
@@ -458,15 +458,14 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.74,
+      "value": 162.73,
       "unit": "円",
-      "change": 0.83,
+      "change": 0.15,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "円安=輸出株追い風",
       "history": [
-        160.73,
         161.09,
         161.56,
         161.41,
@@ -479,21 +478,21 @@
         161.61,
         161.81,
         161.91,
-        162.74
+        162.58,
+        162.73
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 59947.0,
+      "value": 61011.0,
       "unit": "",
-      "change": -298.0,
+      "change": 1064.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        59355.0,
         59814.0,
         57565.0,
         58684.0,
@@ -506,7 +505,8 @@
         60197.0,
         60615.0,
         60245.0,
-        59947.0
+        59947.0,
+        61011.0
       ]
     },
     {
@@ -566,56 +566,64 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
-      "neutral": 5,
-      "bearish": 0
+      "bullish": 1,
+      "neutral": 3,
+      "bearish": 1
     },
     "jp": {
-      "bullish": 2,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 3
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "How major US stock indexes fared Tuesday 12/29/2026",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.52,
-      "published": "12/30 06:33"
+      "title": "U.S. stock futures muted after Wall St ends lower; Fed mins awaited",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-muted-wall-003500305.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.89,
+      "published": "12/30 09:35"
     },
     {
       "region": "US",
-      "title": "Aptiv Is Out of the S&P 500, and It’s Going Strait to the Small-Cap Index",
-      "url": "https://247wallst.com/investing/2026/12/29/aptiv-is-out-of-the-sp-500-and-its-going-strait-to-the-small-cap-index/?.tsrc=rss",
+      "title": "The Stock Market Is Sounding an Alarm for the First Time in Nearly 30 Years. Here's Where the S&P 500 Is Headed in 2027, According to History.",
+      "url": "https://www.fool.com/investing/2026/12/29/the-stock-market-is-sounding-an-alarm-for-the-first-time-in-nearly-30-years-here-s-where-the-s-and-p-500-is-headed-in-2027-according-to-history/?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.83,
-      "published": "12/30 06:02"
+      "score": 0.87,
+      "published": "12/30 09:20"
     },
     {
       "region": "US",
-      "title": "Walt Disney Stock Is Priced Ahead Of Its Profits",
-      "url": "https://www.trefis.com/stock/dis/articles/639726/walt-disney-stock-is-priced-ahead-of-its-profits/2026-12-29?.tsrc=rss",
+      "title": "Why Brink's Stock Topped the Market on Tuesday",
+      "url": "https://www.fool.com/investing/2026/12/29/why-brink-s-stock-topped-the-market-on-tuesday/?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.77,
+      "published": "12/30 08:53"
+    },
+    {
+      "region": "US",
+      "title": "If You Invest $1,000 in VOO Today, Here's What History Says It Could Be Worth in 10 Years",
+      "url": "https://www.fool.com/investing/2026/12/29/if-you-invest-usd1-000-in-voo-today-here-s-what-history-says-it-could-be-worth-in-10-years/?.tsrc=rss",
       "sentiment": "neutral",
       "score": 0.93,
-      "published": "12/30 05:30"
+      "published": "12/30 08:25"
     },
     {
       "region": "US",
-      "title": "3 Reasons Why You Should Not Buy the S&P 500 in 2027",
-      "url": "https://www.fool.com/investing/2026/12/29/3-reasons-why-you-should-not-buy-the-s-and-p-500-in-2027/?.tsrc=rss",
+      "title": "Five REIT ETFs worth tracking: yields, returns, and costs compared",
+      "url": "https://finance.yahoo.com/real-estate/articles/five-reit-etfs-worth-tracking-230905873.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.92,
-      "published": "12/30 05:20"
+      "score": 0.94,
+      "published": "12/30 08:09"
     },
     {
-      "region": "US",
-      "title": "Software over semis? 5 stocks to own in 2027",
-      "url": "https://www.thestreet.com/video/software-over-semis-5-stocks-to-own-in-2027-2?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.95,
-      "published": "12/30 04:45"
+      "region": "JP",
+      "title": "米当局 ドア巡りテスラ車調査拡大",
+      "url": "https://news.yahoo.co.jp/pickup/6608117?source=rss",
+      "sentiment": "bullish",
+      "score": 0.52,
+      "published": "12/30 08:07"
     },
     {
       "region": "JP",
@@ -648,14 +656,6 @@
       "sentiment": "bullish",
       "score": 0.39,
       "published": "12/29 18:52"
-    },
-    {
-      "region": "JP",
-      "title": "連合会長 賃金水準は世界に見劣り",
-      "url": "https://news.yahoo.co.jp/pickup/6608031?source=rss",
-      "sentiment": "bearish",
-      "score": 0.72,
-      "published": "12/29 13:35"
     }
   ]
 }
