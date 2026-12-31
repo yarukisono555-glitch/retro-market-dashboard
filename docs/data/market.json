@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-31 10:53 JST",
-  "updated_at_iso": "2026-12-31T10:53:41+09:00",
+  "updated_at": "2026-12-31 19:58 JST",
+  "updated_at_iso": "2026-12-31T19:58:23+09:00",
   "market_condition": {
     "score": 44,
     "label": "FEAR",
     "level": "normal",
     "news_bias": "neutral",
-    "news_net": 0.1,
-    "rpg_message": "VIX 16.82 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=16.82 / F&G=44 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
+    "news_net": 0.0,
+    "rpg_message": "VIX 17.64 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=17.64 / F&G=44 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
   },
   "cards": [
     {
@@ -404,15 +404,14 @@
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 16.82,
+      "value": 17.64,
       "unit": "",
-      "change": 1.27,
+      "change": 0.82,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "20超で警戒 / 30超で危険",
       "history": [
-        26.23,
         23.25,
         24.61,
         25.4,
@@ -425,7 +424,8 @@
         14.82,
         15.43,
         15.55,
-        16.82
+        16.82,
+        17.64
       ]
     },
     {
@@ -458,9 +458,9 @@
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.32,
+      "value": 162.53,
       "unit": "円",
-      "change": -0.42,
+      "change": -0.21,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -479,21 +479,20 @@
         161.91,
         162.58,
         162.74,
-        162.32
+        162.53
       ]
     },
     {
       "id": "nikkei",
       "label": "日経平均 (N225)",
-      "value": 60756.0,
+      "value": 61060.0,
       "unit": "",
-      "change": 809.0,
+      "change": 304.0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "東京市場ベンチマーク",
       "history": [
-        59814.0,
         57565.0,
         58684.0,
         58198.0,
@@ -506,7 +505,8 @@
         60615.0,
         60245.0,
         59947.0,
-        60756.0
+        60756.0,
+        61060.0
       ]
     },
     {
@@ -514,13 +514,12 @@
       "label": "FEAR & GREED (CNN)",
       "value": 44,
       "unit": "/100",
-      "change": -5,
+      "change": 0,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
       "note": "25以下:極度恐怖 / 75以上:強欲",
       "history": [
-        28,
         26,
         24,
         28,
@@ -532,6 +531,7 @@
         52,
         51,
         51,
+        44,
         44,
         44
       ]
@@ -566,96 +566,96 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
-      "neutral": 3,
-      "bearish": 2
+      "bullish": 1,
+      "neutral": 4,
+      "bearish": 0
     },
     "jp": {
-      "bullish": 4,
+      "bullish": 2,
       "neutral": 0,
-      "bearish": 1
+      "bearish": 3
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "Is The Stock Market Open On New Year’s Eve? Here Are NYSE, Nasdaq Trading Hours Heading Into 2027",
-      "url": "https://stocktwits.com/news-articles/markets/equity/is-stock-market-open-new-year-eve-nyse-nasdaq-trading-hours-2027/cN3GYYLRaXd?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.93,
-      "published": "12/31 10:21"
-    },
-    {
-      "region": "US",
-      "title": "U.S. stock futures steady after Wall Street’s third straight decline",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-010219634.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.77,
-      "published": "12/31 10:02"
-    },
-    {
-      "region": "US",
-      "title": "If a Stock Market Crash Does Hit in 2027, History Says How This Kind of Year Tends to Finish",
-      "url": "https://www.fool.com/investing/2026/12/30/if-a-stock-market-crash-does-hit-in-2027-history-says-how-this-kind-of-year-tends-to-finish/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.68,
-      "published": "12/31 10:01"
-    },
-    {
-      "region": "US",
-      "title": "PPL (PPL) Falls More Steeply Than Broader Market: What Investors Need to Know",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/ppl-ppl-falls-more-steeply-221505585.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.82,
-      "published": "12/31 07:15"
-    },
-    {
-      "region": "US",
-      "title": "Dominion Energy (D) Suffers a Larger Drop Than the General Market: Key Insights",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/dominion-energy-d-suffers-larger-221505358.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.89,
-      "published": "12/31 07:15"
-    },
-    {
-      "region": "JP",
-      "title": "年末終値6万1060円 年1万円超上昇",
-      "url": "https://news.yahoo.co.jp/pickup/6608178?source=rss",
+      "title": "These 2 S&P 500 ETFs Could Be Better Buys Than VOO Heading Into 2027",
+      "url": "https://247wallst.com/investing/etf/2026/12/31/these-2-sp-500-etfs-could-be-better-buys-than-voo-heading-into-2027/?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.71,
-      "published": "12/30 16:03"
+      "score": 0.88,
+      "published": "12/31 19:27"
     },
     {
-      "region": "JP",
-      "title": "住宅ローン10年固定 3行金利下げ",
-      "url": "https://news.yahoo.co.jp/pickup/6608203?source=rss",
-      "sentiment": "bullish",
+      "region": "US",
+      "title": "Donald Trump Is About to Enter the Third Year of His Second Term. Here's What 76 Years of Stock Market History Suggests Will Happen Next.",
+      "url": "https://www.fool.com/investing/2026/12/31/donald-trump-is-about-to-enter-the-third-year-of-his-second-term-here-s-what-76-years-of-stock-market-history-suggests-will-happen-next/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.94,
+      "published": "12/31 18:10"
+    },
+    {
+      "region": "US",
+      "title": "History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know.",
+      "url": "https://www.fool.com/investing/2026/12/31/history-suggests-the-sp-500-could-rise-17-in-2027-heres-what-investors-should-know/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.86,
+      "published": "12/31 16:20"
+    },
+    {
+      "region": "US",
+      "title": "Stock Market News for Dec 31, 2026",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-31-072000614.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.92,
+      "published": "12/31 16:20"
+    },
+    {
+      "region": "US",
+      "title": "Schwab's Dividend ETF Is Beating the S&P 500 by Its Widest Annual Margin Ever. Here's Which One I Expect to Win in 2027.",
+      "url": "https://www.fool.com/investing/2026/12/31/schwab-s-dividend-etf-is-beating-the-s-and-p-500-by-its-widest-annual-margin-ever-here-s-which-one-i-expect-to-win-in-2027/?.tsrc=rss",
+      "sentiment": "neutral",
       "score": 0.58,
-      "published": "12/30 18:21"
+      "published": "12/31 14:24"
     },
     {
       "region": "JP",
-      "title": "三井住友FG 印大手銀の買収発表",
-      "url": "https://news.yahoo.co.jp/pickup/6608224?source=rss",
+      "title": "JR西 1日と2日で一部運休可能性",
+      "url": "https://news.yahoo.co.jp/pickup/6608340?source=rss",
       "sentiment": "bullish",
       "score": 0.51,
-      "published": "12/30 20:53"
+      "published": "12/31 19:12"
     },
     {
       "region": "JP",
-      "title": "日本郵政 楽天G株で718億円損失",
-      "url": "https://news.yahoo.co.jp/pickup/6608210?source=rss",
+      "title": "荒天影響 新千歳発着便が34便欠航",
+      "url": "https://news.yahoo.co.jp/pickup/6608303?source=rss",
       "sentiment": "bearish",
-      "score": 0.55,
-      "published": "12/30 19:12"
+      "score": 0.72,
+      "published": "12/31 15:57"
     },
     {
       "region": "JP",
-      "title": "「逆輸入車」が過去最多 品質向上",
-      "url": "https://news.yahoo.co.jp/pickup/6608238?source=rss",
+      "title": "中国車を2042年まで販売禁止 米国",
+      "url": "https://news.yahoo.co.jp/pickup/6608291?source=rss",
+      "sentiment": "bearish",
+      "score": 0.38,
+      "published": "12/31 13:53"
+    },
+    {
+      "region": "JP",
+      "title": "チョコ市場前半戦 2トップけん引",
+      "url": "https://news.yahoo.co.jp/pickup/6608309?source=rss",
       "sentiment": "bullish",
-      "score": 0.64,
-      "published": "12/30 22:33"
+      "score": 0.58,
+      "published": "12/31 16:40"
+    },
+    {
+      "region": "JP",
+      "title": "ケリングCEO謝罪 客への発言巡り",
+      "url": "https://news.yahoo.co.jp/pickup/6608331?source=rss",
+      "sentiment": "bearish",
+      "score": 0.49,
+      "published": "12/31 18:34"
     }
   ]
 }
