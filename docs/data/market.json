@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-31 23:56 JST",
-  "updated_at_iso": "2026-12-31T23:56:56+09:00",
+  "updated_at": "2027-01-01 06:06 JST",
+  "updated_at_iso": "2027-01-01T06:06:31+09:00",
   "market_condition": {
-    "score": 44,
+    "score": 41,
     "label": "FEAR",
-    "level": "normal",
+    "level": "warn",
     "news_bias": "neutral",
-    "news_net": 0.0,
-    "rpg_message": "VIX 18.17 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=18.17 / F&G=44 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
+    "news_net": 0.1,
+    "rpg_message": "ちゅうい！ VIX 18.0・きょうふ指数 41（ニュース中立圏）。警戒感が ひろがっているぞ！",
+    "matrix_message": "[SYS_WARN] VIX=18.0 / F&G=41 / NEWS:NEUTRAL. DEFENSIVE STANCE ADVISED."
   },
   "cards": [
     {
       "id": "sp500",
       "label": "S&P 500 (^GSPC)",
-      "value": 7293.28,
+      "value": 7266.93,
       "unit": "",
-      "change": -38.16,
-      "change_pct": -0.52,
+      "change": -64.51,
+      "change_pct": -0.88,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -38,17 +38,41 @@
         7418.97,
         7393.4,
         7331.44,
-        7293.28
+        7266.93
       ],
       "timeframes": {
         "1D": {
           "label": "1日",
           "history": [
             7284.22,
-            7293.28
+            7304.28,
+            7296.79,
+            7282.46,
+            7265.35,
+            7263.67,
+            7251.02,
+            7239.53,
+            7241.9,
+            7244.16,
+            7235.42,
+            7238.28,
+            7220.39,
+            7236.54,
+            7226.88,
+            7230.27,
+            7239.85,
+            7233.67,
+            7239.5,
+            7242.97,
+            7240.73,
+            7249.66,
+            7256.06,
+            7264.71,
+            7257.87,
+            7266.93
           ],
-          "change": -38.16,
-          "change_pct": -0.52
+          "change": -64.51,
+          "change_pct": -0.88
         },
         "1W": {
           "label": "1週間",
@@ -77,10 +101,16 @@
             7304.7,
             7322.13,
             7331.52,
-            7293.28
+            7282.46,
+            7239.53,
+            7238.28,
+            7230.27,
+            7242.97,
+            7264.71,
+            7266.93
           ],
-          "change": -136.64,
-          "change_pct": -1.84
+          "change": -162.99,
+          "change_pct": -2.19
         },
         "1M": {
           "label": "1ヶ月",
@@ -106,15 +136,14 @@
             7418.97,
             7393.4,
             7331.44,
-            7293.28
+            7266.93
           ],
-          "change": -110.92,
-          "change_pct": -1.5
+          "change": -137.27,
+          "change_pct": -1.85
         },
         "1Y": {
           "label": "1年",
           "history": [
-            6845.5,
             6858.47,
             6902.05,
             6944.82,
@@ -365,19 +394,19 @@
             7418.97,
             7393.4,
             7331.44,
-            7293.28
+            7266.93
           ],
-          "change": 447.78,
-          "change_pct": 6.54
+          "change": 408.46,
+          "change_pct": 5.96
         }
       }
     },
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 18.17,
+      "value": 18.0,
       "unit": "",
-      "change": 1.35,
+      "change": 1.18,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -396,15 +425,15 @@
         15.43,
         15.55,
         16.82,
-        18.17
+        18.0
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 5.17,
+      "value": 5.2,
       "unit": "%",
-      "change": 0.11,
+      "change": 0.14,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
@@ -423,15 +452,15 @@
         5.04,
         5.06,
         5.06,
-        5.17
+        5.2
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.77,
+      "value": 162.96,
       "unit": "円",
-      "change": 0.03,
+      "change": 0.22,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -450,7 +479,7 @@
         161.91,
         162.58,
         162.74,
-        162.77
+        162.96
       ]
     },
     {
@@ -483,9 +512,9 @@
     {
       "id": "fear_greed",
       "label": "FEAR & GREED (CNN)",
-      "value": 44,
+      "value": 41,
       "unit": "/100",
-      "change": 0,
+      "change": -3,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -503,8 +532,8 @@
         51,
         51,
         47,
-        44,
-        44
+        41,
+        41
       ]
     },
     {
@@ -538,8 +567,8 @@
   "news_summary": {
     "us": {
       "bullish": 1,
-      "neutral": 2,
-      "bearish": 2
+      "neutral": 3,
+      "bearish": 1
     },
     "jp": {
       "bullish": 3,
@@ -550,43 +579,43 @@
   "news": [
     {
       "region": "US",
-      "title": "The stock market's easy-money era is over, and investors need a new game plan for 2027",
-      "url": "https://finance.yahoo.com/markets/article/the-stock-markets-easy-money-era-is-over-and-investors-need-a-new-game-plan-for-2027-135617097.html?.tsrc=rss",
+      "title": "In 2026, geopolitics took a front seat for investors",
+      "url": "https://finance.yahoo.com/markets/article/in-2026-geopolitics-took-a-front-seat-for-investors-193155610.html?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.89,
-      "published": "12/31 22:56"
+      "score": 0.87,
+      "published": "01/01 04:31"
     },
     {
       "region": "US",
-      "title": "4 S&P 500 Industrial Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
-      "url": "https://247wallst.com/investing/2026/12/31/4-sp-500-industrial-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/?.tsrc=rss",
+      "title": "How the Mag 7 became the Lag 7 in 2026",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mag-7-became-lag-7-200052088.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.94,
+      "published": "01/01 05:00"
+    },
+    {
+      "region": "US",
+      "title": "Anthropic Stock Loses $144 Billion Amid Claude Privacy Scandal",
+      "url": "https://beincrypto.com/anthropic-stock-claude-privacy-claims-sift/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.95,
+      "published": "01/01 04:42"
+    },
+    {
+      "region": "US",
+      "title": "What Moved BlackBerry Stock On Wednesday?",
+      "url": "https://www.trefis.com/stock/bb/articles/640807/what-moved-blackberry-stock-on-wednesday/2026-12-31?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.86,
+      "published": "01/01 04:25"
+    },
+    {
+      "region": "US",
+      "title": "Big Tech’s $1.2 Trillion Spending Bill for 2027 Beats the Rest of the S&P 500 Put Together",
+      "url": "https://247wallst.com/investing/2026/12/31/big-techs-1-2-trillion-spending-bill-for-2027-beats-the-rest-of-the-sp-500-put-together/?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.73,
-      "published": "12/31 23:27"
-    },
-    {
-      "region": "US",
-      "title": "Wall Street set to finish challenging December on a cautious note",
-      "url": "https://www.proactiveinvestors.com/companies/news/1104176/wall-street-set-to-finish-challenging-december-on-a-cautious-note-1104176.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.76,
-      "published": "12/31 23:00"
-    },
-    {
-      "region": "US",
-      "title": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes.",
-      "url": "https://www.fool.com/investing/2026/12/31/sp-500-isnt-as-passive-as-most-investors-think-what-happens-behind-scenes/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.89,
-      "published": "12/31 22:55"
-    },
-    {
-      "region": "US",
-      "title": "Investors Urged to Go Beyond AI Trade in 2027 as Hawkish Monetary Policy Likely to Undermine Consumers",
-      "url": "https://finance.yahoo.com/economy/policy/articles/investors-urged-beyond-ai-trade-134523551.html?.tsrc=rss",
-      "sentiment": "bearish",
-      "score": 0.89,
-      "published": "12/31 22:45"
+      "score": 0.64,
+      "published": "01/01 04:02"
     },
     {
       "region": "JP",
@@ -622,11 +651,11 @@
     },
     {
       "region": "JP",
-      "title": "病院内ユニクロ 想定外のニーズも",
-      "url": "https://news.yahoo.co.jp/pickup/6608372?source=rss",
+      "title": "国内向けインプレッサ 生産終了へ",
+      "url": "https://news.yahoo.co.jp/pickup/6608391?source=rss",
       "sentiment": "bullish",
-      "score": 0.6,
-      "published": "12/31 22:30"
+      "score": 0.46,
+      "published": "01/01 00:32"
     }
   ]
 }
