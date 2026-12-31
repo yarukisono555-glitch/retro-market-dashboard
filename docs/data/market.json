@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-31 19:58 JST",
-  "updated_at_iso": "2026-12-31T19:58:23+09:00",
+  "updated_at": "2026-12-31 23:56 JST",
+  "updated_at_iso": "2026-12-31T23:56:56+09:00",
   "market_condition": {
     "score": 44,
     "label": "FEAR",
     "level": "normal",
     "news_bias": "neutral",
     "news_net": 0.0,
-    "rpg_message": "VIX 17.64 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
-    "matrix_message": "[SYS_OK] VIX=17.64 / F&G=44 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
+    "rpg_message": "VIX 18.17 で 安定している（ニュース中立圏）！ 落ち着いて 相場を 観察しよう。",
+    "matrix_message": "[SYS_OK] VIX=18.17 / F&G=44 / NEWS:NEUTRAL. CONDITIONS NOMINAL."
   },
   "cards": [
     {
       "id": "sp500",
       "label": "S&P 500 (^GSPC)",
-      "value": 7331.52,
+      "value": 7293.28,
       "unit": "",
-      "change": -61.88,
-      "change_pct": -0.84,
+      "change": -38.16,
+      "change_pct": -0.52,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -25,7 +25,6 @@
       "wide": true,
       "default_tf": "1D",
       "history": [
-        7046.57,
         7066.17,
         6984.58,
         6893.46,
@@ -38,52 +37,22 @@
         7430.93,
         7418.97,
         7393.4,
-        7331.52
+        7331.44,
+        7293.28
       ],
       "timeframes": {
         "1D": {
           "label": "1日",
           "history": [
-            7398.2,
-            7393.12,
-            7392.29,
-            7384.13,
-            7362.51,
-            7363.99,
-            7353.71,
-            7351.32,
-            7348.71,
-            7348.01,
-            7345.69,
-            7346.67,
-            7339.53,
-            7330.6,
-            7326.39,
-            7329.25,
-            7328.65,
-            7317.49,
-            7316.71,
-            7304.7,
-            7310.89,
-            7315.18,
-            7309.22,
-            7322.13,
-            7327.88,
-            7331.52
+            7284.22,
+            7293.28
           ],
-          "change": -61.88,
-          "change_pct": -0.84
+          "change": -38.16,
+          "change_pct": -0.52
         },
         "1W": {
           "label": "1週間",
           "history": [
-            7321.38,
-            7328.03,
-            7338.91,
-            7356.38,
-            7358.62,
-            7362.96,
-            7378.14,
             7429.92,
             7434.83,
             7434.76,
@@ -107,15 +76,15 @@
             7329.25,
             7304.7,
             7322.13,
-            7331.52
+            7331.52,
+            7293.28
           ],
-          "change": 10.14,
-          "change_pct": 0.14
+          "change": -136.64,
+          "change_pct": -1.84
         },
         "1M": {
           "label": "1ヶ月",
           "history": [
-            7344.73,
             7404.2,
             7401.26,
             7405.98,
@@ -136,10 +105,11 @@
             7430.93,
             7418.97,
             7393.4,
-            7331.52
+            7331.44,
+            7293.28
           ],
-          "change": -13.21,
-          "change_pct": -0.18
+          "change": -110.92,
+          "change_pct": -1.5
         },
         "1Y": {
           "label": "1年",
@@ -394,19 +364,20 @@
             7430.93,
             7418.97,
             7393.4,
-            7331.52
+            7331.44,
+            7293.28
           ],
-          "change": 486.02,
-          "change_pct": 7.1
+          "change": 447.78,
+          "change_pct": 6.54
         }
       }
     },
     {
       "id": "vix",
       "label": "VIX (恐怖指数)",
-      "value": 17.64,
+      "value": 18.17,
       "unit": "",
-      "change": 0.82,
+      "change": 1.35,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -425,21 +396,20 @@
         15.43,
         15.55,
         16.82,
-        17.64
+        18.17
       ]
     },
     {
       "id": "us10y",
       "label": "US 10Y 利回り",
-      "value": 5.06,
+      "value": 5.17,
       "unit": "%",
-      "change": 0.0,
+      "change": 0.11,
       "change_unit": "%",
       "alert": "warn",
       "status": "ok",
       "note": "米長期金利の指標",
       "history": [
-        4.93,
         4.88,
         4.86,
         4.84,
@@ -452,15 +422,16 @@
         5.03,
         5.04,
         5.06,
-        5.06
+        5.06,
+        5.17
       ]
     },
     {
       "id": "usdjpy",
       "label": "USD / JPY",
-      "value": 162.53,
+      "value": 162.77,
       "unit": "円",
-      "change": -0.21,
+      "change": 0.03,
       "change_unit": "",
       "alert": "normal",
       "status": "ok",
@@ -479,7 +450,7 @@
         161.91,
         162.58,
         162.74,
-        162.53
+        162.77
       ]
     },
     {
@@ -531,7 +502,7 @@
         52,
         51,
         51,
-        44,
+        47,
         44,
         44
       ]
@@ -567,71 +538,63 @@
   "news_summary": {
     "us": {
       "bullish": 1,
-      "neutral": 4,
-      "bearish": 0
+      "neutral": 2,
+      "bearish": 2
     },
     "jp": {
-      "bullish": 2,
+      "bullish": 3,
       "neutral": 0,
-      "bearish": 3
+      "bearish": 2
     }
   },
   "news": [
     {
       "region": "US",
-      "title": "These 2 S&P 500 ETFs Could Be Better Buys Than VOO Heading Into 2027",
-      "url": "https://247wallst.com/investing/etf/2026/12/31/these-2-sp-500-etfs-could-be-better-buys-than-voo-heading-into-2027/?.tsrc=rss",
+      "title": "The stock market's easy-money era is over, and investors need a new game plan for 2027",
+      "url": "https://finance.yahoo.com/markets/article/the-stock-markets-easy-money-era-is-over-and-investors-need-a-new-game-plan-for-2027-135617097.html?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.89,
+      "published": "12/31 22:56"
+    },
+    {
+      "region": "US",
+      "title": "4 S&P 500 Industrial Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
+      "url": "https://247wallst.com/investing/2026/12/31/4-sp-500-industrial-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/?.tsrc=rss",
       "sentiment": "bullish",
-      "score": 0.88,
-      "published": "12/31 19:27"
+      "score": 0.73,
+      "published": "12/31 23:27"
     },
     {
       "region": "US",
-      "title": "Donald Trump Is About to Enter the Third Year of His Second Term. Here's What 76 Years of Stock Market History Suggests Will Happen Next.",
-      "url": "https://www.fool.com/investing/2026/12/31/donald-trump-is-about-to-enter-the-third-year-of-his-second-term-here-s-what-76-years-of-stock-market-history-suggests-will-happen-next/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.94,
-      "published": "12/31 18:10"
-    },
-    {
-      "region": "US",
-      "title": "History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know.",
-      "url": "https://www.fool.com/investing/2026/12/31/history-suggests-the-sp-500-could-rise-17-in-2027-heres-what-investors-should-know/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.86,
-      "published": "12/31 16:20"
-    },
-    {
-      "region": "US",
-      "title": "Stock Market News for Dec 31, 2026",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-31-072000614.html?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.92,
-      "published": "12/31 16:20"
-    },
-    {
-      "region": "US",
-      "title": "Schwab's Dividend ETF Is Beating the S&P 500 by Its Widest Annual Margin Ever. Here's Which One I Expect to Win in 2027.",
-      "url": "https://www.fool.com/investing/2026/12/31/schwab-s-dividend-etf-is-beating-the-s-and-p-500-by-its-widest-annual-margin-ever-here-s-which-one-i-expect-to-win-in-2027/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.58,
-      "published": "12/31 14:24"
-    },
-    {
-      "region": "JP",
-      "title": "JR西 1日と2日で一部運休可能性",
-      "url": "https://news.yahoo.co.jp/pickup/6608340?source=rss",
-      "sentiment": "bullish",
-      "score": 0.51,
-      "published": "12/31 19:12"
-    },
-    {
-      "region": "JP",
-      "title": "荒天影響 新千歳発着便が34便欠航",
-      "url": "https://news.yahoo.co.jp/pickup/6608303?source=rss",
+      "title": "Wall Street set to finish challenging December on a cautious note",
+      "url": "https://www.proactiveinvestors.com/companies/news/1104176/wall-street-set-to-finish-challenging-december-on-a-cautious-note-1104176.html?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.72,
-      "published": "12/31 15:57"
+      "score": 0.76,
+      "published": "12/31 23:00"
+    },
+    {
+      "region": "US",
+      "title": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes.",
+      "url": "https://www.fool.com/investing/2026/12/31/sp-500-isnt-as-passive-as-most-investors-think-what-happens-behind-scenes/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.89,
+      "published": "12/31 22:55"
+    },
+    {
+      "region": "US",
+      "title": "Investors Urged to Go Beyond AI Trade in 2027 as Hawkish Monetary Policy Likely to Undermine Consumers",
+      "url": "https://finance.yahoo.com/economy/policy/articles/investors-urged-beyond-ai-trade-134523551.html?.tsrc=rss",
+      "sentiment": "bearish",
+      "score": 0.89,
+      "published": "12/31 22:45"
+    },
+    {
+      "region": "JP",
+      "title": "元日大雪予報 鉄道フライト情報",
+      "url": "https://news.yahoo.co.jp/pickup/6608376?source=rss",
+      "sentiment": "bullish",
+      "score": 0.49,
+      "published": "12/31 23:16"
     },
     {
       "region": "JP",
@@ -656,6 +619,14 @@
       "sentiment": "bearish",
       "score": 0.49,
       "published": "12/31 18:34"
+    },
+    {
+      "region": "JP",
+      "title": "病院内ユニクロ 想定外のニーズも",
+      "url": "https://news.yahoo.co.jp/pickup/6608372?source=rss",
+      "sentiment": "bullish",
+      "score": 0.6,
+      "published": "12/31 22:30"
     }
   ]
 }
