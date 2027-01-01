@@ -1,12 +1,12 @@
 {
-  "updated_at": "2027-01-02 00:26 JST",
-  "updated_at_iso": "2027-01-02T00:26:51+09:00",
+  "updated_at": "2027-01-02 06:30 JST",
+  "updated_at_iso": "2027-01-02T06:30:29+09:00",
   "market_condition": {
     "score": 41,
     "label": "FEAR",
     "level": "warn",
     "news_bias": "bullish",
-    "news_net": 0.4,
+    "news_net": 0.6,
     "rpg_message": "ちゅうい！ VIX 17.69・きょうふ指数 41（ニュース強気優勢）。警戒感が ひろがっているぞ！",
     "matrix_message": "[SYS_WARN] VIX=17.69 / F&G=41 / NEWS:BULLISH. DEFENSIVE STANCE ADVISED."
   },
@@ -566,8 +566,8 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 0,
-      "neutral": 4,
+      "bullish": 2,
+      "neutral": 2,
       "bearish": 1
     },
     "jp": {
@@ -579,43 +579,43 @@
   "news": [
     {
       "region": "US",
-      "title": "The Stock Market Is Flashing a Rare Warning Heading Into 2027. Here's What History Says Could Happen Next.",
-      "url": "https://www.fool.com/investing/2027/01/01/the-stock-market-is-flashing-a-rare-warning-heading-into-2027-here-s-what-history-says-could-happen-next/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.92,
-      "published": "01/01 22:40"
-    },
-    {
-      "region": "US",
-      "title": "Warren Buffett Had Access to the Best Money Managers on Earth. His Investing Instructions for His Wife Were Almost Ridiculously Simple",
-      "url": "https://247wallst.com/investing/2027/01/01/warren-buffett-had-access-to-the-best-money-managers-on-earth-his-investing-instructions-for-his-wife-were-almost-ridiculously-simple/?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.91,
-      "published": "01/01 22:33"
-    },
-    {
-      "region": "US",
-      "title": "Are Long-Term Bonds Really Safe Money?",
-      "url": "https://www.trefis.com/stock/tlt/articles/640928/are-long-term-bonds-really-safe-money/2027-01-01?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.91,
-      "published": "01/01 22:30"
-    },
-    {
-      "region": "US",
-      "title": "Should You Put 10% In Property Fund VNQ?",
-      "url": "https://www.trefis.com/stock/vnq/articles/637809/put-10-of-1-million-in-property-fund-vnq-in-2004-you-d-be-492-000-behind-the-s-p-500/2027-01-01?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.94,
-      "published": "01/01 22:10"
-    },
-    {
-      "region": "US",
-      "title": "Opinion: Nvidia and Micron Are “Grossly Under Appreciated” While Carrying Half of 2027 Profit Growth, per Daniel Newman",
-      "url": "https://www.tikr.com/blog/opinion-nvidia-and-micron-are-grossly-under-appreciated-while-carrying-half-of-2027-profit-growth-per-daniel-newman?ref=yahoofinance&tlnk=yf-270101-h9g9ggf8&.tsrc=rss",
+      "title": "The S&P 500 Just Fell 4 Months in a Row to End the Year. That Hasn't Happened Since 1941",
+      "url": "https://www.fool.com/investing/2027/01/01/the-s-and-p-500-just-fell-4-months-in-a-row-to-end-the-year-that-hasn-t-happened-since-1941/?.tsrc=rss",
       "sentiment": "bearish",
-      "score": 0.93,
-      "published": "01/01 23:42"
+      "score": 0.95,
+      "published": "01/02 05:12"
+    },
+    {
+      "region": "US",
+      "title": "Worried That the Market Is Overvalued? History Says This Is the Smartest Long-Term Move.",
+      "url": "https://www.fool.com/investing/2027/01/01/worried-that-the-market-is-overvalued-history-says-this-is-the-smartest-long-term-move/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.6,
+      "published": "01/02 03:05"
+    },
+    {
+      "region": "US",
+      "title": "“Safe” Treasury Bonds Lost More Than Cathie Wood’s ARK Fund Over 5 Years",
+      "url": "https://247wallst.com/investing/2027/01/01/safe-treasury-bonds-lost-more-than-cathie-woods-ark-fund-over-5-years/?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.6,
+      "published": "01/02 03:02"
+    },
+    {
+      "region": "US",
+      "title": "How Much Risk is AI Market Concentration Posing?",
+      "url": "https://www.kiplinger.com/investing/tech-stocks/how-much-risk-is-ai-market-concentration-posing?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.81,
+      "published": "01/02 03:00"
+    },
+    {
+      "region": "US",
+      "title": "Moderna easily the best S&P 500 stock performer of 2026, Fair Isaac tops losers",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-easily-best-p-500-170614114.html?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.87,
+      "published": "01/02 02:06"
     },
     {
       "region": "JP",
