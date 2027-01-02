@@ -1,12 +1,12 @@
 {
-  "updated_at": "2027-01-02 06:30 JST",
-  "updated_at_iso": "2027-01-02T06:30:29+09:00",
+  "updated_at": "2027-01-02 11:10 JST",
+  "updated_at_iso": "2027-01-02T11:10:21+09:00",
   "market_condition": {
     "score": 41,
     "label": "FEAR",
     "level": "warn",
     "news_bias": "bullish",
-    "news_net": 0.6,
+    "news_net": 0.5,
     "rpg_message": "ちゅうい！ VIX 17.69・きょうふ指数 41（ニュース強気優勢）。警戒感が ひろがっているぞ！",
     "matrix_message": "[SYS_WARN] VIX=17.69 / F&G=41 / NEWS:BULLISH. DEFENSIVE STANCE ADVISED."
   },
@@ -566,8 +566,8 @@
   ],
   "news_summary": {
     "us": {
-      "bullish": 2,
-      "neutral": 2,
+      "bullish": 1,
+      "neutral": 3,
       "bearish": 1
     },
     "jp": {
@@ -579,6 +579,30 @@
   "news": [
     {
       "region": "US",
+      "title": "Should You Sell Your Stocks When the Market Is Shaky? Here's What 100 Years of History Suggest.",
+      "url": "https://www.fool.com/investing/2027/01/01/should-you-sell-your-stocks-when-the-market-is-shaky-here-s-what-100-years-of-history-suggest/?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.91,
+      "published": "01/02 09:50"
+    },
+    {
+      "region": "US",
+      "title": "Every major Wall Street S&P 500 price target for 2027",
+      "url": "https://www.thestreet.com/investing/wall-street-sp-500-price-targets-2027-goldman-sachs-jp-morgan-morgan-stanley-more?.tsrc=rss",
+      "sentiment": "neutral",
+      "score": 0.94,
+      "published": "01/02 06:50"
+    },
+    {
+      "region": "US",
+      "title": "Why Critical Metals Stock Rocketed 27% Higher This Week",
+      "url": "https://www.fool.com/coverage/market-movers/2027/01/01/why-critical-metals-stock-rocketed-27-higher-this-week/?.tsrc=rss",
+      "sentiment": "bullish",
+      "score": 0.93,
+      "published": "01/02 06:20"
+    },
+    {
+      "region": "US",
       "title": "The S&P 500 Just Fell 4 Months in a Row to End the Year. That Hasn't Happened Since 1941",
       "url": "https://www.fool.com/investing/2027/01/01/the-s-and-p-500-just-fell-4-months-in-a-row-to-end-the-year-that-hasn-t-happened-since-1941/?.tsrc=rss",
       "sentiment": "bearish",
@@ -587,35 +611,11 @@
     },
     {
       "region": "US",
-      "title": "Worried That the Market Is Overvalued? History Says This Is the Smartest Long-Term Move.",
-      "url": "https://www.fool.com/investing/2027/01/01/worried-that-the-market-is-overvalued-history-says-this-is-the-smartest-long-term-move/?.tsrc=rss",
+      "title": "5 Consumer Stocks With Standout Options Setups for Early 2027",
+      "url": "https://www.barchart.com/story/news/9506946/5-consumer-stocks-with-standout-options-setups-for-early-2027?.tsrc=rss",
       "sentiment": "neutral",
-      "score": 0.6,
-      "published": "01/02 03:05"
-    },
-    {
-      "region": "US",
-      "title": "“Safe” Treasury Bonds Lost More Than Cathie Wood’s ARK Fund Over 5 Years",
-      "url": "https://247wallst.com/investing/2027/01/01/safe-treasury-bonds-lost-more-than-cathie-woods-ark-fund-over-5-years/?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.6,
-      "published": "01/02 03:02"
-    },
-    {
-      "region": "US",
-      "title": "How Much Risk is AI Market Concentration Posing?",
-      "url": "https://www.kiplinger.com/investing/tech-stocks/how-much-risk-is-ai-market-concentration-posing?.tsrc=rss",
-      "sentiment": "neutral",
-      "score": 0.81,
-      "published": "01/02 03:00"
-    },
-    {
-      "region": "US",
-      "title": "Moderna easily the best S&P 500 stock performer of 2026, Fair Isaac tops losers",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-easily-best-p-500-170614114.html?.tsrc=rss",
-      "sentiment": "bullish",
-      "score": 0.87,
-      "published": "01/02 02:06"
+      "score": 0.89,
+      "published": "01/02 03:30"
     },
     {
       "region": "JP",
